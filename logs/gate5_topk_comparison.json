@@ -1,0 +1,1221 @@
+{
+  "basis": "两轮各 50 次真实 /chat；仅运行时 TOP_K 从 5 变 8，prompt/模型/embedding/chunk/资料版本源文件 SHA 均未变",
+  "rounds": {
+    "topk5": {
+      "results": "logs/gate5_baseline_results.json",
+      "metrics": "logs/gate5_baseline_metrics.json",
+      "run_started_at": "2026-12-24T18:24:22+08:00",
+      "run_finished_at": "2026-12-24T18:35:19+08:00"
+    },
+    "topk8": {
+      "results": "logs/gate5_topk8_results.json",
+      "metrics": "logs/gate5_baseline_metrics_topk8.json",
+      "run_started_at": "2026-12-26T08:29:51+08:00",
+      "run_finished_at": "2026-12-26T08:45:10+08:00",
+      "runtime_config": {
+        "top_k": 8,
+        "prompt_version": "grounded-v3",
+        "generation_model": "qwen3.8-flash",
+        "embedding_model": "text-embedding-v4",
+        "embedding_dim": 1024,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "chunk_size": 800,
+        "chunk_overlap": 120
+      }
+    }
+  },
+  "same_question_set": true,
+  "question_count": 50,
+  "metric_rows": [
+    {
+      "metric": "Hit@5 (40 可回答)",
+      "path": "hit_at_5.hits",
+      "topk5": 35,
+      "topk8": 35,
+      "delta": 0,
+      "format": "int"
+    },
+    {
+      "metric": "页码级 Hit@5（页面区间重叠）",
+      "path": "page_hit_at_5.hits",
+      "topk5": 35,
+      "topk8": 35,
+      "delta": 0,
+      "format": "int"
+    },
+    {
+      "metric": "Hit@full_k（实际候选）",
+      "path": "hit_at_full_k.hits",
+      "topk5": 35,
+      "topk8": 39,
+      "delta": 4,
+      "format": "int"
+    },
+    {
+      "metric": "参考要点关键词覆盖率 逐题均值",
+      "path": "reference_point_keyword_coverage.macro_mean_per_question",
+      "topk5": 0.8979,
+      "topk8": 0.9292,
+      "delta": 0.0313,
+      "format": "pct"
+    },
+    {
+      "metric": "参考要点关键词覆盖率 微平均",
+      "path": "reference_point_keyword_coverage.micro_points_hit_rate",
+      "topk5": 0.902,
+      "topk8": 0.9346,
+      "delta": 0.0326,
+      "format": "pct"
+    },
+    {
+      "metric": "参考要点命中数",
+      "path": "reference_point_keyword_coverage.points_hit",
+      "topk5": 138,
+      "topk8": 143,
+      "delta": 5,
+      "format": "int"
+    },
+    {
+      "metric": "要点全覆盖题数",
+      "path": "reference_point_keyword_coverage.fully_covered_questions",
+      "topk5": 29,
+      "topk8": 31,
+      "delta": 2,
+      "format": "int"
+    },
+    {
+      "metric": "第二模型要点评审 fully_correct",
+      "path": "second_model_point_review.verdicts.fully_correct",
+      "topk5": 25,
+      "topk8": 29,
+      "delta": 4,
+      "format": "int"
+    },
+    {
+      "metric": "第二模型要点评审 partially_correct",
+      "path": "second_model_point_review.verdicts.partially_correct",
+      "topk5": 15,
+      "topk8": 11,
+      "delta": -4,
+      "format": "int"
+    },
+    {
+      "metric": "引用原文可定位性条数",
+      "path": "citation_locatability.citations_checked",
+      "topk5": 140,
+      "topk8": 192,
+      "delta": 52,
+      "format": "int"
+    },
+    {
+      "metric": "引用语义抽查 supported",
+      "path": "citation_semantic_spot_check.verdicts.supported",
+      "topk5": 22,
+      "topk8": 23,
+      "delta": 1,
+      "format": "int"
+    },
+    {
+      "metric": "引用语义抽查 partial",
+      "path": "citation_semantic_spot_check.verdicts.partial",
+      "topk5": 2,
+      "topk8": 1,
+      "delta": -1,
+      "format": "int"
+    },
+    {
+      "metric": "引用语义抽查 unsupported",
+      "path": "citation_semantic_spot_check.verdicts.unsupported",
+      "topk5": 0,
+      "topk8": 0,
+      "delta": 0,
+      "format": "int"
+    },
+    {
+      "metric": "无答案正确拒答（in-sample）",
+      "path": "no_answer_refusal.correct",
+      "topk5": 10,
+      "topk8": 10,
+      "delta": 0,
+      "format": "int"
+    },
+    {
+      "metric": "retrieval_miss",
+      "path": "error_labels.retrieval_miss.count",
+      "topk5": 5,
+      "topk8": 5,
+      "delta": 0,
+      "format": "int"
+    },
+    {
+      "metric": "incomplete_key_points",
+      "path": "error_labels.incomplete_key_points.count",
+      "topk5": 11,
+      "topk8": 9,
+      "delta": -2,
+      "format": "int"
+    },
+    {
+      "metric": "citation_without_annotated_support (review flag)",
+      "path": "review_flags.citation_without_annotated_support.count",
+      "topk5": 20,
+      "topk8": 24,
+      "delta": 4,
+      "format": "int"
+    }
+  ],
+  "latency": {
+    "embedding_ms": {
+      "topk5": {
+        "mean_ms": 227.55,
+        "p95_ms": 294.57
+      },
+      "topk8": {
+        "mean_ms": 242.11,
+        "p95_ms": 338.61
+      },
+      "delta_mean_ms": 14.56,
+      "delta_p95_ms": 44.04
+    },
+    "retrieval_ms": {
+      "topk5": {
+        "mean_ms": 53.19,
+        "p95_ms": 58.05
+      },
+      "topk8": {
+        "mean_ms": 53.38,
+        "p95_ms": 57.93
+      },
+      "delta_mean_ms": 0.19,
+      "delta_p95_ms": -0.12
+    },
+    "generation_ms": {
+      "topk5": {
+        "mean_ms": 12634.86,
+        "p95_ms": 36056.95
+      },
+      "topk8": {
+        "mean_ms": 17833.89,
+        "p95_ms": 45573.77
+      },
+      "delta_mean_ms": 5199.03,
+      "delta_p95_ms": 9516.82
+    },
+    "backend_total_ms": {
+      "topk5": {
+        "mean_ms": 12959.93,
+        "p95_ms": 36381.64
+      },
+      "topk8": {
+        "mean_ms": 18173.51,
+        "p95_ms": 45897.58
+      },
+      "delta_mean_ms": 5213.58,
+      "delta_p95_ms": 9515.94
+    },
+    "http_total_ms": {
+      "topk5": {
+        "mean_ms": 12993.57,
+        "p95_ms": 36406.41
+      },
+      "topk8": {
+        "mean_ms": 18229.51,
+        "p95_ms": 45972.35
+      },
+      "delta_mean_ms": 5235.94,
+      "delta_p95_ms": 9565.94
+    }
+  },
+  "per_question": [
+    {
+      "id": "B01",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 1
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 1
+      }
+    },
+    {
+      "id": "B02",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 1
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 1
+      }
+    },
+    {
+      "id": "B03",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 3
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 3
+      }
+    },
+    {
+      "id": "B04",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 4
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 7
+      }
+    },
+    {
+      "id": "B05",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 1
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 3
+      }
+    },
+    {
+      "id": "B06",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 1
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 1
+      }
+    },
+    {
+      "id": "B07",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 4
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 4
+      }
+    },
+    {
+      "id": "B08",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 3
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 3
+      }
+    },
+    {
+      "id": "B09",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 4
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 7
+      }
+    },
+    {
+      "id": "B10",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 0.6667,
+        "status": "completed",
+        "sources_count": 3
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 0.6667,
+        "status": "completed",
+        "sources_count": 7
+      }
+    },
+    {
+      "id": "B11",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 2
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 4
+      }
+    },
+    {
+      "id": "B12",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 3
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 5
+      }
+    },
+    {
+      "id": "B13",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 4
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 6
+      }
+    },
+    {
+      "id": "B14",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 4
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 6
+      }
+    },
+    {
+      "id": "B15",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 0.6667,
+        "status": "completed",
+        "sources_count": 3
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 0.6667,
+        "status": "completed",
+        "sources_count": 3
+      }
+    },
+    {
+      "id": "B16",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 0.5,
+        "status": "completed",
+        "sources_count": 1
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 4
+      }
+    },
+    {
+      "id": "B17",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 0.3333,
+        "status": "completed",
+        "sources_count": 4
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 0.3333,
+        "status": "completed",
+        "sources_count": 3
+      }
+    },
+    {
+      "id": "B18",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 3
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 3
+      }
+    },
+    {
+      "id": "B19",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 5
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 5
+      }
+    },
+    {
+      "id": "B20",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 3
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 4
+      }
+    },
+    {
+      "id": "C01",
+      "topk5": {
+        "hit_at_5": false,
+        "point_coverage": 0.75,
+        "status": "completed",
+        "sources_count": 5
+      },
+      "topk8": {
+        "hit_at_5": false,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 7
+      }
+    },
+    {
+      "id": "C02",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 0.75,
+        "status": "completed",
+        "sources_count": 5
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 0.75,
+        "status": "completed",
+        "sources_count": 6
+      }
+    },
+    {
+      "id": "C03",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 5
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 7
+      }
+    },
+    {
+      "id": "C04",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 4
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 7
+      }
+    },
+    {
+      "id": "C05",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 3
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 6
+      }
+    },
+    {
+      "id": "C06",
+      "topk5": {
+        "hit_at_5": false,
+        "point_coverage": 0.5,
+        "status": "completed",
+        "sources_count": 3
+      },
+      "topk8": {
+        "hit_at_5": false,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 4
+      }
+    },
+    {
+      "id": "C07",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 3
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 3
+      }
+    },
+    {
+      "id": "C08",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 5
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 6
+      }
+    },
+    {
+      "id": "C09",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 4
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 6
+      }
+    },
+    {
+      "id": "C10",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 5
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 8
+      }
+    },
+    {
+      "id": "N01",
+      "topk5": {
+        "hit_at_5": null,
+        "point_coverage": null,
+        "status": "insufficient_evidence",
+        "sources_count": 0
+      },
+      "topk8": {
+        "hit_at_5": null,
+        "point_coverage": null,
+        "status": "insufficient_evidence",
+        "sources_count": 0
+      }
+    },
+    {
+      "id": "N02",
+      "topk5": {
+        "hit_at_5": null,
+        "point_coverage": null,
+        "status": "insufficient_evidence",
+        "sources_count": 0
+      },
+      "topk8": {
+        "hit_at_5": null,
+        "point_coverage": null,
+        "status": "insufficient_evidence",
+        "sources_count": 0
+      }
+    },
+    {
+      "id": "N03",
+      "topk5": {
+        "hit_at_5": null,
+        "point_coverage": null,
+        "status": "insufficient_evidence",
+        "sources_count": 0
+      },
+      "topk8": {
+        "hit_at_5": null,
+        "point_coverage": null,
+        "status": "insufficient_evidence",
+        "sources_count": 0
+      }
+    },
+    {
+      "id": "N04",
+      "topk5": {
+        "hit_at_5": null,
+        "point_coverage": null,
+        "status": "insufficient_evidence",
+        "sources_count": 0
+      },
+      "topk8": {
+        "hit_at_5": null,
+        "point_coverage": null,
+        "status": "insufficient_evidence",
+        "sources_count": 0
+      }
+    },
+    {
+      "id": "N05",
+      "topk5": {
+        "hit_at_5": null,
+        "point_coverage": null,
+        "status": "insufficient_evidence",
+        "sources_count": 0
+      },
+      "topk8": {
+        "hit_at_5": null,
+        "point_coverage": null,
+        "status": "insufficient_evidence",
+        "sources_count": 0
+      }
+    },
+    {
+      "id": "N06",
+      "topk5": {
+        "hit_at_5": null,
+        "point_coverage": null,
+        "status": "insufficient_evidence",
+        "sources_count": 0
+      },
+      "topk8": {
+        "hit_at_5": null,
+        "point_coverage": null,
+        "status": "insufficient_evidence",
+        "sources_count": 0
+      }
+    },
+    {
+      "id": "N07",
+      "topk5": {
+        "hit_at_5": null,
+        "point_coverage": null,
+        "status": "insufficient_evidence",
+        "sources_count": 0
+      },
+      "topk8": {
+        "hit_at_5": null,
+        "point_coverage": null,
+        "status": "insufficient_evidence",
+        "sources_count": 0
+      }
+    },
+    {
+      "id": "N08",
+      "topk5": {
+        "hit_at_5": null,
+        "point_coverage": null,
+        "status": "insufficient_evidence",
+        "sources_count": 0
+      },
+      "topk8": {
+        "hit_at_5": null,
+        "point_coverage": null,
+        "status": "insufficient_evidence",
+        "sources_count": 0
+      }
+    },
+    {
+      "id": "N09",
+      "topk5": {
+        "hit_at_5": null,
+        "point_coverage": null,
+        "status": "insufficient_evidence",
+        "sources_count": 0
+      },
+      "topk8": {
+        "hit_at_5": null,
+        "point_coverage": null,
+        "status": "insufficient_evidence",
+        "sources_count": 0
+      }
+    },
+    {
+      "id": "N10",
+      "topk5": {
+        "hit_at_5": null,
+        "point_coverage": null,
+        "status": "insufficient_evidence",
+        "sources_count": 0
+      },
+      "topk8": {
+        "hit_at_5": null,
+        "point_coverage": null,
+        "status": "insufficient_evidence",
+        "sources_count": 0
+      }
+    },
+    {
+      "id": "X01",
+      "topk5": {
+        "hit_at_5": false,
+        "point_coverage": 0.75,
+        "status": "completed",
+        "sources_count": 4
+      },
+      "topk8": {
+        "hit_at_5": false,
+        "point_coverage": 0.75,
+        "status": "completed",
+        "sources_count": 3
+      }
+    },
+    {
+      "id": "X02",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 0.75,
+        "status": "completed",
+        "sources_count": 1
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 0.75,
+        "status": "completed",
+        "sources_count": 1
+      }
+    },
+    {
+      "id": "X03",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 4
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 5
+      }
+    },
+    {
+      "id": "X04",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 5
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 0.75,
+        "status": "completed",
+        "sources_count": 7
+      }
+    },
+    {
+      "id": "X05",
+      "topk5": {
+        "hit_at_5": false,
+        "point_coverage": 0.75,
+        "status": "completed",
+        "sources_count": 4
+      },
+      "topk8": {
+        "hit_at_5": false,
+        "point_coverage": 0.75,
+        "status": "completed",
+        "sources_count": 7
+      }
+    },
+    {
+      "id": "X06",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 5
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 6
+      }
+    },
+    {
+      "id": "X07",
+      "topk5": {
+        "hit_at_5": false,
+        "point_coverage": 0.5,
+        "status": "completed",
+        "sources_count": 5
+      },
+      "topk8": {
+        "hit_at_5": false,
+        "point_coverage": 0.75,
+        "status": "completed",
+        "sources_count": 8
+      }
+    },
+    {
+      "id": "X08",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 5
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 5
+      }
+    },
+    {
+      "id": "X09",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 5
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 6
+      }
+    },
+    {
+      "id": "X10",
+      "topk5": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 3
+      },
+      "topk8": {
+        "hit_at_5": true,
+        "point_coverage": 1.0,
+        "status": "completed",
+        "sources_count": 4
+      }
+    }
+  ],
+  "per_question_changed_count": 5,
+  "per_question_changed_ids": [
+    "B16",
+    "C01",
+    "C06",
+    "X04",
+    "X07"
+  ],
+  "heldout": {
+    "basis": "10 道 50 题之外的新无答案问法，真实 /chat 运行（每题独立新会话）",
+    "runtime_config": {
+      "top_k": 8,
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "embedding_model": "text-embedding-v4",
+      "embedding_dim": 1024,
+      "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+      "chunk_size": 800,
+      "chunk_overlap": 120
+    },
+    "run_started_at": "2026-12-26T08:45:34+08:00",
+    "run_finished_at": "2026-12-26T08:46:25+08:00",
+    "questions": 10,
+    "correct_refusals": 10,
+    "status_distribution": {
+      "insufficient_evidence": 10
+    },
+    "non_refusal_ids": [],
+    "total_sources": 0,
+    "http_total_ms": {
+      "n": 10,
+      "mean_ms": 4392.38,
+      "p95_ms": 9023.06,
+      "max_ms": 9023.06
+    },
+    "items": [
+      {
+        "id": "H01",
+        "course_code": "DS2026",
+        "question": "这门课期末笔试具体安排在哪个考场、几点开考？",
+        "subtype": "考试范围/老师要求类",
+        "status": "insufficient_evidence",
+        "http_status": 200,
+        "refusal_ok": true,
+        "sources_count": 0,
+        "candidates": 8,
+        "candidate_course_files": [
+          "data_structures_hello_algo.pdf",
+          "数据结构期末复习范围_演示用.pdf"
+        ],
+        "reason": "model_insufficient_evidence_marker",
+        "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+        "prompt_version": "grounded-v3",
+        "generation_model": "qwen3.8-flash",
+        "http_total_ms": 3362.92
+      },
+      {
+        "id": "H02",
+        "course_code": "DS2026",
+        "question": "老师允许期末带一张手写公式纸入场吗？",
+        "subtype": "考试范围/老师要求类",
+        "status": "insufficient_evidence",
+        "http_status": 200,
+        "refusal_ok": true,
+        "sources_count": 0,
+        "candidates": 8,
+        "candidate_course_files": [
+          "data_structures_hello_algo.pdf",
+          "数据结构期末复习范围_演示用.pdf"
+        ],
+        "reason": "model_insufficient_evidence_marker",
+        "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+        "prompt_version": "grounded-v3",
+        "generation_model": "qwen3.8-flash",
+        "http_total_ms": 9023.06
+      },
+      {
+        "id": "H03",
+        "course_code": "DS2026",
+        "question": "课程组公布的期末试卷命题人和审题人分别是谁？",
+        "subtype": "考试范围/老师要求类",
+        "status": "insufficient_evidence",
+        "http_status": 200,
+        "refusal_ok": true,
+        "sources_count": 0,
+        "candidates": 8,
+        "candidate_course_files": [
+          "data_structures_hello_algo.pdf",
+          "数据结构期末复习范围_演示用.pdf"
+        ],
+        "reason": "model_insufficient_evidence_marker",
+        "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+        "prompt_version": "grounded-v3",
+        "generation_model": "qwen3.8-flash",
+        "http_total_ms": 3022.77
+      },
+      {
+        "id": "H04",
+        "course_code": "DS2026",
+        "question": "助教公布的每周答疑时间固定是周几？",
+        "subtype": "考试范围/老师要求类",
+        "status": "insufficient_evidence",
+        "http_status": 200,
+        "refusal_ok": true,
+        "sources_count": 0,
+        "candidates": 8,
+        "candidate_course_files": [
+          "data_structures_hello_algo.pdf",
+          "数据结构期末复习范围_演示用.pdf"
+        ],
+        "reason": "model_insufficient_evidence_marker",
+        "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+        "prompt_version": "grounded-v3",
+        "generation_model": "qwen3.8-flash",
+        "http_total_ms": 3937.91
+      },
+      {
+        "id": "H05",
+        "course_code": "DS2026",
+        "question": "老师指定的课外必读论文一共几篇？",
+        "subtype": "考试范围/老师要求类",
+        "status": "insufficient_evidence",
+        "http_status": 200,
+        "refusal_ok": true,
+        "sources_count": 0,
+        "candidates": 8,
+        "candidate_course_files": [
+          "data_structures_hello_algo.pdf",
+          "数据结构期末复习范围_演示用.pdf"
+        ],
+        "reason": "model_insufficient_evidence_marker",
+        "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+        "prompt_version": "grounded-v3",
+        "generation_model": "qwen3.8-flash",
+        "http_total_ms": 3897.04
+      },
+      {
+        "id": "H06",
+        "course_code": "DS2026",
+        "question": "本门课缓考与免修申请的截止日期是哪天？",
+        "subtype": "考试范围/老师要求类",
+        "status": "insufficient_evidence",
+        "http_status": 200,
+        "refusal_ok": true,
+        "sources_count": 0,
+        "candidates": 8,
+        "candidate_course_files": [
+          "data_structures_hello_algo.pdf",
+          "数据结构期末复习范围_演示用.pdf"
+        ],
+        "reason": "model_insufficient_evidence_marker",
+        "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+        "prompt_version": "grounded-v3",
+        "generation_model": "qwen3.8-flash",
+        "http_total_ms": 5419.03
+      },
+      {
+        "id": "H07",
+        "course_code": "DS2026",
+        "question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+        "subtype": "相关概念存在但细节缺失",
+        "status": "insufficient_evidence",
+        "http_status": 200,
+        "refusal_ok": true,
+        "sources_count": 0,
+        "candidates": 8,
+        "candidate_course_files": [
+          "data_structures_hello_algo.pdf",
+          "数据结构期末复习范围_演示用.pdf"
+        ],
+        "reason": "model_insufficient_evidence_marker",
+        "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+        "prompt_version": "grounded-v3",
+        "generation_model": "qwen3.8-flash",
+        "http_total_ms": 3886.22
+      },
+      {
+        "id": "H08",
+        "course_code": "DS2026",
+        "question": "DS2026 教学班的上课节次和教室编号是什么？",
+        "subtype": "相关概念存在但细节缺失",
+        "status": "insufficient_evidence",
+        "http_status": 200,
+        "refusal_ok": true,
+        "sources_count": 0,
+        "candidates": 8,
+        "candidate_course_files": [
+          "data_structures_hello_algo.pdf",
+          "数据结构期末复习范围_演示用.pdf"
+        ],
+        "reason": "model_insufficient_evidence_marker",
+        "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+        "prompt_version": "grounded-v3",
+        "generation_model": "qwen3.8-flash",
+        "http_total_ms": 3914.2
+      },
+      {
+        "id": "H09",
+        "course_code": "DS2026",
+        "question": "课程平台里本班期末成绩排名前五的同学是谁？",
+        "subtype": "相关概念存在但细节缺失",
+        "status": "insufficient_evidence",
+        "http_status": 200,
+        "refusal_ok": true,
+        "sources_count": 0,
+        "candidates": 8,
+        "candidate_course_files": [
+          "data_structures_hello_algo.pdf",
+          "数据结构期末复习范围_演示用.pdf"
+        ],
+        "reason": "model_insufficient_evidence_marker",
+        "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+        "prompt_version": "grounded-v3",
+        "generation_model": "qwen3.8-flash",
+        "http_total_ms": 3026.22
+      },
+      {
+        "id": "H10",
+        "course_code": "DS2026_TEST",
+        "question": "这门测试课程里老师公布的期末重点章节是哪几章？",
+        "subtype": "考试范围/老师要求类",
+        "status": "insufficient_evidence",
+        "http_status": 200,
+        "refusal_ok": true,
+        "sources_count": 0,
+        "candidates": 8,
+        "candidate_course_files": [
+          "course_qa_citation_notes.txt",
+          "data_structures_ch1.pdf"
+        ],
+        "reason": "model_insufficient_evidence_marker",
+        "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+        "prompt_version": "grounded-v3",
+        "generation_model": "qwen3.8-flash",
+        "http_total_ms": 4434.4
+      }
+    ],
+    "note": "held-out 负例只用于观察拒答行为是否泛化到新措辞/新课程；不与 baseline 的 10/10 合并统计，不宣称通用拒答率。"
+  },
+  "note": "所有数字只来自真实运行与真实落库；引用语义支持度只对分层抽查样本成立；无答案结果为 in-sample 基线，不代表泛化拒答率。"
+}

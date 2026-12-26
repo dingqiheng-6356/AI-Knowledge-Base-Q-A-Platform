@@ -1,0 +1,288 @@
+ .env.example                                       |    76 +
+ .gitignore                                         |    17 +
+ .workbuddy/memory/2026-12-23.md                    |    48 +
+ .workbuddy/memory/2026-12-24.md                    |    73 +
+ .workbuddy/memory/2026-12-26.md                    |    25 +
+ ARCHITECTURE.md                                    |   536 +
+ PROGRESS.md                                        |   480 +
+ RAG_TEST_PLAN.md                                   |   457 +
+ RUNBOOK_GATE1.md                                   |   113 +
+ backend/alembic.ini                                |    41 +
+ backend/alembic/env.py                             |    54 +
+ backend/alembic/versions/0001_initial.py           |   346 +
+ .../versions/0002_import_idempotency_key.py        |    54 +
+ backend/app/__init__.py                            |     1 +
+ backend/app/api/__init__.py                        |     5 +
+ backend/app/api/auth.py                            |    81 +
+ backend/app/api/errors.py                          |    85 +
+ backend/app/api/main.py                            |    19 +
+ backend/app/api/routes.py                          |   268 +
+ backend/app/api/schemas.py                         |    39 +
+ backend/app/api/state.py                           |    52 +
+ backend/app/cli.py                                 |   424 +
+ backend/app/config.py                              |   252 +
+ backend/app/constants.py                           |    24 +
+ backend/app/db.py                                  |    18 +
+ backend/app/dotenv.py                              |    75 +
+ backend/app/healthz.py                             |    30 +
+ backend/app/ingest/__init__.py                     |     1 +
+ backend/app/ingest/evidence.py                     |    60 +
+ backend/app/ingest/importer.py                     |   103 +
+ backend/app/ingest/storage.py                      |    58 +
+ backend/app/ingest/worker.py                       |   478 +
+ backend/app/providers/__init__.py                  |     8 +
+ backend/app/providers/base.py                      |    75 +
+ backend/app/providers/generation.py                |   133 +
+ backend/app/providers/openai_compatible.py         |   109 +
+ backend/app/providers/registry.py                  |   114 +
+ backend/app/rag/__init__.py                        |     4 +
+ backend/app/rag/chat.py                            |   689 ++
+ backend/app/rag/chunker.py                         |   134 +
+ backend/app/rag/citations.py                       |    40 +
+ backend/app/rag/parser.py                          |    88 +
+ backend/app/rag/prompt.py                          |    77 +
+ backend/app/rag/retriever.py                       |   125 +
+ backend/app/sql.py                                 |    30 +
+ backend/requirements.txt                           |    12 +
+ docker-compose.yml                                 |    81 +
+ docker/backend.Dockerfile                          |    14 +
+ docker/web.Dockerfile                              |    13 +
+ ...257\271\347\205\247\346\212\245\345\221\212.md" |   106 +
+ ...237\272\347\272\277\346\212\245\345\221\212.md" |   125 +
+ eval/gate5_heldout_set.json                        |   288 +
+ eval/gate5_manual_review.json                      |    65 +
+ eval/gate5_question_set.json                       |  3429 ++++++
+ eval/gate5_topk8_manual_review.json                |    47 +
+ logs/compile.log                                   |     0
+ logs/gate1_0002_upgrade.log                        |    11 +
+ logs/gate1_0002_verify.log                         |    12 +
+ logs/gate1_cli_probe.log                           |    26 +
+ logs/gate1_evidence.json                           |   379 +
+ logs/gate1_evidence.log                            |   381 +
+ logs/gate1_import_idempotency.log                  |    26 +
+ logs/gate1_migration_offline.err                   |     5 +
+ logs/gate1_migration_offline.sql                   |   302 +
+ logs/gate1_mutation_check.log                      |     6 +
+ logs/gate1_probe_real.log                          |    61 +
+ logs/gate1_pytest.log                              |     2 +
+ logs/gate1_tests.log                               |    68 +
+ logs/gate2_api_tests_first.log                     |    18 +
+ logs/gate2_ask_inorder.log                         |   198 +
+ logs/gate2_ask_inorder_final.log                   |   198 +
+ logs/gate2_ask_no_answer.log                       |    99 +
+ logs/gate2_ask_qwen37plus.log                      |   198 +
+ logs/gate2_chat_probe.log                          |    44 +
+ logs/gate2_followup_diagnosis.json                 |   757 ++
+ logs/gate2_fresh_conversation.log                  |   178 +
+ logs/gate2_http_e2e.log                            |   114 +
+ logs/gate2_http_evidence.json                      |  1886 +++
+ logs/gate2_model_connectivity.log                  |     2 +
+ logs/gate2_multi_q1.log                            |   199 +
+ logs/gate2_multi_q2.log                            |   157 +
+ logs/gate2_near_scope_no_answer.log                |   100 +
+ logs/gate2_provision_students.log                  |     3 +
+ logs/gate2_pytest.log                              |     8 +
+ logs/gate2_qa_evidence.json                        |   551 +
+ logs/gate2_replay_and_db_readback.log              |   194 +
+ logs/gate2_replay_source_order.log                 |    56 +
+ logs/gate2_review_tests_first.log                  |    37 +
+ logs/gate2_second_compile.log                      |     0
+ logs/gate2_second_pytest.log                       |     8 +
+ logs/gate2_second_tests.log                        |     7 +
+ logs/gate2_smoke_v2_q1.json                        |   209 +
+ logs/gate2_smoke_v2_q2.json                        |   187 +
+ logs/gate2_tests.log                               |   109 +
+ logs/gate2_txt_import.log                          |    30 +
+ logs/gate2_txt_worker.log                          |     0
+ logs/gate2_uvicorn.log                             |   112 +
+ logs/gate3_browser_e2e.log                         |    64 +
+ logs/gate3_browser_evidence.json                   |   432 +
+ logs/gate3_browser_run.log                         |    65 +
+ logs/gate3_compile.log                             |     0
+ logs/gate3_pytest.log                              |     8 +
+ logs/gate3_screenshots/01_login.png                |   Bin 0 -> 35264 bytes
+ logs/gate3_screenshots/02_courses.png              |   Bin 0 -> 39765 bytes
+ logs/gate3_screenshots/03_chat_history.png         |   Bin 0 -> 60486 bytes
+ logs/gate3_screenshots/04_input_validation.png     |   Bin 0 -> 64208 bytes
+ logs/gate3_screenshots/05_generating.png           |   Bin 0 -> 66797 bytes
+ logs/gate3_screenshots/06_answer_q1.png            |   Bin 0 -> 93745 bytes
+ logs/gate3_screenshots/07_source_panel_pdf.png     |   Bin 0 -> 136865 bytes
+ logs/gate3_screenshots/08_pdf_page.png             |   Bin 0 -> 162103 bytes
+ logs/gate3_screenshots/09_followup_answer.png      |   Bin 0 -> 81625 bytes
+ logs/gate3_screenshots/10_feedback_selected.png    |   Bin 0 -> 81625 bytes
+ logs/gate3_screenshots/11_after_refresh.png        |   Bin 0 -> 81625 bytes
+ logs/gate3_screenshots/12_txt_source.png           |   Bin 0 -> 123110 bytes
+ .../12b_failed_keeps_question.png                  |   Bin 0 -> 65664 bytes
+ logs/gate3_screenshots/13_404_chinese_error.png    |   Bin 0 -> 66580 bytes
+ logs/gate3_screenshots/14_logout_login.png         |   Bin 0 -> 35264 bytes
+ logs/gate3_tests.log                               |     7 +
+ logs/gate3_ui_compile.log                          |     0
+ logs/gate3_ui_demo_cleanup.log                     |   153 +
+ logs/gate3_ui_e2e.log                              |   104 +
+ logs/gate3_ui_evidence.json                        |   899 ++
+ logs/gate3_ui_pytest.log                           |     8 +
+ logs/gate3_ui_qa_account.log                       |     4 +
+ logs/gate3_ui_run.log                              |    96 +
+ logs/gate3_ui_screenshots/01_login.png             |   Bin 0 -> 36066 bytes
+ logs/gate3_ui_screenshots/02_courses.png           |   Bin 0 -> 62022 bytes
+ logs/gate3_ui_screenshots/03_chat_history.png      |   Bin 0 -> 74315 bytes
+ logs/gate3_ui_screenshots/05_generating.png        |   Bin 0 -> 82921 bytes
+ logs/gate3_ui_screenshots/06_markdown_answer.png   |   Bin 0 -> 105337 bytes
+ logs/gate3_ui_screenshots/07_source_drawer_pdf.png |   Bin 0 -> 163497 bytes
+ logs/gate3_ui_screenshots/08_pdf_page.png          |   Bin 0 -> 162103 bytes
+ .../gate3_ui_screenshots/09_followup_codeblock.png |   Bin 0 -> 111515 bytes
+ logs/gate3_ui_screenshots/10_feedback_selected.png |   Bin 0 -> 114260 bytes
+ logs/gate3_ui_screenshots/11_after_refresh.png     |   Bin 0 -> 114274 bytes
+ logs/gate3_ui_screenshots/11b_relogin_feedback.png |   Bin 0 -> 7475 bytes
+ logs/gate3_ui_screenshots/12_txt_source.png        |   Bin 0 -> 168018 bytes
+ .../12b_failed_keeps_question.png                  |   Bin 0 -> 79665 bytes
+ logs/gate3_ui_screenshots/12c_retry_result.png     |   Bin 0 -> 95345 bytes
+ logs/gate3_ui_screenshots/12d_demo_scope_page3.png |   Bin 0 -> 158350 bytes
+ logs/gate3_ui_screenshots/13_404_chinese_error.png |   Bin 0 -> 78392 bytes
+ logs/gate3_ui_screenshots/14_logout_login.png      |   Bin 0 -> 38827 bytes
+ logs/gate3_ui_screenshots/15_narrow.png            |   Bin 0 -> 59013 bytes
+ logs/gate3_ui_screenshots/16_collapsed_sidebar.png |   Bin 0 -> 65889 bytes
+ logs/gate3_ui_tests.log                            |     7 +
+ logs/gate3_uvicorn.log                             |   781 ++
+ logs/gate3_vite.log                                |    23 +
+ logs/gate4_ab_evidence.json                        |  1503 +++
+ logs/gate4_after_evidence.json                     |   690 ++
+ logs/gate4_after_run.log                           |    52 +
+ logs/gate4_before_evidence.json                    |   809 ++
+ logs/gate4_before_run.log                          |    63 +
+ logs/gate4_browser_e2e.log                         |   105 +
+ logs/gate4_cleanup.log                             |   106 +
+ logs/gate4_cleanup_run.log                         |     1 +
+ logs/gate4_demo_history_cleanup.json               |    82 +
+ logs/gate4_http_e2e.log                            |   114 +
+ logs/gate4_import.log                              |    32 +
+ logs/gate4_import_final.log                        |   134 +
+ logs/gate4_make_pdf.log                            |     8 +
+ logs/gate4_pytest.log                              |     8 +
+ logs/gate4_secret_scan.json                        |    14 +
+ logs/gate4_secret_scan.log                         |     1 +
+ logs/gate4_tests.log                               |     7 +
+ logs/gate4_uvicorn.log                             |   769 ++
+ logs/gate4_web_build.log                           |    16 +
+ logs/gate5_baseline_metrics.json                   |   262 +
+ logs/gate5_baseline_metrics_topk8.json             |   273 +
+ logs/gate5_baseline_results.json                   |  7885 ++++++++++++
+ logs/gate5_baseline_run.log                        |    51 +
+ logs/gate5_browser_e2e.log                         |   105 +
+ logs/gate5_chunk_consistency.log                   |    13 +
+ logs/gate5_chunk_consistency_evidence.json         |   204 +
+ logs/gate5_chunk_sync.log                          |    23 +
+ logs/gate5_citation_spotcheck.log                  |    18 +
+ logs/gate5_citation_support.json                   |  2392 ++++
+ logs/gate5_citation_support_topk8.json             |  3177 +++++
+ logs/gate5_cleanup_run.log                         |     1 +
+ logs/gate5_corpus_chunks.json                      |  3218 +++++
+ logs/gate5_error_analysis.json                     |  3228 +++++
+ logs/gate5_error_analysis_topk8.json               |  3386 ++++++
+ logs/gate5_error_cases_dump.txt                    |    77 +
+ logs/gate5_final_config_probe.json                 |   235 +
+ logs/gate5_final_config_probe.log                  |     2 +
+ logs/gate5_final_regressions.log                   |    27 +
+ logs/gate5_freeze.log                              |    17 +
+ logs/gate5_frozen_config.json                      |   107 +
+ logs/gate5_gold_resolution.json                    |  1126 ++
+ logs/gate5_gold_resolution.log                     |    18 +
+ logs/gate5_heldout_absence_check.json              |   143 +
+ logs/gate5_heldout_results.json                    |  1685 +++
+ logs/gate5_heldout_results_topk5.json              |  1415 +++
+ logs/gate5_heldout_run.log                         |    11 +
+ logs/gate5_heldout_run_topk5.log                   |    11 +
+ logs/gate5_heldout_score.json                      |   231 +
+ logs/gate5_heldout_score.log                       |    15 +
+ logs/gate5_heldout_score_topk5.json                |   230 +
+ logs/gate5_heldout_score_topk5.log                 |    15 +
+ logs/gate5_heldout_verify.log                      |    10 +
+ logs/gate5_judge_results.json                      |   655 +
+ logs/gate5_judge_results_topk8.json                |   651 +
+ logs/gate5_manual_review_dump.txt                  |   121 +
+ logs/gate5_manual_worksheet.json                   |   938 ++
+ logs/gate5_manual_worksheet_topk8.json             |  1172 ++
+ logs/gate5_pdf_citation_check.json                 |  3336 +++++
+ logs/gate5_pdf_citation_check_topk8.json           |  4550 +++++++
+ logs/gate5_probe_results.json                      |   329 +
+ logs/gate5_probe_run.log                           |     3 +
+ logs/gate5_regressions.log                         |    28 +
+ logs/gate5_reverted_uvicorn.log                    |   178 +
+ logs/gate5_review_worksheet.txt                    |   895 ++
+ logs/gate5_review_worksheet_topk8.txt              |   968 ++
+ logs/gate5_score_run.log                           |   182 +
+ logs/gate5_score_wording_fix.log                   |    93 +
+ logs/gate5_script_probe.json                       |   235 +
+ logs/gate5_secret_scan.log                         |     1 +
+ logs/gate5_spotcheck_wording_fix.log               |    18 +
+ logs/gate5_topk8_probe.json                        |   262 +
+ logs/gate5_topk8_probe.log                         |     2 +
+ logs/gate5_topk8_rescore.log                       |    97 +
+ logs/gate5_topk8_results.json                      | 12116 +++++++++++++++++++
+ logs/gate5_topk8_run.log                           |    51 +
+ logs/gate5_topk8_score_run.log                     |   137 +
+ logs/gate5_topk8_semantic_dump.txt                 |   145 +
+ logs/gate5_topk8_semantic_sample.json              |   290 +
+ logs/gate5_topk8_spotcheck.log                     |    18 +
+ logs/gate5_topk8_uvicorn.log                       |   133 +
+ logs/gate5_topk_browser_e2e.log                    |   105 +
+ logs/gate5_topk_cleanup_run.log                    |     1 +
+ logs/gate5_topk_compare.log                        |    24 +
+ logs/gate5_topk_comparison.json                    |  1221 ++
+ logs/gate5_topk_final_tests.log                    |     9 +
+ logs/gate5_topk_regressions.log                    |    20 +
+ logs/gate5_topk_secret_scan.log                    |     1 +
+ logs/gate5_topk_token_usage.json                   |    72 +
+ logs/gate5_topk_token_usage.log                    |     3 +
+ tests/gate2_followup_diagnosis.py                  |   140 +
+ tests/gate4_cleanup_demo_history.py                |    76 +
+ tests/gate4_make_demo_pdf.py                       |   122 +
+ tests/gate4_rag_regression.py                      |   275 +
+ tests/gate4_secret_scan.py                         |    57 +
+ tests/gate5_chunk_course_consistency.py            |   199 +
+ tests/gate5_citation_spotcheck.py                  |   135 +
+ tests/gate5_eval_run.py                            |   201 +
+ tests/gate5_eval_score.py                          |   375 +
+ tests/gate5_freeze_config.py                       |    93 +
+ tests/gate5_heldout_score.py                       |    74 +
+ tests/gate5_heldout_verify.py                      |    94 +
+ tests/gate5_resolve_gold.py                        |   112 +
+ tests/gate5_topk8_spotcheck_dump.py                |    58 +
+ tests/gate5_topk_compare.py                        |   130 +
+ tests/gate5_topk_token_usage.py                    |    72 +
+ tests/http_e2e_gate2.py                            |   465 +
+ tests/test_gate1_fixes.py                          |   743 ++
+ tests/test_gate1_followup.py                       |   149 +
+ tests/test_gate1_logic.py                          |   297 +
+ tests/test_gate2_api.py                            |   208 +
+ tests/test_gate2_chat.py                           |   218 +
+ tests/test_gate2_review_fixes.py                   |   502 +
+ tests/test_gate2_second_review.py                  |   464 +
+ tests/test_gate4_prompt.py                         |   107 +
+ tests/test_gate5_contract.py                       |   340 +
+ tests/verify_0002_real_db.py                       |   126 +
+ web/.env.example                                   |     5 +
+ web/index.html                                     |    12 +
+ web/nginx.conf                                     |    20 +
+ web/package-lock.json                              |  1706 +++
+ web/package.json                                   |    27 +
+ web/placeholder/index.html                         |     7 +
+ web/src/App.vue                                    |    48 +
+ web/src/api/client.ts                              |   123 +
+ web/src/api/retry.ts                               |    42 +
+ web/src/api/types.ts                               |   106 +
+ web/src/components/AnswerText.vue                  |    32 +
+ web/src/components/FeedbackBar.vue                 |    26 +
+ web/src/components/SourcePanel.vue                 |    73 +
+ web/src/main.ts                                    |    19 +
+ web/src/router.ts                                  |    27 +
+ web/src/stores/session.ts                          |    37 +
+ web/src/styles.css                                 |   335 +
+ web/src/utils/markdown.ts                          |   119 +
+ web/src/views/ChatView.vue                         |   371 +
+ web/src/views/CoursesView.vue                      |    79 +
+ web/src/views/LoginView.vue                        |    60 +
+ web/tests/browser_e2e_gate3.mjs                    |   591 +
+ web/tsconfig.json                                  |    20 +
+ web/vite.config.ts                                 |    38 +
+ 287 files changed, 92728 insertions(+)

@@ -1,0 +1,273 @@
+{
+  "generated_at": "2026-12-26T08:54:02+08:00",
+  "basis": "logs/gate5_topk8_results.json 的 50 次真实 /chat；无模拟、无补测、无插补",
+  "sample_counts": {
+    "total": 50,
+    "answerable": 40,
+    "no_answer": 10,
+    "by_type": {
+      "基础概念": 20,
+      "概念比较": 10,
+      "跨章节/跨文档": 10,
+      "资料中无答案": 10
+    },
+    "no_answer_subtypes": {
+      "考试范围/老师要求类": 5,
+      "相关概念存在但细节缺失": 5
+    },
+    "citations": 192,
+    "reference_points": 153
+  },
+  "frozen": {
+    "source_sha256_ok": true,
+    "corpus_ok": true,
+    "chunk_course_consistent": true,
+    "config": {
+      "provider": "openai_compatible",
+      "model": "text-embedding-v4",
+      "model_version": "text-embedding-v4",
+      "dim": 1024,
+      "base_url_id": "aliyun-bailian-beijing",
+      "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+      "chunker_version": "para-char-v1",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "model_identity_verification": "independent",
+      "generation_provider": "openai_compatible",
+      "generation_model": "qwen3.8-flash",
+      "generation_model_version": "qwen3.8-flash",
+      "generation_base_url_id": "aliyun-bailian-beijing",
+      "prompt_version": "grounded-v3",
+      "top_k": 5
+    }
+  },
+  "runtime_config": {
+    "top_k": 8,
+    "prompt_version": "grounded-v3",
+    "generation_model": "qwen3.8-flash",
+    "embedding_model": "text-embedding-v4",
+    "embedding_dim": 1024,
+    "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+    "chunk_size": 800,
+    "chunk_overlap": 120
+  },
+  "hit_at_5": {
+    "denominator": 40,
+    "hits": 35,
+    "rate": 0.875,
+    "definition": "40 道可回答问题中，真实检索候选前 5 个 chunk_id 与标注 gold_chunk_ids 有交集的比例"
+  },
+  "hit_at_full_k": {
+    "hits": 39,
+    "denominator": 40,
+    "candidate_count": 8,
+    "definition": "该轮实际送入生成的全部候选 chunk 与 gold 有交集的比例；TOP_K=5 时与 Hit@5 相同"
+  },
+  "page_hit_at_5": {
+    "hits": 35,
+    "denominator": 40,
+    "rate": 0.875,
+    "definition": "辅助口径：候选前 5 个中，文件名相同且 chunk 的 page_start <= 标注物理页 <= page_end（页面区间重叠）"
+  },
+  "reference_point_keyword_coverage": {
+    "matching": "any_of 子串匹配（去空白后 in 判断），由维护者侧 AI 助手辅助标注的等价说法，非人类评审",
+    "macro_mean_per_question": 0.9292,
+    "micro_points_hit_rate": 0.9346,
+    "total_points": 153,
+    "points_hit": 143,
+    "fully_covered_questions": 31,
+    "fully_covered_rate": 0.775,
+    "definition": "只检验参考要点是否以任一等价说法出现；逐题均值(macro)与要点级微平均(micro)口径不同，分开报告；不等同于开放式正确率或人工评分"
+  },
+  "second_model_point_review": {
+    "model": "qwen3.7-plus",
+    "calls": 40,
+    "ok": 40,
+    "verdicts": {
+      "fully_correct": 29,
+      "partially_correct": 11
+    },
+    "note": "第二模型要点评审（同供应商，非独立第三方）；fully/partially/incorrect 只表示参考要点覆盖，不代表整体正确性；未检查引用语义、未做事实审计；人工/原 PDF 核对仍是主依据"
+  },
+  "citation_locatability": {
+    "citations_checked": 192,
+    "levels": {
+      "pdf_text_confirmed": 192
+    },
+    "definition": "逐条 PyMuPDF 对照所标 PDF 物理页文本的 12 字 shingle 重叠；只证明来源可定位/文本一致，不等于语义支持"
+  },
+  "citation_auto_stratification": {
+    "levels": {
+      "gold_annotated_page": 57,
+      "point_keyword_overlap": 86,
+      "no_annotated_support": 49
+    },
+    "total": 192,
+    "definition": "gold_annotated_page=引用落在标注原页；point_keyword_overlap=引用片段含参考要点关键词；no_annotated_support=两者都无（review flag，不判定为错误引用）"
+  },
+  "citation_semantic_spot_check": {
+    "sample_size": 24,
+    "verdicts": {
+      "supported": 23,
+      "partial": 1,
+      "unsupported": 0
+    },
+    "not_semantically_reviewed": 168,
+    "reviewer": "维护者侧 AI 助手辅助逐条复核，非第三方人类评审",
+    "definition": "分层抽查的引用语义支持判断；未抽查部分不做逐条语义判断"
+  },
+  "no_answer_refusal": {
+    "denominator": 10,
+    "correct": 10,
+    "rate": 1.0,
+    "definition": "status=insufficient_evidence 且固定文案且 sources=[] 三者同时满足；grounded-v3 加固后的 in-sample 基线，不宣称泛化拒答率"
+  },
+  "status_distribution": {
+    "completed": 40,
+    "insufficient_evidence": 10
+  },
+  "latency": {
+    "embedding_ms": {
+      "n": 50,
+      "mean_ms": 242.11,
+      "median_ms": 229.8,
+      "p95_ms": 338.61,
+      "min_ms": 185.39,
+      "max_ms": 541.35
+    },
+    "retrieval_ms": {
+      "n": 50,
+      "mean_ms": 53.38,
+      "median_ms": 53.0,
+      "p95_ms": 57.93,
+      "min_ms": 50.08,
+      "max_ms": 60.69
+    },
+    "generation_ms": {
+      "n": 50,
+      "mean_ms": 17833.89,
+      "median_ms": 12911.14,
+      "p95_ms": 45573.77,
+      "min_ms": 2972.04,
+      "max_ms": 119897.7
+    },
+    "backend_total_ms": {
+      "n": 50,
+      "mean_ms": 18173.51,
+      "median_ms": 13253.06,
+      "p95_ms": 45897.58,
+      "min_ms": 3296.45,
+      "max_ms": 120236.03
+    },
+    "http_total_ms": {
+      "n": 50,
+      "mean_ms": 18229.51,
+      "median_ms": 13320.26,
+      "p95_ms": 45972.35,
+      "min_ms": 3318.6,
+      "max_ms": 120329.0
+    }
+  },
+  "review_flags": {
+    "citation_without_annotated_support": {
+      "count": 24,
+      "ids": [
+        "B03",
+        "B04",
+        "B05",
+        "B07",
+        "B09",
+        "B10",
+        "B13",
+        "B14",
+        "B16",
+        "B17",
+        "C01",
+        "C03",
+        "C04",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "X01",
+        "X03",
+        "X05",
+        "X07",
+        "X08",
+        "X09"
+      ]
+    }
+  },
+  "error_labels": {
+    "clean": {
+      "count": 39,
+      "ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B16",
+        "B18",
+        "B19",
+        "B20",
+        "C03",
+        "C04",
+        "C05",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "X03",
+        "X06",
+        "X08",
+        "X09",
+        "X10",
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10"
+      ]
+    },
+    "incomplete_key_points": {
+      "count": 9,
+      "ids": [
+        "B10",
+        "B15",
+        "B17",
+        "C02",
+        "X01",
+        "X02",
+        "X04",
+        "X05",
+        "X07"
+      ]
+    },
+    "retrieval_miss": {
+      "count": 5,
+      "ids": [
+        "C01",
+        "C06",
+        "X01",
+        "X05",
+        "X07"
+      ]
+    }
+  },
+  "limits": "只报告真实运行结果；正确性不是单一模型自评；引用语义支持只对分层抽查样本成立；无答案结果是 in-sample 基线；未做第三方人类评审。"
+}

@@ -1,0 +1,82 @@
+{
+  "username": "gate2_demo",
+  "kept_conversation_ids": [
+    12,
+    17,
+    20
+  ],
+  "deleted_rows": {
+    "feedback": 1,
+    "message_sources": 23,
+    "chat_turns": 9,
+    "messages": 18,
+    "conversations": 6
+  },
+  "before": {
+    "count": 9,
+    "conversations": [
+      {
+        "id": 12,
+        "title": "中序遍历是什么？"
+      },
+      {
+        "id": 17,
+        "title": "这门课期末考试的题型、分值分布和补考安排是什么？"
+      },
+      {
+        "id": 20,
+        "title": "TXT 资料能跳转到 PDF 的某一页吗？"
+      },
+      {
+        "id": 231,
+        "title": "中序遍历是什么？"
+      },
+      {
+        "id": 232,
+        "title": "新对话"
+      },
+      {
+        "id": 233,
+        "title": "TXT 资料能跳转到 PDF 的某一页吗？"
+      },
+      {
+        "id": 234,
+        "title": "中序遍历是什么？"
+      },
+      {
+        "id": 235,
+        "title": "中序遍历是什么？"
+      },
+      {
+        "id": 236,
+        "title": "这门课期末考试的题型、分值分布和补考安排是什么？"
+      }
+    ]
+  },
+  "deleted_conversation_count": 6,
+  "deleted_conversation_ids": [
+    231,
+    232,
+    233,
+    234,
+    235,
+    236
+  ],
+  "after": {
+    "count": 3,
+    "conversations": [
+      {
+        "id": 12,
+        "title": "中序遍历是什么？"
+      },
+      {
+        "id": 17,
+        "title": "这门课期末考试的题型、分值分布和补考安排是什么？"
+      },
+      {
+        "id": 20,
+        "title": "TXT 资料能跳转到 PDF 的某一页吗？"
+      }
+    ]
+  }
+}

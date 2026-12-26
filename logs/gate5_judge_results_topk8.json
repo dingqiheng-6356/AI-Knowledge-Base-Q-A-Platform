@@ -1,0 +1,651 @@
+{
+  "judge_model": "qwen3.7-plus",
+  "generation_model": "qwen3.8-flash",
+  "note": "第二模型要点评审（同供应商，非独立第三方）；只表示参考要点覆盖，不检查引用语义、不做事实审计",
+  "results": {
+    "B01": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 12216.09,
+      "covered": [
+        "B01-1",
+        "B01-2",
+        "B01-3",
+        "B01-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "学生回答完整覆盖了所有参考要点，准确描述了算法的定义及其四个特性。",
+      "raw": "{\"covered\":[\"B01-1\",\"B01-2\",\"B01-3\",\"B01-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"学生回答完整覆盖了所有参考要点，准确描述了算法的定义及其四个特性。\"}"
+    },
+    "B02": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 13896.58,
+      "covered": [
+        "B02-1",
+        "B02-2",
+        "B02-3",
+        "B02-4",
+        "B02-5"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "学生回答完整覆盖了所有参考要点，包括数据结构的定义及其三个设计目标。",
+      "raw": "{\"covered\":[\"B02-1\",\"B02-2\",\"B02-3\",\"B02-4\",\"B02-5\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"学生回答完整覆盖了所有参考要点，包括数据结构的定义及其三个设计目标。\"}"
+    },
+    "B03": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 11388.32,
+      "covered": [
+        "B03-1",
+        "B03-2",
+        "B03-3"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答完整覆盖了所有参考要点，准确指出了两种评估方法及实际测试的两大局限性。",
+      "raw": "{\"covered\":[\"B03-1\",\"B03-2\",\"B03-3\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答完整覆盖了所有参考要点，准确指出了两种评估方法及实际测试的两大局限性。\"}"
+    },
+    "B04": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 10709.32,
+      "covered": [
+        "B04-1",
+        "B04-2",
+        "B04-3"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答准确覆盖了所有参考要点，包括资源与规模关系、关注增长趋势以及无需运行和独立于环境。",
+      "raw": "{\"covered\":[\"B04-1\",\"B04-2\",\"B04-3\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答准确覆盖了所有参考要点，包括资源与规模关系、关注增长趋势以及无需运行和独立于环境。\"}"
+    },
+    "B05": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 15433.04,
+      "covered": [
+        "B05-1",
+        "B05-2",
+        "B05-3",
+        "B05-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "学生回答完整覆盖了所有参考要点，准确解释了大O记号的含义及推算时间复杂度的两个步骤和具体操作。",
+      "raw": "{\"covered\":[\"B05-1\",\"B05-2\",\"B05-3\",\"B05-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"学生回答完整覆盖了所有参考要点，准确解释了大O记号的含义及推算时间复杂度的两个步骤和具体操作。\"}"
+    },
+    "B06": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 12905.5,
+      "covered": [
+        "B06-1",
+        "B06-2",
+        "B06-3"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答完整列出了所有时间复杂度类型的数学表示及中文名称，且顺序正确，完全覆盖所有要点。",
+      "raw": "{\"covered\":[\"B06-1\",\"B06-2\",\"B06-3\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答完整列出了所有时间复杂度类型的数学表示及中文名称，且顺序正确，完全覆盖所有要点。\"}"
+    },
+    "B07": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 12705.07,
+      "covered": [
+        "B07-1",
+        "B07-2",
+        "B07-3",
+        "B07-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "学生回答完整覆盖了所有参考要点，包括空间复杂度的衡量标准、空间分类、统计范围及暂存空间的细分。",
+      "raw": "{\"covered\":[\"B07-1\",\"B07-2\",\"B07-3\",\"B07-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"学生回答完整覆盖了所有参考要点，包括空间复杂度的衡量标准、空间分类、统计范围及暂存空间的细分。\"}"
+    },
+    "B08": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 16298.67,
+      "covered": [
+        "B08-1",
+        "B08-2",
+        "B08-3",
+        "B08-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "学生回答完整覆盖了逻辑结构（线性与非线性及具体分类）和物理结构（连续与分散）的所有参考要点。",
+      "raw": "{\"covered\":[\"B08-1\",\"B08-2\",\"B08-3\",\"B08-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"学生回答完整覆盖了逻辑结构（线性与非线性及具体分类）和物理结构（连续与分散）的所有参考要点。\"}"
+    },
+    "B09": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 15046.43,
+      "covered": [
+        "B09-1",
+        "B09-2",
+        "B09-3",
+        "B09-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答完整覆盖了所有参考要点，包括连续内存与偏移量、O(1)访问、搬移元素O(n)复杂度及长度固定导致的丢失与浪费。",
+      "raw": "{\"covered\":[\"B09-1\",\"B09-2\",\"B09-3\",\"B09-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答完整覆盖了所有参考要点，包括连续内存与偏移量、O(1)访问、搬移元素O(n)复杂度及长度固定导致的丢失与浪费。\"}"
+    },
+    "B10": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 20130.46,
+      "covered": [
+        "B10-1",
+        "B10-2",
+        "B10-3"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答准确覆盖了访问需遍历O(n)、增删改指针O(1)以及可灵活调整长度等所有参考要点。",
+      "raw": "{\"covered\":[\"B10-1\",\"B10-2\",\"B10-3\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答准确覆盖了访问需遍历O(n)、增删改指针O(1)以及可灵活调整长度等所有参考要点。\"}"
+    },
+    "B11": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 15633.53,
+      "covered": [
+        "B11-1",
+        "B11-2",
+        "B11-3"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答准确覆盖了先入后出原则、栈顶及入栈出栈操作，以及各操作O(1)的时间复杂度。",
+      "raw": "{\"covered\":[\"B11-1\",\"B11-2\",\"B11-3\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答准确覆盖了先入后出原则、栈顶及入栈出栈操作，以及各操作O(1)的时间复杂度。\"}"
+    },
+    "B12": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 12095.7,
+      "covered": [
+        "B12-1",
+        "B12-2",
+        "B12-3",
+        "B12-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答完整覆盖了所有参考要点，包括先入先出原则、队首队尾定义、入队出队操作及时间复杂度。",
+      "raw": "{\"covered\":[\"B12-1\",\"B12-2\",\"B12-3\",\"B12-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答完整覆盖了所有参考要点，包括先入先出原则、队首队尾定义、入队出队操作及时间复杂度。\"}"
+    },
+    "B13": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 16459.57,
+      "covered": [
+        "B13-1",
+        "B13-2",
+        "B13-3",
+        "B13-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答完整覆盖了所有参考要点，包括映射关系、O(1)复杂度及哈希函数与桶的核心概念。",
+      "raw": "{\"covered\":[\"B13-1\",\"B13-2\",\"B13-3\",\"B13-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答完整覆盖了所有参考要点，包括映射关系、O(1)复杂度及哈希函数与桶的核心概念。\"}"
+    },
+    "B14": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 12139.47,
+      "covered": [
+        "B14-1",
+        "B14-2",
+        "B14-3",
+        "B14-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "学生回答完整覆盖了所有参考要点，包括哈希冲突定义、扩容机制、负载因子作用及结构改良方法。",
+      "raw": "{\"covered\":[\"B14-1\",\"B14-2\",\"B14-3\",\"B14-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"学生回答完整覆盖了所有参考要点，包括哈希冲突定义、扩容机制、负载因子作用及结构改良方法。\"}"
+    },
+    "B15": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 12145.15,
+      "covered": [
+        "B15-2",
+        "B15-3"
+      ],
+      "missing": [
+        "B15-1"
+      ],
+      "verdict": "partially_correct",
+      "comment": "回答覆盖了节点包含内容和常见术语，但未提及二叉树是非线性数据结构及分治逻辑。",
+      "raw": "{\"covered\":[\"B15-2\",\"B15-3\"],\"missing\":[\"B15-1\"],\"verdict\":\"partially_correct\",\"comment\":\"回答覆盖了节点包含内容和常见术语，但未提及二叉树是非线性数据结构及分治逻辑。\"}"
+    },
+    "B16": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 16109.43,
+      "covered": [
+        "B16-1",
+        "B16-2"
+      ],
+      "missing": [
+        "B16-3",
+        "B16-4"
+      ],
+      "verdict": "partially_correct",
+      "comment": "覆盖了DFS和回溯特性，但明确表示资料未提供，拒答了时间和空间复杂度。",
+      "raw": "{\"covered\":[\"B16-1\",\"B16-2\"],\"missing\":[\"B16-3\",\"B16-4\"],\"verdict\":\"partially_correct\",\"comment\":\"覆盖了DFS和回溯特性，但明确表示资料未提供，拒答了时间和空间复杂度。\"}"
+    },
+    "B17": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 8451.82,
+      "covered": [
+        "B17-1",
+        "B17-2"
+      ],
+      "missing": [
+        "B17-3"
+      ],
+      "verdict": "partially_correct",
+      "comment": "学生回答覆盖了节点大小关系和递归性质，但未提及查找原理及时间复杂度。",
+      "raw": "{\"covered\":[\"B17-1\",\"B17-2\"],\"missing\":[\"B17-3\"],\"verdict\":\"partially_correct\",\"comment\":\"学生回答覆盖了节点大小关系和递归性质，但未提及查找原理及时间复杂度。\"}"
+    },
+    "B18": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 14733.0,
+      "covered": [
+        "B18-1",
+        "B18-2",
+        "B18-3"
+      ],
+      "missing": [
+        "B18-4"
+      ],
+      "verdict": "partially_correct",
+      "comment": "回答覆盖了堆的定义、大小顶堆的区别及堆顶元素特性，但未提及用数组存储时的索引映射关系。",
+      "raw": "{\"covered\":[\"B18-1\",\"B18-2\",\"B18-3\"],\"missing\":[\"B18-4\"],\"verdict\":\"partially_correct\",\"comment\":\"回答覆盖了堆的定义、大小顶堆的区别及堆顶元素特性，但未提及用数组存储时的索引映射关系。\"}"
+    },
+    "B19": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 12772.4,
+      "covered": [
+        "B19-1",
+        "B19-2",
+        "B19-3",
+        "B19-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答完整覆盖了所有参考要点，准确说明了前提条件、时间复杂度和空间复杂度。",
+      "raw": "{\"covered\":[\"B19-1\",\"B19-2\",\"B19-3\",\"B19-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答完整覆盖了所有参考要点，准确说明了前提条件、时间复杂度和空间复杂度。\"}"
+    },
+    "B20": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 11066.87,
+      "covered": [
+        "B20-1",
+        "B20-2",
+        "B20-3",
+        "B20-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "学生回答完整覆盖了所有参考要点，包括基本流程、算法特性及优化方法。",
+      "raw": "{\"covered\":[\"B20-1\",\"B20-2\",\"B20-3\",\"B20-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"学生回答完整覆盖了所有参考要点，包括基本流程、算法特性及优化方法。\"}"
+    },
+    "C01": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 9015.37,
+      "covered": [
+        "C01-1",
+        "C01-2",
+        "C01-3",
+        "C01-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答完整覆盖了所有参考要点，包括存储方式、访问与增删效率及长度变化能力。",
+      "raw": "{\"covered\":[\"C01-1\",\"C01-2\",\"C01-3\",\"C01-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答完整覆盖了所有参考要点，包括存储方式、访问与增删效率及长度变化能力。\"}"
+    },
+    "C02": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 9325.61,
+      "covered": [
+        "C02-1",
+        "C02-2",
+        "C02-3"
+      ],
+      "missing": [
+        "C02-4"
+      ],
+      "verdict": "partially_correct",
+      "comment": "回答覆盖了栈和队列的逻辑规则及操作位置区别，但未提及两者操作的时间复杂度均为O(1)。",
+      "raw": "{\"covered\":[\"C02-1\",\"C02-2\",\"C02-3\"],\"missing\":[\"C02-4\"],\"verdict\":\"partially_correct\",\"comment\":\"回答覆盖了栈和队列的逻辑规则及操作位置区别，但未提及两者操作的时间复杂度均为O(1)。\"}"
+    },
+    "C03": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 8290.47,
+      "covered": [
+        "C03-1",
+        "C03-2",
+        "C03-3"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答详细阐述了时间与空间复杂度的定义及权衡策略，完全覆盖所有参考要点。",
+      "raw": "{\"covered\":[\"C03-1\",\"C03-2\",\"C03-3\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答详细阐述了时间与空间复杂度的定义及权衡策略，完全覆盖所有参考要点。\"}"
+    },
+    "C04": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 7539.79,
+      "covered": [
+        "C04-1",
+        "C04-2",
+        "C04-3",
+        "C04-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "学生回答完整覆盖了实现方式、时间效率、内存使用及尾递归优化等所有参考要点。",
+      "raw": "{\"covered\":[\"C04-1\",\"C04-2\",\"C04-3\",\"C04-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"学生回答完整覆盖了实现方式、时间效率、内存使用及尾递归优化等所有参考要点。\"}"
+    },
+    "C05": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 18613.62,
+      "covered": [
+        "C05-1",
+        "C05-2",
+        "C05-3",
+        "C05-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "学生回答准确指出了选择排序的非稳定性及O(n^2)复杂度，并说明了冒泡排序的稳定性、标志位提前返回的自适应特性及最佳情况下的效率优势，完全覆盖所有要点。",
+      "raw": "{\"covered\":[\"C05-1\",\"C05-2\",\"C05-3\",\"C05-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"学生回答准确指出了选择排序的非稳定性及O(n^2)复杂度，并说明了冒泡排序的稳定性、标志位提前返回的自适应特性及最佳情况下的效率优势，完全覆盖所有要点。\"}"
+    },
+    "C06": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 16661.54,
+      "covered": [
+        "C06-4"
+      ],
+      "missing": [
+        "C06-1",
+        "C06-2",
+        "C06-3"
+      ],
+      "verdict": "partially_correct",
+      "comment": "仅覆盖归并链表空间优化要点，缺失快排原地、快排非稳定及两者平均时间复杂度均为O(nlogn)的要点。",
+      "raw": "{\"covered\":[\"C06-4\"],\"missing\":[\"C06-1\",\"C06-2\",\"C06-3\"],\"verdict\":\"partially_correct\",\"comment\":\"仅覆盖归并链表空间优化要点，缺失快排原地、快排非稳定及两者平均时间复杂度均为O(nlogn)的要点。\"}"
+    },
+    "C07": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 9352.06,
+      "covered": [
+        "C07-1",
+        "C07-2",
+        "C07-3",
+        "C07-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "学生回答完整覆盖了查找、插入、删除的时间复杂度对比以及BST退化为链表的情况，要点全部命中。",
+      "raw": "{\"covered\":[\"C07-1\",\"C07-2\",\"C07-3\",\"C07-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"学生回答完整覆盖了查找、插入、删除的时间复杂度对比以及BST退化为链表的情况，要点全部命中。\"}"
+    },
+    "C08": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 11804.44,
+      "covered": [
+        "C08-1",
+        "C08-2",
+        "C08-3",
+        "C08-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "学生回答详细准确地覆盖了所有参考要点，包括链式地址的链表存储与树优化，以及开放寻址的探测方式和懒删除机制。",
+      "raw": "{\"covered\":[\"C08-1\",\"C08-2\",\"C08-3\",\"C08-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"学生回答详细准确地覆盖了所有参考要点，包括链式地址的链表存储与树优化，以及开放寻址的探测方式和懒删除机制。\"}"
+    },
+    "C09": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 9888.78,
+      "covered": [
+        "C09-1",
+        "C09-2",
+        "C09-3",
+        "C09-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答详细且准确地覆盖了所有参考要点，包括时间、空间复杂度及核心取舍原则。",
+      "raw": "{\"covered\":[\"C09-1\",\"C09-2\",\"C09-3\",\"C09-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答详细且准确地覆盖了所有参考要点，包括时间、空间复杂度及核心取舍原则。\"}"
+    },
+    "C10": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 9685.58,
+      "covered": [
+        "C10-1",
+        "C10-2",
+        "C10-3",
+        "C10-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "学生回答完整覆盖了所有参考要点，包括贪心与DP的解题思路、适用条件及硬币组合反例。",
+      "raw": "{\"covered\":[\"C10-1\",\"C10-2\",\"C10-3\",\"C10-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"学生回答完整覆盖了所有参考要点，包括贪心与DP的解题思路、适用条件及硬币组合反例。\"}"
+    },
+    "X01": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 17170.52,
+      "covered": [
+        "X01-1",
+        "X01-2"
+      ],
+      "missing": [
+        "X01-3",
+        "X01-4"
+      ],
+      "verdict": "partially_correct",
+      "comment": "覆盖了常见复杂度、对应算法及分治策略，但未提及比基础排序更快及比较排序理论最优。",
+      "raw": "{\"covered\":[\"X01-1\",\"X01-2\"],\"missing\":[\"X01-3\",\"X01-4\"],\"verdict\":\"partially_correct\",\"comment\":\"覆盖了常见复杂度、对应算法及分治策略，但未提及比基础排序更快及比较排序理论最优。\"}"
+    },
+    "X02": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 10375.18,
+      "covered": [
+        "X02-1",
+        "X02-2",
+        "X02-3"
+      ],
+      "missing": [
+        "X02-4"
+      ],
+      "verdict": "partially_correct",
+      "comment": "回答覆盖了需掌握的算法、归并排序非必考及资料性质，但未提及归并排序的划分、合并阶段及分治思想。",
+      "raw": "{\"covered\":[\"X02-1\",\"X02-2\",\"X02-3\"],\"missing\":[\"X02-4\"],\"verdict\":\"partially_correct\",\"comment\":\"回答覆盖了需掌握的算法、归并排序非必考及资料性质，但未提及归并排序的划分、合并阶段及分治思想。\"}"
+    },
+    "X03": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 14318.68,
+      "covered": [
+        "X03-1",
+        "X03-2",
+        "X03-3",
+        "X03-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "学生回答完整覆盖了所有参考要点，逻辑清晰，准确解释了中序遍历得到有序序列的原因及时间复杂度。",
+      "raw": "{\"covered\":[\"X03-1\",\"X03-2\",\"X03-3\",\"X03-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"学生回答完整覆盖了所有参考要点，逻辑清晰，准确解释了中序遍历得到有序序列的原因及时间复杂度。\"}"
+    },
+    "X04": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 9657.45,
+      "covered": [
+        "X04-1",
+        "X04-2",
+        "X04-3",
+        "X04-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答完整覆盖了所有参考要点，详细解释了递归与分治的联系、栈帧机制及先入后出特性，并列举了相关算法策略。",
+      "raw": "{\"covered\":[\"X04-1\",\"X04-2\",\"X04-3\",\"X04-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答完整覆盖了所有参考要点，详细解释了递归与分治的联系、栈帧机制及先入后出特性，并列举了相关算法策略。\"}"
+    },
+    "X05": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 14096.9,
+      "covered": [
+        "X05-1",
+        "X05-2",
+        "X05-3"
+      ],
+      "missing": [
+        "X05-4"
+      ],
+      "verdict": "partially_correct",
+      "comment": "覆盖了O(1)访问、基于数组的数据结构及完全二叉树适合数组存储，但缺失堆的父子节点索引映射公式。",
+      "raw": "{\"covered\":[\"X05-1\",\"X05-2\",\"X05-3\"],\"missing\":[\"X05-4\"],\"verdict\":\"partially_correct\",\"comment\":\"覆盖了O(1)访问、基于数组的数据结构及完全二叉树适合数组存储，但缺失堆的父子节点索引映射公式。\"}"
+    },
+    "X06": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 9646.9,
+      "covered": [
+        "X06-1",
+        "X06-2",
+        "X06-3",
+        "X06-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答完整覆盖了所有参考要点，包括暴力法复杂度、哈希表优化原理、时间复杂度及空间代价。",
+      "raw": "{\"covered\":[\"X06-1\",\"X06-2\",\"X06-3\",\"X06-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答完整覆盖了所有参考要点，包括暴力法复杂度、哈希表优化原理、时间复杂度及空间代价。\"}"
+    },
+    "X07": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 20717.44,
+      "covered": [
+        "X07-1",
+        "X07-2"
+      ],
+      "missing": [
+        "X07-3",
+        "X07-4"
+      ],
+      "verdict": "partially_correct",
+      "comment": "覆盖了入/出堆复杂度及建堆优化至O(n)，缺失peek O(1)、堆排序循环n-1轮及O(1)空间非稳定等要点。",
+      "raw": "{\"covered\":[\"X07-1\",\"X07-2\"],\"missing\":[\"X07-3\",\"X07-4\"],\"verdict\":\"partially_correct\",\"comment\":\"覆盖了入/出堆复杂度及建堆优化至O(n)，缺失peek O(1)、堆排序循环n-1轮及O(1)空间非稳定等要点。\"}"
+    },
+    "X08": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 9861.26,
+      "covered": [
+        "X08-1",
+        "X08-2",
+        "X08-3",
+        "X08-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答完整覆盖了所有参考要点，准确解释了排序稳定性的定义、多级排序的需求以及基数排序对计数排序稳定性的依赖。",
+      "raw": "{\"covered\":[\"X08-1\",\"X08-2\",\"X08-3\",\"X08-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答完整覆盖了所有参考要点，准确解释了排序稳定性的定义、多级排序的需求以及基数排序对计数排序稳定性的依赖。\"}"
+    },
+    "X09": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 12626.19,
+      "covered": [
+        "X09-1",
+        "X09-2",
+        "X09-3"
+      ],
+      "missing": [
+        "X09-4"
+      ],
+      "verdict": "partially_correct",
+      "comment": "回答覆盖了状态定义、转移方程和边界条件，但未提及重叠子问题和无后效性，未完全覆盖要点4。",
+      "raw": "{\"covered\":[\"X09-1\",\"X09-2\",\"X09-3\"],\"missing\":[\"X09-4\"],\"verdict\":\"partially_correct\",\"comment\":\"回答覆盖了状态定义、转移方程和边界条件，但未提及重叠子问题和无后效性，未完全覆盖要点4。\"}"
+    },
+    "X10": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 18491.86,
+      "covered": [
+        "X10-1",
+        "X10-2",
+        "X10-3",
+        "X10-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "学生回答完整覆盖了所有参考要点，包括归并排序的定位、空间复杂度、辅助数组及稳定性。",
+      "raw": "{\"covered\":[\"X10-1\",\"X10-2\",\"X10-3\",\"X10-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"学生回答完整覆盖了所有参考要点，包括归并排序的定位、空间复杂度、辅助数组及稳定性。\"}"
+    }
+  }
+}

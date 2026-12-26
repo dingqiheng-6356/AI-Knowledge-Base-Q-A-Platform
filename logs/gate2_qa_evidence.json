@@ -1,0 +1,551 @@
+{
+  "gate": 2,
+  "scope": "minimal maintainer-CLI RAG closed loop; no student page, no HTTP API, no evaluation metrics",
+  "config": {
+    "embedding_provider": "openai_compatible",
+    "embedding_model": "text-embedding-v4",
+    "embedding_dim": 1024,
+    "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+    "base_url_id": "aliyun-bailian-beijing",
+    "generation_provider": "openai_compatible",
+    "generation_model_default": "qwen3.8-flash",
+    "generation_model_version": "qwen3.8-flash",
+    "prompt_version": "grounded-v1",
+    "top_k": 5
+  },
+  "connectivity_probe": {
+    "ok": true,
+    "configured_model": "qwen3.8-flash",
+    "observed_model": "qwen3.8-flash",
+    "model_identity_verified": true,
+    "latency_ms": 1446.82,
+    "probe_answer": "可用",
+    "usage": {
+      "prompt_tokens": 66,
+      "completion_tokens": 32,
+      "total_tokens": 98,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "text_tokens": 66
+      },
+      "completion_tokens_details": {
+        "text_tokens": 3,
+        "reasoning_tokens": 28
+      }
+    }
+  },
+  "questions": [
+    {
+      "label": "q1_inorder_qwen3.8-flash",
+      "question": "中序遍历是什么？",
+      "status": "completed",
+      "answer": "中序遍历是二叉树深度优先遍历（DFS）的一种，属于前序、中序、后序遍历中的“中序”，体现“先走到尽头，再回溯继续”的遍历方式 [1]。\n\n它的访问顺序是：先遍历左子树，再访问根节点，最后遍历右子树，即“左子树 -> 根节点 -> 右子树” [1] [5]。\n\n从遍历序列结构来看，中序遍历可以划分为：[左子树 | 根节点 | 右子树]，例如某棵树对应的中序遍历序列为 [9 | 3 | 1 2 7] [3]。\n\n如果是在二叉搜索树中进行中序遍历，会优先遍历下一个最小节点，因此二叉搜索树的中序遍历序列是升序的 [4]。",
+      "message_id": 4,
+      "turn_id": 2,
+      "conversation_id": 2,
+      "sources": [
+        {
+          "id": 1,
+          "source_id": 5,
+          "chunk_id": 171,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 137,
+          "page_end": 138,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 5,
+          "source_id": 6,
+          "chunk_id": 172,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 138,
+          "page_end": 139,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 3,
+          "source_id": 7,
+          "chunk_id": 292,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 247,
+          "page_end": 248,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 4,
+          "source_id": 8,
+          "chunk_id": 185,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 150,
+          "page_end": 151,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "retrieval_top5": [
+        {
+          "id": 1,
+          "chunk_id": 171,
+          "document_version_id": 1,
+          "document_id": 2,
+          "version": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 137,
+          "page_end": 138,
+          "distance": 0.34040407,
+          "snippet_preview": "问一次，使用𝑂(𝑛) 时间，其中𝑛为节点数量。\n‧ 空间复杂度为𝑂(𝑛) ：在最差情况下，即满二叉树时，遍历到最底层之前，队列中最多同时存在\n(𝑛+ 1)/2 个节点，占用𝑂(𝑛) 空间。\n7.2.2 前序、中序、后序遍历\n相应地，前序、中序和后序遍历都属于深度优先遍历（depth‑first traversal），也"
+        },
+        {
+          "id": 2,
+          "chunk_id": 170,
+          "document_version_id": 1,
+          "document_id": 2,
+          "version": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 136,
+          "page_end": 137,
+          "distance": 0.35148068,
+          "snippet_preview": "按照从左到右的\n顺序访问节点。\n层序遍历本质上属于广度优先遍历（breadth‑first traversal），也称广度优先搜索（breadth‑first search, BFS），\n它体现了一种“一圈一圈向外扩展”的逐层遍历方式。\n\n第7 章树\nwww.hello‑algo.com\n130\n图7‑9 二叉树的层序"
+        },
+        {
+          "id": 3,
+          "chunk_id": 292,
+          "document_version_id": 1,
+          "document_id": 2,
+          "version": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 247,
+          "page_end": 248,
+          "distance": 0.35261949,
+          "snippet_preview": "\n中序遍历和前序遍历中与左子树对应的部分。右子树同理。\n‧ 子问题的解可以合并：一旦得到了左子树和右子树（子问题的解），我们就可以将它们链接到根节点上，\n得到原问题的解。\n2. 如何划分子树\n根据以上分析，这道题可以使用分治来求解，但如何通过前序遍历preorder 和中序遍历inorder 来划分左\n子树和右子树呢？"
+        },
+        {
+          "id": 4,
+          "chunk_id": 185,
+          "document_version_id": 1,
+          "document_id": 2,
+          "version": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 150,
+          "page_end": 151,
+          "distance": 0.36820702,
+          "snippet_preview": "，而二叉搜索树满足“左子节点< 根\n节点< 右子节点”的大小关系。\n这意味着在二叉搜索树中进行中序遍历时，总是会优先遍历下一个最小节点，从而得出一个重要性质：二叉\n搜索树的中序遍历序列是升序的。\n利用中序遍历升序的性质，我们在二叉搜索树中获取有序数据仅需𝑂(𝑛) 时间，无须进行额外的排序操作，\n非常高效。\n\n第7 章树"
+        },
+        {
+          "id": 5,
+          "chunk_id": 172,
+          "document_version_id": 1,
+          "document_id": 2,
+          "version": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 138,
+          "page_end": 139,
+          "distance": 0.37478411,
+          "snippet_preview": "-> 右子树\nin_order(root=root.left)\nres.append(root.val)\nin_order(root=root.right)\ndef post_order(root: TreeNode | None):\n\"\"\" 后序遍历\"\"\"\nif root is None:\nreturn\n# 访问优先"
+        }
+      ],
+      "citation_mapping": {
+        "valid": [
+          1,
+          5,
+          3,
+          4
+        ],
+        "invalid_removed": [],
+        "sources": [
+          {
+            "id": 1,
+            "source_id": 5,
+            "chunk_id": 171,
+            "document_id": 2,
+            "version": 1,
+            "page_start": 137,
+            "page_end": 138,
+            "source_filename": "data_structures_hello_algo.pdf"
+          },
+          {
+            "id": 5,
+            "source_id": 6,
+            "chunk_id": 172,
+            "document_id": 2,
+            "version": 1,
+            "page_start": 138,
+            "page_end": 139,
+            "source_filename": "data_structures_hello_algo.pdf"
+          },
+          {
+            "id": 3,
+            "source_id": 7,
+            "chunk_id": 292,
+            "document_id": 2,
+            "version": 1,
+            "page_start": 247,
+            "page_end": 248,
+            "source_filename": "data_structures_hello_algo.pdf"
+          },
+          {
+            "id": 4,
+            "source_id": 8,
+            "chunk_id": 185,
+            "document_id": 2,
+            "version": 1,
+            "page_start": 150,
+            "page_end": 151,
+            "source_filename": "data_structures_hello_algo.pdf"
+          }
+        ]
+      },
+      "raw_model_answer": "中序遍历是二叉树深度优先遍历（DFS）的一种，属于前序、中序、后序遍历中的“中序”，体现“先走到尽头，再回溯继续”的遍历方式 [1]。\n\n它的访问顺序是：先遍历左子树，再访问根节点，最后遍历右子树，即“左子树 -> 根节点 -> 右子树” [1] [5]。\n\n从遍历序列结构来看，中序遍历可以划分为：[左子树 | 根节点 | 右子树]，例如某棵树对应的中序遍历序列为 [9 | 3 | 1 2 7] [3]。\n\n如果是在二叉搜索树中进行中序遍历，会优先遍历下一个最小节点，因此二叉搜索树的中序遍历序列是升序的 [4]。",
+      "generation_model": "qwen3.8-flash",
+      "generation_provider": "openai_compatible",
+      "embedding_model": "text-embedding-v4",
+      "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+      "embedding_dim": 1024,
+      "query_vector_dim": 1024,
+      "prompt_version": "grounded-v1",
+      "top_k": 5,
+      "rewrite_mode": "no_history_noop",
+      "insufficient_reason": null,
+      "latency_ms": {
+        "embedding_ms": 676.08,
+        "retrieval_ms": 12.07,
+        "query_vector_dim": 1024,
+        "generation_ms": 7973.3,
+        "total_ms": 8670.93
+      }
+    },
+    {
+      "label": "q2_no_answer",
+      "question": "请给出表面码量子纠错的阈值定理证明，以及超导量子芯片的具体退相干时间实验参数",
+      "status": "insufficient_evidence",
+      "answer": "当前课程资料不足以回答这个问题",
+      "message_id": 6,
+      "turn_id": 3,
+      "conversation_id": 3,
+      "sources": [],
+      "retrieval_top5": [
+        {
+          "id": 1,
+          "chunk_id": 284,
+          "document_version_id": 1,
+          "document_id": 2,
+          "version": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 240,
+          "page_end": 241,
+          "distance": 0.59741187,
+          "snippet_preview": "数组为[1, 0, 0, 0, 0] ，\n这个结果是不正确的。\n再深入思考一下，如果我们选择nums[right] 为基准数，那么正好反过来，必须先“从左往右查找”。\nQ：关于快速排序的递归深度优化，为什么选短的数组能保证递归深度不超过log 𝑛？\n递归深度就是当前未返回的递归方法的数量。每轮哨兵划分我们将原数组划分为"
+        },
+        {
+          "id": 2,
+          "chunk_id": 262,
+          "document_version_id": 1,
+          "document_id": 2,
+          "version": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 222,
+          "page_end": 222,
+          "distance": 0.60625411,
+          "snippet_preview": "快速排序的平均时间复杂度与“归并排\n序”和“堆排序”相同，但通常快速排序的效率更高，主要有以下原因。\n‧ 出现最差情况的概率很低：虽然快速排序的最差时间复杂度为𝑂(𝑛2) ，没有归并排序稳定，但在绝大\n多数情况下，快速排序能在𝑂(𝑛log 𝑛) 的时间复杂度下运行。\n‧ 缓存使用效率高：在执行哨兵划分操作时，系统可将整"
+        },
+        {
+          "id": 3,
+          "chunk_id": 42,
+          "document_version_id": 1,
+          "document_id": 2,
+          "version": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 34,
+          "page_end": 34,
+          "distance": 0.61575817,
+          "snippet_preview": "些因素都会影响代码的运行效率。\n2. 评估各种计算操作所需的运行时间，例如加法操作+ 需要1 ns ，乘法操作* 需要10 ns ，打印操作\nprint() 需要5 ns 等。\n3. 统计代码中所有的计算操作，并将所有操作的执行时间求和，从而得到运行时间。\n例如在以下代码中，输入数据大小为𝑛：\n# 在某运行平台下\nde"
+        },
+        {
+          "id": 4,
+          "chunk_id": 49,
+          "document_version_id": 1,
+          "document_id": 2,
+          "version": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 40,
+          "page_end": 41,
+          "distance": 0.61671053,
+          "snippet_preview": "和平方阶三种时间复杂度。\n图2‑10 常数阶、线性阶和平方阶的时间复杂度\n以冒泡排序为例，外层循环执行𝑛−1 次，内层循环执行𝑛−1、𝑛−2、…、2、1 次，平均为𝑛/2 次，因\n此时间复杂度为𝑂((𝑛−1)𝑛/2) = 𝑂(𝑛2) ：\n\n第2 章复杂度分析\nwww.hello‑algo.com\n34\n# ^^= Fi"
+        },
+        {
+          "id": 5,
+          "chunk_id": 46,
+          "document_version_id": 1,
+          "document_id": 2,
+          "version": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 37,
+          "page_end": 38,
+          "distance": 0.61880407,
+          "snippet_preview": " 忽略𝑇(𝑛) 中的常数。因为它们都与𝑛无关，所以对时间复杂度不产生影响。\n2. 省略所有系数。例如，循环2𝑛次、5𝑛+ 1 次等，都可以简化记为𝑛次，因为𝑛前面的系数对时间复\n杂度没有影响。\n3. 循环嵌套时使用乘法。总操作数量等于外层循环和内层循环操作数量之积，每一层循环依然可以分别\n套用第1. 点和第2. 点的技"
+        }
+      ],
+      "citation_mapping": {
+        "valid": [],
+        "invalid_removed": [],
+        "sources": []
+      },
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "generation_model": "qwen3.8-flash",
+      "generation_provider": "openai_compatible",
+      "embedding_model": "text-embedding-v4",
+      "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+      "embedding_dim": 1024,
+      "query_vector_dim": 1024,
+      "prompt_version": "grounded-v1",
+      "top_k": 5,
+      "rewrite_mode": "no_history_noop",
+      "insufficient_reason": "model_insufficient_evidence_marker",
+      "latency_ms": {
+        "embedding_ms": 639.06,
+        "retrieval_ms": 8.51,
+        "query_vector_dim": 1024,
+        "generation_ms": 1740.45,
+        "total_ms": 2396.37
+      }
+    },
+    {
+      "label": "q1_inorder_qwen3.7-plus",
+      "question": "中序遍历是什么？",
+      "status": "completed",
+      "answer": "根据提供的课件片段，中序遍历的相关知识点如下：\n\n1. **基本定义与访问顺序**：中序遍历属于深度优先遍历（DFS），体现了一种“先走到尽头，再回溯继续”的遍历方式 [1]。它的访问优先级为：左子树 -> 根节点 -> 右子树 [1] [5]。\n2. **序列结构**：中序遍历的序列可以划分为三个部分，即：[ 左子树 | 根节点 | 右子树 ] [3]。\n3. **在二叉搜索树中的重要性质**：由于二叉搜索树满足“左子节点 < 根节点 < 右子节点”的大小关系，在进行中序遍历时总是会优先遍历下一个最小节点，因此**二叉搜索树的中序遍历序列是升序的** [4]。利用这一升序性质，在二叉搜索树中获取有序数据仅需 O(n) 时间，无须进行额外的排序操作，非常高效 [4]。",
+      "message_id": 8,
+      "turn_id": 4,
+      "conversation_id": 4,
+      "sources": [
+        {
+          "id": 1,
+          "source_id": 9,
+          "chunk_id": 171,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 137,
+          "page_end": 138,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 5,
+          "source_id": 10,
+          "chunk_id": 172,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 138,
+          "page_end": 139,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 3,
+          "source_id": 11,
+          "chunk_id": 292,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 247,
+          "page_end": 248,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 4,
+          "source_id": 12,
+          "chunk_id": 185,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 150,
+          "page_end": 151,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "retrieval_top5": [
+        {
+          "id": 1,
+          "chunk_id": 171,
+          "document_version_id": 1,
+          "document_id": 2,
+          "version": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 137,
+          "page_end": 138,
+          "distance": 0.34040407,
+          "snippet_preview": "问一次，使用𝑂(𝑛) 时间，其中𝑛为节点数量。\n‧ 空间复杂度为𝑂(𝑛) ：在最差情况下，即满二叉树时，遍历到最底层之前，队列中最多同时存在\n(𝑛+ 1)/2 个节点，占用𝑂(𝑛) 空间。\n7.2.2 前序、中序、后序遍历\n相应地，前序、中序和后序遍历都属于深度优先遍历（depth‑first traversal），也"
+        },
+        {
+          "id": 2,
+          "chunk_id": 170,
+          "document_version_id": 1,
+          "document_id": 2,
+          "version": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 136,
+          "page_end": 137,
+          "distance": 0.35148068,
+          "snippet_preview": "按照从左到右的\n顺序访问节点。\n层序遍历本质上属于广度优先遍历（breadth‑first traversal），也称广度优先搜索（breadth‑first search, BFS），\n它体现了一种“一圈一圈向外扩展”的逐层遍历方式。\n\n第7 章树\nwww.hello‑algo.com\n130\n图7‑9 二叉树的层序"
+        },
+        {
+          "id": 3,
+          "chunk_id": 292,
+          "document_version_id": 1,
+          "document_id": 2,
+          "version": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 247,
+          "page_end": 248,
+          "distance": 0.35261949,
+          "snippet_preview": "\n中序遍历和前序遍历中与左子树对应的部分。右子树同理。\n‧ 子问题的解可以合并：一旦得到了左子树和右子树（子问题的解），我们就可以将它们链接到根节点上，\n得到原问题的解。\n2. 如何划分子树\n根据以上分析，这道题可以使用分治来求解，但如何通过前序遍历preorder 和中序遍历inorder 来划分左\n子树和右子树呢？"
+        },
+        {
+          "id": 4,
+          "chunk_id": 185,
+          "document_version_id": 1,
+          "document_id": 2,
+          "version": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 150,
+          "page_end": 151,
+          "distance": 0.36820702,
+          "snippet_preview": "，而二叉搜索树满足“左子节点< 根\n节点< 右子节点”的大小关系。\n这意味着在二叉搜索树中进行中序遍历时，总是会优先遍历下一个最小节点，从而得出一个重要性质：二叉\n搜索树的中序遍历序列是升序的。\n利用中序遍历升序的性质，我们在二叉搜索树中获取有序数据仅需𝑂(𝑛) 时间，无须进行额外的排序操作，\n非常高效。\n\n第7 章树"
+        },
+        {
+          "id": 5,
+          "chunk_id": 172,
+          "document_version_id": 1,
+          "document_id": 2,
+          "version": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 138,
+          "page_end": 139,
+          "distance": 0.37478411,
+          "snippet_preview": "-> 右子树\nin_order(root=root.left)\nres.append(root.val)\nin_order(root=root.right)\ndef post_order(root: TreeNode | None):\n\"\"\" 后序遍历\"\"\"\nif root is None:\nreturn\n# 访问优先"
+        }
+      ],
+      "citation_mapping": {
+        "valid": [
+          1,
+          5,
+          3,
+          4
+        ],
+        "invalid_removed": [],
+        "sources": [
+          {
+            "id": 1,
+            "source_id": 9,
+            "chunk_id": 171,
+            "document_id": 2,
+            "version": 1,
+            "page_start": 137,
+            "page_end": 138,
+            "source_filename": "data_structures_hello_algo.pdf"
+          },
+          {
+            "id": 5,
+            "source_id": 10,
+            "chunk_id": 172,
+            "document_id": 2,
+            "version": 1,
+            "page_start": 138,
+            "page_end": 139,
+            "source_filename": "data_structures_hello_algo.pdf"
+          },
+          {
+            "id": 3,
+            "source_id": 11,
+            "chunk_id": 292,
+            "document_id": 2,
+            "version": 1,
+            "page_start": 247,
+            "page_end": 248,
+            "source_filename": "data_structures_hello_algo.pdf"
+          },
+          {
+            "id": 4,
+            "source_id": 12,
+            "chunk_id": 185,
+            "document_id": 2,
+            "version": 1,
+            "page_start": 150,
+            "page_end": 151,
+            "source_filename": "data_structures_hello_algo.pdf"
+          }
+        ]
+      },
+      "raw_model_answer": "根据提供的课件片段，中序遍历的相关知识点如下：\n\n1. **基本定义与访问顺序**：中序遍历属于深度优先遍历（DFS），体现了一种“先走到尽头，再回溯继续”的遍历方式 [1]。它的访问优先级为：左子树 -> 根节点 -> 右子树 [1] [5]。\n2. **序列结构**：中序遍历的序列可以划分为三个部分，即：[ 左子树 | 根节点 | 右子树 ] [3]。\n3. **在二叉搜索树中的重要性质**：由于二叉搜索树满足“左子节点 < 根节点 < 右子节点”的大小关系，在进行中序遍历时总是会优先遍历下一个最小节点，因此**二叉搜索树的中序遍历序列是升序的** [4]。利用这一升序性质，在二叉搜索树中获取有序数据仅需 O(n) 时间，无须进行额外的排序操作，非常高效 [4]。",
+      "generation_model": "qwen3.7-plus",
+      "generation_provider": "openai_compatible",
+      "embedding_model": "text-embedding-v4",
+      "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+      "embedding_dim": 1024,
+      "query_vector_dim": 1024,
+      "prompt_version": "grounded-v1",
+      "top_k": 5,
+      "rewrite_mode": "no_history_noop",
+      "insufficient_reason": null,
+      "latency_ms": {
+        "embedding_ms": 465.1,
+        "retrieval_ms": 7.79,
+        "query_vector_dim": 1024,
+        "generation_ms": 13143.14,
+        "total_ms": 13625.49
+      }
+    }
+  ],
+  "replay": {
+    "replayed": true,
+    "status": "completed",
+    "message_id": 4,
+    "turn_id": 2,
+    "sources": 4,
+    "note": "same conversation_id + same client_request_id => no model calls"
+  },
+  "db_readback": {
+    "status": "completed",
+    "turn_status": "completed",
+    "generation_model": "qwen3.8-flash",
+    "prompt_version": "grounded-v1",
+    "retrieval_snapshot_candidates": 5,
+    "latency_ms": {
+      "total_ms": 8670.93,
+      "embedding_ms": 676.08,
+      "retrieval_ms": 12.07,
+      "generation_ms": 7973.3,
+      "query_vector_dim": 1024
+    },
+    "message_sources": [
+      {
+        "citation_index": 1,
+        "chunk_id": 171,
+        "page_start": 137,
+        "page_end": 138,
+        "version_no": 1
+      },
+      {
+        "citation_index": 3,
+        "chunk_id": 292,
+        "page_start": 247,
+        "page_end": 248,
+        "version_no": 1
+      },
+      {
+        "citation_index": 4,
+        "chunk_id": 185,
+        "page_start": 150,
+        "page_end": 151,
+        "version_no": 1
+      },
+      {
+        "citation_index": 5,
+        "chunk_id": 172,
+        "page_start": 138,
+        "page_end": 139,
+        "version_no": 1
+      }
+    ]
+  },
+  "no_fabrication": "All answers, distances, page numbers and mappings are copied from real CLI outputs in logs/; no evaluation scores or hit rates are asserted."
+}

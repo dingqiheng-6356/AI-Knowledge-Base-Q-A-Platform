@@ -1,0 +1,199 @@
+$ PYTHONPATH=backend python -m app.cli ask --course DS2026 --question "中序遍历是什么？" --client-request-id gate2-multi-q1
+{
+  "ok": true,
+  "status": "completed",
+  "answer": "中序遍历是二叉树的一种深度优先遍历方式 [1]。它的访问顺序是：先遍历左子树，再访问根节点，最后遍历右子树 [1][3][5]。\n\n在代码实现中，中序遍历通常写成递归形式：先递归访问左子树，再记录当前节点值，最后递归访问右子树 [1][5]。\n\n如果二叉树是二叉搜索树，由于它满足“左子节点 < 根节点 < 右子节点”的大小关系，中序遍历会优先访问下一个最小节点，因此二叉搜索树的中序遍历序列是升序的 [4]。利用这个性质，可以在二叉搜索树中以 O(n) 时间获取有序数据，而不需要额外排序 [4]。",
+  "sources": [
+    {
+      "id": 1,
+      "source_id": 17,
+      "chunk_id": 171,
+      "document_id": 2,
+      "version": 1,
+      "page_start": 137,
+      "page_end": 138,
+      "source_filename": "data_structures_hello_algo.pdf"
+    },
+    {
+      "id": 3,
+      "source_id": 18,
+      "chunk_id": 292,
+      "document_id": 2,
+      "version": 1,
+      "page_start": 247,
+      "page_end": 248,
+      "source_filename": "data_structures_hello_algo.pdf"
+    },
+    {
+      "id": 5,
+      "source_id": 19,
+      "chunk_id": 172,
+      "document_id": 2,
+      "version": 1,
+      "page_start": 138,
+      "page_end": 139,
+      "source_filename": "data_structures_hello_algo.pdf"
+    },
+    {
+      "id": 4,
+      "source_id": 20,
+      "chunk_id": 185,
+      "document_id": 2,
+      "version": 1,
+      "page_start": 150,
+      "page_end": 151,
+      "source_filename": "data_structures_hello_algo.pdf"
+    }
+  ],
+  "message_id": 12,
+  "conversation_id": 6,
+  "turn_id": 7,
+  "diagnostics": {
+    "retrieval_top5": [
+      {
+        "id": 1,
+        "chunk_id": 171,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 137,
+        "page_end": 138,
+        "distance": 0.34040407,
+        "snippet_preview": "问一次，使用𝑂(𝑛) 时间，其中𝑛为节点数量。\n‧ 空间复杂度为𝑂(𝑛) ：在最差情况下，即满二叉树时，遍历到最底层之前，队列中最多同时存在\n(𝑛+ 1)/2 个节点，占用𝑂(𝑛) 空间。\n7.2.2 前序、中序、后序遍历\n相应地，前序、中序和后序遍历都属于深度优先遍历（depth‑first traversal），也"
+      },
+      {
+        "id": 2,
+        "chunk_id": 170,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 136,
+        "page_end": 137,
+        "distance": 0.35148068,
+        "snippet_preview": "按照从左到右的\n顺序访问节点。\n层序遍历本质上属于广度优先遍历（breadth‑first traversal），也称广度优先搜索（breadth‑first search, BFS），\n它体现了一种“一圈一圈向外扩展”的逐层遍历方式。\n\n第7 章树\nwww.hello‑algo.com\n130\n图7‑9 二叉树的层序"
+      },
+      {
+        "id": 3,
+        "chunk_id": 292,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 247,
+        "page_end": 248,
+        "distance": 0.35261949,
+        "snippet_preview": "\n中序遍历和前序遍历中与左子树对应的部分。右子树同理。\n‧ 子问题的解可以合并：一旦得到了左子树和右子树（子问题的解），我们就可以将它们链接到根节点上，\n得到原问题的解。\n2. 如何划分子树\n根据以上分析，这道题可以使用分治来求解，但如何通过前序遍历preorder 和中序遍历inorder 来划分左\n子树和右子树呢？"
+      },
+      {
+        "id": 4,
+        "chunk_id": 185,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 150,
+        "page_end": 151,
+        "distance": 0.36820702,
+        "snippet_preview": "，而二叉搜索树满足“左子节点< 根\n节点< 右子节点”的大小关系。\n这意味着在二叉搜索树中进行中序遍历时，总是会优先遍历下一个最小节点，从而得出一个重要性质：二叉\n搜索树的中序遍历序列是升序的。\n利用中序遍历升序的性质，我们在二叉搜索树中获取有序数据仅需𝑂(𝑛) 时间，无须进行额外的排序操作，\n非常高效。\n\n第7 章树"
+      },
+      {
+        "id": 5,
+        "chunk_id": 172,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 138,
+        "page_end": 139,
+        "distance": 0.37478411,
+        "snippet_preview": "-> 右子树\nin_order(root=root.left)\nres.append(root.val)\nin_order(root=root.right)\ndef post_order(root: TreeNode | None):\n\"\"\" 后序遍历\"\"\"\nif root is None:\nreturn\n# 访问优先"
+      }
+    ],
+    "citation_mapping": {
+      "valid": [
+        1,
+        3,
+        5,
+        4
+      ],
+      "invalid_removed": [],
+      "sources": [
+        {
+          "id": 1,
+          "source_id": 17,
+          "chunk_id": 171,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 137,
+          "page_end": 138,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 3,
+          "source_id": 18,
+          "chunk_id": 292,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 247,
+          "page_end": 248,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 5,
+          "source_id": 19,
+          "chunk_id": 172,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 138,
+          "page_end": 139,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 4,
+          "source_id": 20,
+          "chunk_id": 185,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 150,
+          "page_end": 151,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ]
+    },
+    "raw_model_answer": "中序遍历是二叉树的一种深度优先遍历方式 [1]。它的访问顺序是：先遍历左子树，再访问根节点，最后遍历右子树 [1][3][5]。\n\n在代码实现中，中序遍历通常写成递归形式：先递归访问左子树，再记录当前节点值，最后递归访问右子树 [1][5]。\n\n如果二叉树是二叉搜索树，由于它满足“左子节点 < 根节点 < 右子节点”的大小关系，中序遍历会优先访问下一个最小节点，因此二叉搜索树的中序遍历序列是升序的 [4]。利用这个性质，可以在二叉搜索树中以 O(n) 时间获取有序数据，而不需要额外排序 [4]。",
+    "generation_provider": "openai_compatible",
+    "generation_model": "qwen3.8-flash",
+    "embedding_model": "text-embedding-v4",
+    "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+    "embedding_dim": 1024,
+    "prompt_version": "grounded-v1",
+    "top_k": 5,
+    "latency_ms": {
+      "lease_renewals": 10,
+      "embedding_ms": 459.57,
+      "retrieval_ms": 24.34,
+      "query_vector_dim": 1024,
+      "generation_ms": 8263.98,
+      "total_ms": 8784.84
+    },
+    "rewrite_mode": "no_history_noop",
+    "retrieval_question": "中序遍历是什么？",
+    "query_model_observed": "text-embedding-v4",
+    "generation_usage": {
+      "prompt_tokens": 2511,
+      "completion_tokens": 824,
+      "total_tokens": 3335,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "text_tokens": 2511
+      },
+      "completion_tokens_details": {
+        "text_tokens": 166,
+        "reasoning_tokens": 657
+      }
+    }
+  }
+}
+exit=0

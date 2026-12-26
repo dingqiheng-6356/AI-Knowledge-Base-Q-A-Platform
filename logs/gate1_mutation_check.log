@@ -1,0 +1,6 @@
+OLD 300-char lengths: [100, 122, 122, 82]
+OLD 300-char total: 426 (new assertion expects 360 )
+OLD length-bound assertion would pass? False
+OLD slice assertion would pass? False
+OLD 3000-char chunk count: 38 over-100 chunks: 36
+=> new T16 / P0-1 tests FAIL on the old implementation (as required)

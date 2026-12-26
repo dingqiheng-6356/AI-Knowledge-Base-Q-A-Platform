@@ -1,0 +1,1126 @@
+{
+  "corpus_chunks": 402,
+  "questions": [
+    {
+      "id": "B01",
+      "type": "基础概念",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "算法（algorithm）是在有限时间内解决特定问题的一组指令或操作步骤",
+          "annotated_page": 20,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            27
+          ],
+          "resolved_pages": [
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "type": "基础概念",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "数据结构（data structure）是组织和存储数据的方式",
+          "annotated_page": 20,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            27,
+            28
+          ],
+          "resolved_pages": [
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "type": "基础概念",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "效率评估方法主要分为两种：实际测试、理论估算",
+          "annotated_page": 25,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            31,
+            32
+          ],
+          "resolved_pages": [
+            23,
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "type": "基础概念",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "复杂度分析能够体现算法运行所需的时间和空间资源与输入数据规模之间的关系",
+          "annotated_page": 25,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            32
+          ],
+          "resolved_pages": [
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "type": "基础概念",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "时间复杂度分析本质上是计算",
+          "annotated_page": 36,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            45
+          ],
+          "resolved_pages": [
+            36
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "type": "基础概念",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "按照从低到高的顺序排列",
+          "annotated_page": 38,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            47
+          ],
+          "resolved_pages": [
+            38
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "type": "基础概念",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "空间复杂度（space complexity）用于衡量算法占用内存空间随着数据量变大时的增长趋势",
+          "annotated_page": 46,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            55
+          ],
+          "resolved_pages": [
+            46
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "type": "基础概念",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "逻辑结构：线性与非线性",
+          "annotated_page": 54,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            65
+          ],
+          "resolved_pages": [
+            54
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B09",
+      "type": "基础概念",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "在数组中访问元素非常高效",
+          "annotated_page": 71,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            88
+          ],
+          "resolved_pages": [
+            71
+          ]
+        },
+        {
+          "phrase": "数组的插入和删除的平均时间复杂度均为",
+          "annotated_page": 73,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            90
+          ],
+          "resolved_pages": [
+            73
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "type": "基础概念",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "在链表中访问节点的效率较低",
+          "annotated_page": 78,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            96
+          ],
+          "resolved_pages": [
+            78
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "type": "基础概念",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "栈（stack）是一种遵循先入后出逻辑的线性数据结构",
+          "annotated_page": 90,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            114
+          ],
+          "resolved_pages": [
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "type": "基础概念",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "我们将队列头部称为“队首”",
+          "annotated_page": 97,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            119,
+            120
+          ],
+          "resolved_pages": [
+            96,
+            97
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B13",
+      "type": "基础概念",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "它通过建立键key 与值value 之间的映射",
+          "annotated_page": 110,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            136
+          ],
+          "resolved_pages": [
+            110
+          ]
+        },
+        {
+          "phrase": "在哈希表中进行增删查改的时间复杂度都是",
+          "annotated_page": 112,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            137
+          ],
+          "resolved_pages": [
+            112
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B14",
+      "type": "基础概念",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "哈希冲突（hash collision）",
+          "annotated_page": 115,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            141,
+            142
+          ],
+          "resolved_pages": [
+            115
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B15",
+      "type": "基础概念",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "二叉树（binary tree）是一种非线性数据结构",
+          "annotated_page": 129,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            165
+          ],
+          "resolved_pages": [
+            129
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B16",
+      "type": "基础概念",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "前序、中序和后序遍历都属于深度优先遍历",
+          "annotated_page": 137,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            171
+          ],
+          "resolved_pages": [
+            137
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B17",
+      "type": "基础概念",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "二叉搜索树（binary search tree）满足以下条件",
+          "annotated_page": 144,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            178,
+            179
+          ],
+          "resolved_pages": [
+            143,
+            144
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B18",
+      "type": "基础概念",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "小顶堆（min heap）：任意节点的值≤其子节点的值",
+          "annotated_page": 162,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            200
+          ],
+          "resolved_pages": [
+            162
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B19",
+      "type": "基础概念",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "二分查找（binary search）是一种基于分治策略的高效搜索算法",
+          "annotated_page": 193,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            233
+          ],
+          "resolved_pages": [
+            193
+          ]
+        },
+        {
+          "phrase": "二分查找仅适用于有序数据",
+          "annotated_page": 197,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            236
+          ],
+          "resolved_pages": [
+            197
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B20",
+      "type": "基础概念",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "冒泡排序（bubble sort）通过连续地比较与交换相邻元素实现排序",
+          "annotated_page": 214,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            254
+          ],
+          "resolved_pages": [
+            214
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "type": "概念比较",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "表4‑1 数组与链表的效率对比",
+          "annotated_page": 79,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            97
+          ],
+          "resolved_pages": [
+            79
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "type": "概念比较",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "栈（stack）是一种遵循先入后出逻辑的线性数据结构",
+          "annotated_page": 90,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            114
+          ],
+          "resolved_pages": [
+            90
+          ]
+        },
+        {
+          "phrase": "图5‑4 队列的先入先出规则",
+          "annotated_page": 97,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            120
+          ],
+          "resolved_pages": [
+            97
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "type": "概念比较",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "空间复杂度（space complexity）用于衡量算法占用内存空间随着数据量变大时的增长趋势",
+          "annotated_page": 46,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            55
+          ],
+          "resolved_pages": [
+            46
+          ]
+        },
+        {
+          "phrase": "降低时间复杂度通常需要以提升空间复杂度为代价",
+          "annotated_page": 51,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            61
+          ],
+          "resolved_pages": [
+            51
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "type": "概念比较",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "表2‑1 迭代与递归特点对比",
+          "annotated_page": 32,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            40
+          ],
+          "resolved_pages": [
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "type": "概念比较",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "非稳定排序：如图11‑3 所示",
+          "annotated_page": 214,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            253,
+            254
+          ],
+          "resolved_pages": [
+            212,
+            214
+          ]
+        },
+        {
+          "phrase": "时间复杂度为𝑂(𝑛2)、自适应排序",
+          "annotated_page": 216,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            256,
+            257
+          ],
+          "resolved_pages": [
+            216,
+            217
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "type": "概念比较",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "时间复杂度为𝑂(𝑛log 𝑛)、非自适应排序",
+          "annotated_page": 221,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            261,
+            267,
+            270,
+            271
+          ],
+          "resolved_pages": [
+            221,
+            226,
+            229
+          ]
+        },
+        {
+          "phrase": "空间复杂度为𝑂(𝑛)、非原地排序",
+          "annotated_page": 226,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            267,
+            268
+          ],
+          "resolved_pages": [
+            226
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "type": "概念比较",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "表7‑2 数组与搜索树的效率对比",
+          "annotated_page": 150,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            185
+          ],
+          "resolved_pages": [
+            150
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "type": "概念比较",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "哈希表的结构改良方法主要包括“链式地址”和“开放寻址”",
+          "annotated_page": 116,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            143
+          ],
+          "resolved_pages": [
+            116
+          ]
+        },
+        {
+          "phrase": "开放寻址（open addressing）不引入额外的数据结构",
+          "annotated_page": 119,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            147
+          ],
+          "resolved_pages": [
+            119
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "type": "概念比较",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "表9‑2 邻接矩阵与邻接表对比",
+          "annotated_page": 186,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            224,
+            225
+          ],
+          "resolved_pages": [
+            185,
+            186
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "type": "概念比较",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "如果一个问题包含重叠子问题、最优子结构，并满足无后效性",
+          "annotated_page": 291,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            341,
+            342
+          ],
+          "resolved_pages": [
+            291
+          ]
+        },
+        {
+          "phrase": "贪心算法通常用于解决最优化问题",
+          "annotated_page": 336,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            389,
+            390
+          ],
+          "resolved_pages": [
+            335,
+            336
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X01",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "按照从低到高的顺序排列",
+          "annotated_page": 38,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            47
+          ],
+          "resolved_pages": [
+            38
+          ]
+        },
+        {
+          "phrase": "就是因为它们应用了分治策略",
+          "annotated_page": 242,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            286
+          ],
+          "resolved_pages": [
+            242
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X02",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "本次需掌握的排序算法：冒泡排序、插入排序、快速排序。",
+          "annotated_page": 3,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "chunk_ids": [
+            433
+          ],
+          "resolved_pages": [
+            3
+          ]
+        },
+        {
+          "phrase": "归并排序属于拓展阅读，不列入本次必考范围。",
+          "annotated_page": 3,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "chunk_ids": [
+            433
+          ],
+          "resolved_pages": [
+            3
+          ]
+        },
+        {
+          "phrase": "归并排序包括划分和合并两个阶段",
+          "annotated_page": 238,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            282
+          ],
+          "resolved_pages": [
+            238
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X03",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "搜索树的中序遍历序列是升序的",
+          "annotated_page": 150,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            184,
+            185
+          ],
+          "resolved_pages": [
+            149,
+            150
+          ]
+        },
+        {
+          "phrase": "访问优先级：左子树",
+          "annotated_page": 138,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            171,
+            172
+          ],
+          "resolved_pages": [
+            137,
+            138
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X04",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "从本质上看，递归体现了“将问题分解为更小子问题”的思维范式",
+          "annotated_page": 32,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            39,
+            40
+          ],
+          "resolved_pages": [
+            31,
+            32
+          ]
+        },
+        {
+          "phrase": "分治（divide and conquer），全称分而治之",
+          "annotated_page": 240,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            285
+          ],
+          "resolved_pages": [
+            240
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X05",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "在数组中访问元素非常高效",
+          "annotated_page": 71,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            88
+          ],
+          "resolved_pages": [
+            71
+          ]
+        },
+        {
+          "phrase": "二分查找（binary search）是一种基于分治策略的高效搜索算法",
+          "annotated_page": 193,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            233
+          ],
+          "resolved_pages": [
+            193
+          ]
+        },
+        {
+          "phrase": "完全二叉树非常适合用数组来表示",
+          "annotated_page": 165,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            203
+          ],
+          "resolved_pages": [
+            165
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X06",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "图10‑10 辅助哈希表求解两数之和",
+          "annotated_page": 205,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            246
+          ],
+          "resolved_pages": [
+            205
+          ]
+        },
+        {
+          "phrase": "在哈希表中进行增删查改的时间复杂度都是",
+          "annotated_page": 112,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            137
+          ],
+          "resolved_pages": [
+            112
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X07",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "表8‑1 堆的操作效率",
+          "annotated_page": 164,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            200,
+            201
+          ],
+          "resolved_pages": [
+            162,
+            164
+          ]
+        },
+        {
+          "phrase": "时间复杂度为𝑂(𝑛log 𝑛)、非自适应排序：建堆操作使用",
+          "annotated_page": 229,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            270,
+            271
+          ],
+          "resolved_pages": [
+            229
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X08",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "排序算法稳定性在什么情况下是必需的？",
+          "annotated_page": 239,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            282,
+            283
+          ],
+          "resolved_pages": [
+            238,
+            239
+          ]
+        },
+        {
+          "phrase": "稳定排序：当计数排序稳定时，基数排序也稳定",
+          "annotated_page": 238,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            281
+          ],
+          "resolved_pages": [
+            238
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X09",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "进而推导出状态转移方程",
+          "annotated_page": 300,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            343,
+            350,
+            351,
+            360,
+            367
+          ],
+          "resolved_pages": [
+            292,
+            299,
+            300,
+            308,
+            314
+          ]
+        },
+        {
+          "phrase": "如果一个问题包含重叠子问题、最优子结构，并满足无后效性",
+          "annotated_page": 291,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            341,
+            342
+          ],
+          "resolved_pages": [
+            291
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X10",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "gold": [
+        {
+          "phrase": "归并排序属于拓展阅读，不列入本次必考范围。",
+          "annotated_page": 3,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "chunk_ids": [
+            433
+          ],
+          "resolved_pages": [
+            3
+          ]
+        },
+        {
+          "phrase": "空间复杂度为𝑂(𝑛)、非原地排序",
+          "annotated_page": 226,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "chunk_ids": [
+            267,
+            268
+          ],
+          "resolved_pages": [
+            226
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N01",
+      "type": "资料中无答案",
+      "answerable": false,
+      "absence_term_chunk_counts": {
+        "分值": 0,
+        "补考": 0,
+        "题型分布": 0,
+        "分值分布": 0
+      }
+    },
+    {
+      "id": "N02",
+      "type": "资料中无答案",
+      "answerable": false,
+      "absence_term_chunk_counts": {
+        "大作业": 0,
+        "迟交": 0,
+        "扣分": 0,
+        "提交课程": 0
+      }
+    },
+    {
+      "id": "N03",
+      "type": "资料中无答案",
+      "answerable": false,
+      "absence_term_chunk_counts": {
+        "补考": 0,
+        "监考": 0,
+        "考场": 0,
+        "考试时间": 0
+      }
+    },
+    {
+      "id": "N04",
+      "type": "资料中无答案",
+      "answerable": false,
+      "absence_term_chunk_counts": {
+        "开卷": 0,
+        "闭卷": 0,
+        "计算器": 0,
+        "考试规则": 0
+      }
+    },
+    {
+      "id": "N05",
+      "type": "资料中无答案",
+      "answerable": false,
+      "absence_term_chunk_counts": {
+        "习题课": 0,
+        "必考证明": 0,
+        "老师划": 0,
+        "证明题": 0
+      }
+    },
+    {
+      "id": "N06",
+      "type": "资料中无答案",
+      "answerable": false,
+      "absence_term_chunk_counts": {
+        "授课教师": 0,
+        "答疑邮箱": 0,
+        "办公邮箱": 0,
+        "教师姓名": 0
+      }
+    },
+    {
+      "id": "N07",
+      "type": "资料中无答案",
+      "answerable": false,
+      "absence_term_chunk_counts": {
+        "总评": 0,
+        "平时作业": 0,
+        "成绩占比": 0,
+        "百分比": 0
+      }
+    },
+    {
+      "id": "N08",
+      "type": "资料中无答案",
+      "answerable": false,
+      "absence_term_chunk_counts": {
+        "毫秒": 0,
+        "实测运行": 0,
+        "运行耗时": 0,
+        "Python 版本": 0
+      }
+    },
+    {
+      "id": "N09",
+      "type": "资料中无答案",
+      "answerable": false,
+      "absence_term_chunk_counts": {
+        "考场": 0,
+        "座位号": 0,
+        "座位安排": 0,
+        "考场号": 0
+      }
+    },
+    {
+      "id": "N10",
+      "type": "资料中无答案",
+      "answerable": false,
+      "absence_term_chunk_counts": {
+        "本班": 0,
+        "学生名单": 0,
+        "完整名单": 0
+      }
+    }
+  ],
+  "problems": [],
+  "counts": {
+    "基础概念": 20,
+    "概念比较": 10,
+    "跨章节/跨文档": 10,
+    "资料中无答案": 10
+  },
+  "total": 50,
+  "answerable": 40,
+  "no_answer": 10,
+  "no_answer_subtypes": {
+    "考试范围/老师要求类": 5,
+    "相关概念存在但细节缺失": 5
+  },
+  "gold_chunk_union": 63,
+  "passed": true
+}

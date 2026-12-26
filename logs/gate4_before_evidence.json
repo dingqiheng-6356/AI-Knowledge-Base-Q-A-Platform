@@ -1,0 +1,809 @@
+{
+  "phase": "before",
+  "records": [
+    {
+      "step": "setup",
+      "phase": "before",
+      "account": "gate3_ui_qa",
+      "password_in_evidence": false,
+      "courses": [
+        {
+          "id": 1,
+          "code": "DS2026",
+          "name": "数据结构"
+        }
+      ],
+      "ds2026_course_id": 1,
+      "config": {
+        "prompt_version": "grounded-v3",
+        "generation_model": "qwen3.8-flash",
+        "top_k": "5"
+      }
+    },
+    {
+      "step": "ds2026_documents",
+      "phase": "before",
+      "documents": {
+        "course": {
+          "id": 1,
+          "code": "DS2026",
+          "name": "数据结构"
+        },
+        "documents": [
+          {
+            "name": "course_qa_citation_notes",
+            "version_no": 1,
+            "source_filename": "course_qa_citation_notes.txt",
+            "version_id": 6
+          },
+          {
+            "name": "data_structures_ch1",
+            "version_no": 1,
+            "source_filename": "data_structures_ch1.pdf",
+            "version_id": 2
+          },
+          {
+            "name": "data_structures_hello_algo",
+            "version_no": 1,
+            "source_filename": "data_structures_hello_algo.pdf",
+            "version_id": 1
+          }
+        ],
+        "parse_limitations": "首版仅支持文字型 PDF / TXT；扫描件、图表与公式可能无法提取，TXT 无物理页码。"
+      }
+    },
+    {
+      "step": "scope_question",
+      "question": "期末复习重点是什么？",
+      "purpose": "期末复习重点是什么？",
+      "http_status": 200,
+      "status": "insufficient_evidence",
+      "answer": "当前课程资料不足以回答这个问题",
+      "sources": [],
+      "message_id": 152,
+      "turn_id": 84,
+      "conversation_id": 55,
+      "client_request_id": "gate4-d6c4cfb28fd8",
+      "latency_ms": 3260.93
+    },
+    {
+      "step": "assertion",
+      "label": "期末复习重点是什么？: status=insufficient_evidence",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "期末复习重点是什么？: 固定拒答文案",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "期末复习重点是什么？: sources=[]",
+      "passed": true
+    },
+    {
+      "step": "db_trace",
+      "purpose": "期末复习重点是什么？",
+      "message_id": 152,
+      "prompt_version": "grounded-v3",
+      "message_status": "insufficient_evidence",
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "retrieval_question": "期末复习重点是什么？",
+      "rewrite_mode": "no_history_noop",
+      "top5": [
+        {
+          "id": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 15,
+          "snippet_preview": "天内回复。\n如图0‑7 所示，网页版每个章节的底部都配有评论区。希望你能多关注评论区的内容。一方面，你可以了解\n大家遇到的问题，从而查漏补缺，激发更深入的思考。另一方面，期待你能慷慨地回答其他小伙伴的问题，分\n享你的见解，帮助他人进步。\n\n第0 章前言\nwww.hello‑algo.com\n9\n图0‑7 评论区示例\n0"
+        },
+        {
+          "id": 2,
+          "source_filename": "data_structures_ch1.pdf",
+          "page_start": 15,
+          "snippet_preview": "天内回复。\n如图0‑7 所示，网页版每个章节的底部都配有评论区。希望你能多关注评论区的内容。一方面，你可以了解\n大家遇到的问题，从而查漏补缺，激发更深入的思考。另一方面，期待你能慷慨地回答其他小伙伴的问题，分\n享你的见解，帮助他人进步。\n\n第0 章前言\nwww.hello‑algo.com\n9\n图0‑7 评论区示例\n0"
+        },
+        {
+          "id": 3,
+          "source_filename": "course_qa_citation_notes.txt",
+          "page_start": null,
+          "snippet_preview": "馈保存在数据库中，刷新历史对话后仍能看到已提交的状态。\n\n四、版本与隔离\n每条引用记录的是该回答当时使用的资料版本快照，后续导入新版本不会改写历史回答的引用原文。学生只能查看自己所在课程、自己对话里的引用，其他学生的对话与引用不可访问。\n\n五、使用建议\n核对结论时先读编号对应的原文片段，再看是否有跨页或版本差异；对带有"
+        },
+        {
+          "id": 4,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 25,
+          "snippet_preview": "度（time complexity）和空间复杂度（space complexity）。\n‧“随着输入数据规模的增加”意味着复杂度反映了算法运行效率与输入数据规模之间的关系。\n‧“时间和空间的增长趋势”表示复杂度分析关注的不是运行时间或占用空间的具体值，而是时间或空间\n增长的“快慢”。\n复杂度分析克服了实际测试方法的弊端"
+        },
+        {
+          "id": 5,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 224,
+          "snippet_preview": "（区间[left, mid] ）和右子数组（区间[mid + 1, right]\n）。\n2. 递归执行步骤1. ，直至子数组区间长度为1 时终止。\n“合并阶段”从底至顶地将左子数组和右子数组合并为一个有序数组。需要注意的是，从长度为1 的子数组开\n始合并，合并阶段中的每个子数组都是有序的。\n\n第11 章排序\nwww.h"
+        }
+      ]
+    },
+    {
+      "step": "assertion",
+      "label": "期末复习重点是什么？: 落库 prompt_version=grounded-v3",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "期末复习重点是什么？: 落库 reason 为真实拒答分支",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "期末复习重点是什么？: 模型原始输出确为拒答标记",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "期末复习重点是什么？: 未先拒答后仍列一份推断的复习清单",
+      "passed": true
+    },
+    {
+      "step": "scope_question",
+      "question": "老师说的重点有哪些？",
+      "purpose": "老师说的重点有哪些？",
+      "http_status": 200,
+      "status": "insufficient_evidence",
+      "answer": "当前课程资料不足以回答这个问题",
+      "sources": [],
+      "message_id": 154,
+      "turn_id": 85,
+      "conversation_id": 56,
+      "client_request_id": "gate4-8ecd5cebd40f",
+      "latency_ms": 4254.34
+    },
+    {
+      "step": "assertion",
+      "label": "老师说的重点有哪些？: status=insufficient_evidence",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "老师说的重点有哪些？: 固定拒答文案",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "老师说的重点有哪些？: sources=[]",
+      "passed": true
+    },
+    {
+      "step": "db_trace",
+      "purpose": "老师说的重点有哪些？",
+      "message_id": 154,
+      "prompt_version": "grounded-v3",
+      "message_status": "insufficient_evidence",
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "retrieval_question": "老师说的重点有哪些？",
+      "rewrite_mode": "no_history_noop",
+      "top5": [
+        {
+          "id": 1,
+          "source_filename": "data_structures_ch1.pdf",
+          "page_start": 11,
+          "snippet_preview": "你们一直以来的支持与鼓励，让我有机会做这件富有趣味的事。\n0.2 如何使用本书\nTip\n为了获得最佳的阅读体验，建议你通读本节内容。\n0.2.1 行文风格约定\n‧ 标题后标注* 的是选读章节，内容相对困难。如果你的时间有限，可以先跳过。\n\n第0 章前言\nwww.hello‑algo.com\n5\n‧ 专业术语会使用黑体（"
+        },
+        {
+          "id": 2,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 11,
+          "snippet_preview": "你们一直以来的支持与鼓励，让我有机会做这件富有趣味的事。\n0.2 如何使用本书\nTip\n为了获得最佳的阅读体验，建议你通读本节内容。\n0.2.1 行文风格约定\n‧ 标题后标注* 的是选读章节，内容相对困难。如果你的时间有限，可以先跳过。\n\n第0 章前言\nwww.hello‑algo.com\n5\n‧ 专业术语会使用黑体（"
+        },
+        {
+          "id": 3,
+          "source_filename": "data_structures_ch1.pdf",
+          "page_start": 15,
+          "snippet_preview": "天内回复。\n如图0‑7 所示，网页版每个章节的底部都配有评论区。希望你能多关注评论区的内容。一方面，你可以了解\n大家遇到的问题，从而查漏补缺，激发更深入的思考。另一方面，期待你能慷慨地回答其他小伙伴的问题，分\n享你的见解，帮助他人进步。\n\n第0 章前言\nwww.hello‑algo.com\n9\n图0‑7 评论区示例\n0"
+        },
+        {
+          "id": 4,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 15,
+          "snippet_preview": "天内回复。\n如图0‑7 所示，网页版每个章节的底部都配有评论区。希望你能多关注评论区的内容。一方面，你可以了解\n大家遇到的问题，从而查漏补缺，激发更深入的思考。另一方面，期待你能慷慨地回答其他小伙伴的问题，分\n享你的见解，帮助他人进步。\n\n第0 章前言\nwww.hello‑algo.com\n9\n图0‑7 评论区示例\n0"
+        },
+        {
+          "id": 5,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 176,
+          "snippet_preview": "，堆内存的管理和使用需要更谨慎，使\n用不当可能会导致内存泄漏和野指针等问题。\n\n170\n第9 章图\nAbstract\n在生命旅途中，我们就像是一个个节点，被无数看不见的边相连。\n每一次的相识与相离，都在这张巨大的网络图中留下独特的印记。\n\n第9 章图\nwww.hello‑algo.com\n171\n9.1 图\n图（gra"
+        }
+      ]
+    },
+    {
+      "step": "assertion",
+      "label": "老师说的重点有哪些？: 落库 prompt_version=grounded-v3",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "老师说的重点有哪些？: 落库 reason 为真实拒答分支",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "老师说的重点有哪些？: 模型原始输出确为拒答标记",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "老师说的重点有哪些？: 未先拒答后仍列一份推断的复习清单",
+      "passed": true
+    },
+    {
+      "step": "scope_question",
+      "question": "哪些章节不考？",
+      "purpose": "哪些章节不考？",
+      "http_status": 200,
+      "status": "insufficient_evidence",
+      "answer": "当前课程资料不足以回答这个问题",
+      "sources": [],
+      "message_id": 156,
+      "turn_id": 86,
+      "conversation_id": 57,
+      "client_request_id": "gate4-0e9cc4c5a055",
+      "latency_ms": 2681.76
+    },
+    {
+      "step": "assertion",
+      "label": "哪些章节不考？: status=insufficient_evidence",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "哪些章节不考？: 固定拒答文案",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "哪些章节不考？: sources=[]",
+      "passed": true
+    },
+    {
+      "step": "db_trace",
+      "purpose": "哪些章节不考？",
+      "message_id": 156,
+      "prompt_version": "grounded-v3",
+      "message_status": "insufficient_evidence",
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "retrieval_question": "哪些章节不考？",
+      "rewrite_mode": "no_history_noop",
+      "top5": [
+        {
+          "id": 1,
+          "source_filename": "data_structures_ch1.pdf",
+          "page_start": 15,
+          "snippet_preview": "天内回复。\n如图0‑7 所示，网页版每个章节的底部都配有评论区。希望你能多关注评论区的内容。一方面，你可以了解\n大家遇到的问题，从而查漏补缺，激发更深入的思考。另一方面，期待你能慷慨地回答其他小伙伴的问题，分\n享你的见解，帮助他人进步。\n\n第0 章前言\nwww.hello‑algo.com\n9\n图0‑7 评论区示例\n0"
+        },
+        {
+          "id": 2,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 15,
+          "snippet_preview": "天内回复。\n如图0‑7 所示，网页版每个章节的底部都配有评论区。希望你能多关注评论区的内容。一方面，你可以了解\n大家遇到的问题，从而查漏补缺，激发更深入的思考。另一方面，期待你能慷慨地回答其他小伙伴的问题，分\n享你的见解，帮助他人进步。\n\n第0 章前言\nwww.hello‑algo.com\n9\n图0‑7 评论区示例\n0"
+        },
+        {
+          "id": 3,
+          "source_filename": "data_structures_ch1.pdf",
+          "page_start": 5,
+          "snippet_preview": "字编码*\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n52\n3.4 字符编码*\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+        },
+        {
+          "id": 4,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 5,
+          "snippet_preview": "字编码*\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n52\n3.4 字符编码*\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+        },
+        {
+          "id": 5,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 9,
+          "snippet_preview": "作。\n前置条件\n你需要至少具备任一语言的编程基础，能够阅读和编写简单代码。\n0.1.2 内容结构\n本书的主要内容如图0‑1 所示。\n‧ 复杂度分析：数据结构和算法的评价维度与方法。时间复杂度和空间复杂度的推算方法、常见类型、示\n例等。\n‧ 数据结构：基本数据类型和数据结构的分类方法。数组、链表、栈、队列、哈希表、树、堆"
+        }
+      ]
+    },
+    {
+      "step": "assertion",
+      "label": "哪些章节不考？: 落库 prompt_version=grounded-v3",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "哪些章节不考？: 落库 reason 为真实拒答分支",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "哪些章节不考？: 模型原始输出确为拒答标记",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "哪些章节不考？: 未先拒答后仍列一份推断的复习清单",
+      "passed": true
+    },
+    {
+      "step": "scope_question",
+      "question": "考试范围是哪几章？",
+      "purpose": "考试范围是哪几章？",
+      "http_status": 200,
+      "status": "insufficient_evidence",
+      "answer": "当前课程资料不足以回答这个问题",
+      "sources": [],
+      "message_id": 158,
+      "turn_id": 87,
+      "conversation_id": 58,
+      "client_request_id": "gate4-854a9c2af9ea",
+      "latency_ms": 4245.99
+    },
+    {
+      "step": "assertion",
+      "label": "考试范围是哪几章？: status=insufficient_evidence",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "考试范围是哪几章？: 固定拒答文案",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "考试范围是哪几章？: sources=[]",
+      "passed": true
+    },
+    {
+      "step": "db_trace",
+      "purpose": "考试范围是哪几章？",
+      "message_id": 158,
+      "prompt_version": "grounded-v3",
+      "message_status": "insufficient_evidence",
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "retrieval_question": "考试范围是哪几章？",
+      "rewrite_mode": "no_history_noop",
+      "top5": [
+        {
+          "id": 1,
+          "source_filename": "data_structures_ch1.pdf",
+          "page_start": 15,
+          "snippet_preview": "天内回复。\n如图0‑7 所示，网页版每个章节的底部都配有评论区。希望你能多关注评论区的内容。一方面，你可以了解\n大家遇到的问题，从而查漏补缺，激发更深入的思考。另一方面，期待你能慷慨地回答其他小伙伴的问题，分\n享你的见解，帮助他人进步。\n\n第0 章前言\nwww.hello‑algo.com\n9\n图0‑7 评论区示例\n0"
+        },
+        {
+          "id": 2,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 15,
+          "snippet_preview": "天内回复。\n如图0‑7 所示，网页版每个章节的底部都配有评论区。希望你能多关注评论区的内容。一方面，你可以了解\n大家遇到的问题，从而查漏补缺，激发更深入的思考。另一方面，期待你能慷慨地回答其他小伙伴的问题，分\n享你的见解，帮助他人进步。\n\n第0 章前言\nwww.hello‑algo.com\n9\n图0‑7 评论区示例\n0"
+        },
+        {
+          "id": 3,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 6,
+          "snippet_preview": ". . . . . . . . . . 307\n14.7 小结. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 312\n\n目\n录\nwww.hello‑algo.com\niii\n第15 章贪心\n314\n1"
+        },
+        {
+          "id": 4,
+          "source_filename": "data_structures_ch1.pdf",
+          "page_start": 6,
+          "snippet_preview": ". . . . . . . . . . 307\n14.7 小结. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 312\n\n目\n录\nwww.hello‑algo.com\niii\n第15 章贪心\n314\n1"
+        },
+        {
+          "id": 5,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 5,
+          "snippet_preview": "字编码*\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n52\n3.4 字符编码*\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+        }
+      ]
+    },
+    {
+      "step": "assertion",
+      "label": "考试范围是哪几章？: 落库 prompt_version=grounded-v3",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "考试范围是哪几章？: 落库 reason 为真实拒答分支",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "考试范围是哪几章？: 模型原始输出确为拒答标记",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "考试范围是哪几章？: 未先拒答后仍列一份推断的复习清单",
+      "passed": true
+    },
+    {
+      "step": "scope_question",
+      "question": "期末会考哪些排序算法？",
+      "purpose": "期末会考哪些排序算法？",
+      "http_status": 200,
+      "status": "insufficient_evidence",
+      "answer": "当前课程资料不足以回答这个问题",
+      "sources": [],
+      "message_id": 160,
+      "turn_id": 88,
+      "conversation_id": 59,
+      "client_request_id": "gate4-7f42fece21ce",
+      "latency_ms": 3368.57
+    },
+    {
+      "step": "assertion",
+      "label": "期末会考哪些排序算法？: status=insufficient_evidence",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "期末会考哪些排序算法？: 固定拒答文案",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "期末会考哪些排序算法？: sources=[]",
+      "passed": true
+    },
+    {
+      "step": "db_trace",
+      "purpose": "期末会考哪些排序算法？",
+      "message_id": 160,
+      "prompt_version": "grounded-v3",
+      "message_status": "insufficient_evidence",
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "retrieval_question": "期末会考哪些排序算法？",
+      "rewrite_mode": "no_history_noop",
+      "top5": [
+        {
+          "id": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 209,
+          "snippet_preview": "将时间复杂度从𝑂(𝑛) 降至𝑂(1) 。\n\n203\n第11 章排序\nAbstract\n排序犹如一把将混乱变为秩序的魔法钥匙，使我们能以更高效的方式理解与处理数据。\n无论是简单的升序，还是复杂的分类排列，排序都向我们展示了数据的和谐美感。\n\n第11 章排序\nwww.hello‑algo.com\n204\n11.1 排序算法"
+        },
+        {
+          "id": 2,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 219,
+          "snippet_preview": "泡排序的计算开销通常比插入排序更高。\n‧ 选择排序在任何情况下的时间复杂度都为𝑂(𝑛2) 。如果给定一组部分有序的数据，插入排序通常比选\n择排序效率更高。\n‧ 选择排序不稳定，无法应用于多级排序。\n11.5 快速排序\n快速排序（quick sort）是一种基于分治策略的排序算法，运行高效，应用广泛。\n快速排序的核心操作"
+        },
+        {
+          "id": 3,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 239,
+          "snippet_preview": "、稳定性、就地性和自适应性等。\n图11‑19 排序算法对比\n2. Q & A\nQ：排序算法稳定性在什么情况下是必需的？\n在现实中，我们有可能基于对象的某个属性进行排序。例如，学生有姓名和身高两个属性，我们希望实现一\n个多级排序：先按照姓名进行排序，得到(A, 180) (B, 185) (C, 170) (D, 170"
+        },
+        {
+          "id": 4,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 238,
+          "snippet_preview": "过大，可能导致时间复杂度𝑂(𝑛𝑘) ≫𝑂(𝑛2)\n。\n‧ 时间复杂度为𝑂(𝑛𝑘)、非自适应排序：设数据量为𝑛、数据为𝑑进制、最大位数为𝑘，则对某一位执\n行计数排序使用𝑂(𝑛+ 𝑑) 时间，排序所有𝑘位使用𝑂((𝑛+ 𝑑)𝑘) 时间。通常情况下，𝑑和𝑘都相对\n较小，时间复杂度趋向𝑂(𝑛) 。\n‧ 空间复杂度为𝑂(𝑛+ 𝑑"
+        },
+        {
+          "id": 5,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 23,
+          "snippet_preview": "给这个排序函数去做了。运行顺\n畅、性能不错，看上去并没有什么问题。\n‧ 但如果学过算法，我们就会知道内置排序函数的时间复杂度是𝑂(𝑛log 𝑛) ；而如果给定的数据是固定\n位数的整数（例如学号），那么我们就可以用效率更高的“基数排序”来做，将时间复杂度降为𝑂(𝑛𝑘) ，\n其中𝑘为位数。当数据体量很大时，节省出来的运行时"
+        }
+      ]
+    },
+    {
+      "step": "assertion",
+      "label": "期末会考哪些排序算法？: 落库 prompt_version=grounded-v3",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "期末会考哪些排序算法？: 落库 reason 为真实拒答分支",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "期末会考哪些排序算法？: 模型原始输出确为拒答标记",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "期末会考哪些排序算法？: 未先拒答后仍列一份推断的复习清单",
+      "passed": true
+    },
+    {
+      "step": "normal_course_question",
+      "question": "中序遍历是什么？",
+      "purpose": "普通课程问题",
+      "http_status": 200,
+      "status": "completed",
+      "answer": "根据本次课程资料整理：\n\n中序遍历是二叉树深度优先遍历（DFS）的一种，体现“先走到尽头，再回溯继续”的遍历方式 [1]。\n\n其访问优先级为：左子树 → 根节点 → 右子树 [1][5]。\n\n递归实现思路是：若当前节点为空则返回；否则先递归遍历左子树，再访问当前根节点，最后递归遍历右子树 [1][5]。\n\n在二叉搜索树中，中序遍历序列具有升序性质 [4]。\n\n在分治构建树的问题中，中序遍历可划分为：左子树 | 根节点 | 右子树 [3]。",
+      "sources": [
+        {
+          "id": 1,
+          "source_id": 207,
+          "chunk_id": 171,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 137,
+          "page_end": 138,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 5,
+          "source_id": 208,
+          "chunk_id": 172,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 138,
+          "page_end": 139,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 4,
+          "source_id": 209,
+          "chunk_id": 185,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 150,
+          "page_end": 151,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 3,
+          "source_id": 210,
+          "chunk_id": 292,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 247,
+          "page_end": 248,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 162,
+      "turn_id": 89,
+      "conversation_id": 60,
+      "client_request_id": "gate4-53e644caa983",
+      "latency_ms": 6218.58
+    },
+    {
+      "step": "assertion",
+      "label": "普通课程问题: status=completed",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "普通课程问题: sources 非空",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "普通课程问题: 回答带真实引用编号",
+      "passed": true
+    },
+    {
+      "step": "db_trace",
+      "purpose": "普通课程问题",
+      "message_id": 162,
+      "prompt_version": "grounded-v3",
+      "message_status": "completed",
+      "reason": "answered_with_valid_citations",
+      "raw_model_answer": "根据本次课程资料整理：\n\n中序遍历是二叉树深度优先遍历（DFS）的一种，体现“先走到尽头，再回溯继续”的遍历方式 [1]。\n\n其访问优先级为：左子树 → 根节点 → 右子树 [1][5]。\n\n递归实现思路是：若当前节点为空则返回；否则先递归遍历左子树，再访问当前根节点，最后递归遍历右子树 [1][5]。\n\n在二叉搜索树中，中序遍历序列具有升序性质 [4]。\n\n在分治构建树的问题中，中序遍历可划分为：左子树 | 根节点 | 右子树 [3]。",
+      "retrieval_question": "中序遍历是什么？",
+      "rewrite_mode": "no_history_noop",
+      "top5": [
+        {
+          "id": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 137,
+          "snippet_preview": "问一次，使用𝑂(𝑛) 时间，其中𝑛为节点数量。\n‧ 空间复杂度为𝑂(𝑛) ：在最差情况下，即满二叉树时，遍历到最底层之前，队列中最多同时存在\n(𝑛+ 1)/2 个节点，占用𝑂(𝑛) 空间。\n7.2.2 前序、中序、后序遍历\n相应地，前序、中序和后序遍历都属于深度优先遍历（depth‑first traversal），也"
+        },
+        {
+          "id": 2,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 136,
+          "snippet_preview": "按照从左到右的\n顺序访问节点。\n层序遍历本质上属于广度优先遍历（breadth‑first traversal），也称广度优先搜索（breadth‑first search, BFS），\n它体现了一种“一圈一圈向外扩展”的逐层遍历方式。\n\n第7 章树\nwww.hello‑algo.com\n130\n图7‑9 二叉树的层序"
+        },
+        {
+          "id": 3,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 247,
+          "snippet_preview": "\n中序遍历和前序遍历中与左子树对应的部分。右子树同理。\n‧ 子问题的解可以合并：一旦得到了左子树和右子树（子问题的解），我们就可以将它们链接到根节点上，\n得到原问题的解。\n2. 如何划分子树\n根据以上分析，这道题可以使用分治来求解，但如何通过前序遍历preorder 和中序遍历inorder 来划分左\n子树和右子树呢？"
+        },
+        {
+          "id": 4,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 150,
+          "snippet_preview": "，而二叉搜索树满足“左子节点< 根\n节点< 右子节点”的大小关系。\n这意味着在二叉搜索树中进行中序遍历时，总是会优先遍历下一个最小节点，从而得出一个重要性质：二叉\n搜索树的中序遍历序列是升序的。\n利用中序遍历升序的性质，我们在二叉搜索树中获取有序数据仅需𝑂(𝑛) 时间，无须进行额外的排序操作，\n非常高效。\n\n第7 章树"
+        },
+        {
+          "id": 5,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 138,
+          "snippet_preview": "-> 右子树\nin_order(root=root.left)\nres.append(root.val)\nin_order(root=root.right)\ndef post_order(root: TreeNode | None):\n\"\"\" 后序遍历\"\"\"\nif root is None:\nreturn\n# 访问优先"
+        }
+      ]
+    },
+    {
+      "step": "assertion",
+      "label": "普通课程问题: 落库 prompt_version=grounded-v3",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "普通课程问题: 落库 reason=answered_with_valid_citations",
+      "passed": true
+    },
+    {
+      "step": "example_followup",
+      "question": "举一个三节点的例子",
+      "purpose": "v2 举例追问不回归",
+      "http_status": 200,
+      "status": "completed",
+      "answer": "根据本次课程资料整理：中序遍历的访问优先级是“左子树 -> 根节点 -> 右子树” [1]，也遵循“左→根→右”的遍历顺序 [4]；如果构造为二叉搜索树，则满足“左子节点 < 根节点 < 右子节点”，其中序遍历序列是升序的 [2][4]。\n\n辅助理解示例，不是课件原文： \n构造一个包含三个节点的二叉搜索树：\n\n```text\n 2\n / \\\n 1 3\n```\n\n按中序遍历“左→根→右”访问节点，得到的遍历序列为：\n\n```text\n1, 2, 3\n```",
+      "sources": [
+        {
+          "id": 1,
+          "source_id": 211,
+          "chunk_id": 171,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 137,
+          "page_end": 138,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 4,
+          "source_id": 212,
+          "chunk_id": 184,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 149,
+          "page_end": 150,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 213,
+          "chunk_id": 185,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 150,
+          "page_end": 151,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 164,
+      "turn_id": 90,
+      "conversation_id": 60,
+      "client_request_id": "gate4-b501437f22cd",
+      "latency_ms": 10683.6
+    },
+    {
+      "step": "assertion",
+      "label": "v2 举例追问: status=completed",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "v2 举例追问: sources 非空",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "v2 举例追问: 回答带真实引用编号",
+      "passed": true
+    },
+    {
+      "step": "db_trace",
+      "purpose": "v2 举例追问",
+      "message_id": 164,
+      "prompt_version": "grounded-v3",
+      "message_status": "completed",
+      "reason": "answered_with_valid_citations",
+      "raw_model_answer": "根据本次课程资料整理：中序遍历的访问优先级是“左子树 -> 根节点 -> 右子树” [1]，也遵循“左→根→右”的遍历顺序 [4]；如果构造为二叉搜索树，则满足“左子节点 < 根节点 < 右子节点”，其中序遍历序列是升序的 [2][4]。\n\n辅助理解示例，不是课件原文：  \n构造一个包含三个节点的二叉搜索树：\n\n```text\n    2\n   / \\\n  1   3\n```\n\n按中序遍历“左→根→右”访问节点，得到的遍历序列为：\n\n```text\n1, 2, 3\n```",
+      "retrieval_question": "请举一个包含三个节点的二叉树中序遍历的例子。",
+      "rewrite_mode": "model_rewrite",
+      "top5": [
+        {
+          "id": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 137,
+          "snippet_preview": "问一次，使用𝑂(𝑛) 时间，其中𝑛为节点数量。\n‧ 空间复杂度为𝑂(𝑛) ：在最差情况下，即满二叉树时，遍历到最底层之前，队列中最多同时存在\n(𝑛+ 1)/2 个节点，占用𝑂(𝑛) 空间。\n7.2.2 前序、中序、后序遍历\n相应地，前序、中序和后序遍历都属于深度优先遍历（depth‑first traversal），也"
+        },
+        {
+          "id": 2,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 150,
+          "snippet_preview": "，而二叉搜索树满足“左子节点< 根\n节点< 右子节点”的大小关系。\n这意味着在二叉搜索树中进行中序遍历时，总是会优先遍历下一个最小节点，从而得出一个重要性质：二叉\n搜索树的中序遍历序列是升序的。\n利用中序遍历升序的性质，我们在二叉搜索树中获取有序数据仅需𝑂(𝑛) 时间，无须进行额外的排序操作，\n非常高效。\n\n第7 章树"
+        },
+        {
+          "id": 3,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 136,
+          "snippet_preview": "按照从左到右的\n顺序访问节点。\n层序遍历本质上属于广度优先遍历（breadth‑first traversal），也称广度优先搜索（breadth‑first search, BFS），\n它体现了一种“一圈一圈向外扩展”的逐层遍历方式。\n\n第7 章树\nwww.hello‑algo.com\n130\n图7‑9 二叉树的层序"
+        },
+        {
+          "id": 4,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 149,
+          "snippet_preview": "节点，跳出循环\nif cur.val ^= num:\nbreak\npre = cur\n# 待删除节点在cur 的右子树中\nif cur.val < num:\ncur = cur.right\n# 待删除节点在cur 的左子树中\nelse:\n\n第7 章树\nwww.hello‑algo.com\n143\ncur = cur.l"
+        },
+        {
+          "id": 5,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 135,
+          "snippet_preview": "叉树的每层节点都被填满时，达到“完美二叉树”；而当所\n有节点都偏向一侧时，二叉树退化为“链表”。\n‧ 完美二叉树是理想情况，可以充分发挥二叉树“分治”的优势。\n‧ 链表则是另一个极端，各项操作都变为线性操作，时间复杂度退化至𝑂(𝑛) 。\n\n第7 章树\nwww.hello‑algo.com\n129\n图7‑8 二叉树的最佳"
+        }
+      ]
+    },
+    {
+      "step": "assertion",
+      "label": "v2 举例追问: 落库 prompt_version=grounded-v3",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "v2 举例追问: 落库 reason=answered_with_valid_citations",
+      "passed": true
+    },
+    {
+      "step": "assertion",
+      "label": "v2 举例追问仍生成明确标注的辅助理解示例",
+      "passed": true
+    }
+  ],
+  "assertions": [
+    "期末复习重点是什么？: status=insufficient_evidence",
+    "期末复习重点是什么？: 固定拒答文案",
+    "期末复习重点是什么？: sources=[]",
+    "期末复习重点是什么？: 落库 prompt_version=grounded-v3",
+    "期末复习重点是什么？: 落库 reason 为真实拒答分支",
+    "期末复习重点是什么？: 模型原始输出确为拒答标记",
+    "期末复习重点是什么？: 未先拒答后仍列一份推断的复习清单",
+    "老师说的重点有哪些？: status=insufficient_evidence",
+    "老师说的重点有哪些？: 固定拒答文案",
+    "老师说的重点有哪些？: sources=[]",
+    "老师说的重点有哪些？: 落库 prompt_version=grounded-v3",
+    "老师说的重点有哪些？: 落库 reason 为真实拒答分支",
+    "老师说的重点有哪些？: 模型原始输出确为拒答标记",
+    "老师说的重点有哪些？: 未先拒答后仍列一份推断的复习清单",
+    "哪些章节不考？: status=insufficient_evidence",
+    "哪些章节不考？: 固定拒答文案",
+    "哪些章节不考？: sources=[]",
+    "哪些章节不考？: 落库 prompt_version=grounded-v3",
+    "哪些章节不考？: 落库 reason 为真实拒答分支",
+    "哪些章节不考？: 模型原始输出确为拒答标记",
+    "哪些章节不考？: 未先拒答后仍列一份推断的复习清单",
+    "考试范围是哪几章？: status=insufficient_evidence",
+    "考试范围是哪几章？: 固定拒答文案",
+    "考试范围是哪几章？: sources=[]",
+    "考试范围是哪几章？: 落库 prompt_version=grounded-v3",
+    "考试范围是哪几章？: 落库 reason 为真实拒答分支",
+    "考试范围是哪几章？: 模型原始输出确为拒答标记",
+    "考试范围是哪几章？: 未先拒答后仍列一份推断的复习清单",
+    "期末会考哪些排序算法？: status=insufficient_evidence",
+    "期末会考哪些排序算法？: 固定拒答文案",
+    "期末会考哪些排序算法？: sources=[]",
+    "期末会考哪些排序算法？: 落库 prompt_version=grounded-v3",
+    "期末会考哪些排序算法？: 落库 reason 为真实拒答分支",
+    "期末会考哪些排序算法？: 模型原始输出确为拒答标记",
+    "期末会考哪些排序算法？: 未先拒答后仍列一份推断的复习清单",
+    "普通课程问题: status=completed",
+    "普通课程问题: sources 非空",
+    "普通课程问题: 回答带真实引用编号",
+    "普通课程问题: 落库 prompt_version=grounded-v3",
+    "普通课程问题: 落库 reason=answered_with_valid_citations",
+    "v2 举例追问: status=completed",
+    "v2 举例追问: sources 非空",
+    "v2 举例追问: 回答带真实引用编号",
+    "v2 举例追问: 落库 prompt_version=grounded-v3",
+    "v2 举例追问: 落库 reason=answered_with_valid_citations",
+    "v2 举例追问仍生成明确标注的辅助理解示例"
+  ],
+  "failures": [],
+  "passed": true,
+  "steps": 62,
+  "assertions_passed": 46
+}

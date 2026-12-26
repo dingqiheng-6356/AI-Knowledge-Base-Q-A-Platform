@@ -1,0 +1,8 @@
+OK pages=3 size=50940 path=D:\AI Knowledge Base Q&A Platform\data\ingest\数据结构期末复习范围_演示用.pdf
+page 1: 344 chars, first line=数据结构期末复习范围_演示用
+page 2: 327 chars, first line=一、范围说明与作答口径
+page 3: 920 chars, first line=三、资料使用与核对说明
+chunk 0: 0-675 pages=1-2 has_scope_list=False
+chunk 1: 555-1355 pages=2-3 has_scope_list=False
+chunk 2: 1235-1595 pages=3-3 has_scope_list=True
+page3_scope_chunks=[2]

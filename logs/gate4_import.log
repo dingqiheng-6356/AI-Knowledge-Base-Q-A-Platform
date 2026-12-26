@@ -1,0 +1,32 @@
+$ cli import (DS2026 demo scope PDF)
+{
+  "ok": true,
+  "import": {
+    "version_id": 7,
+    "document_id": 7,
+    "version_no": 1,
+    "created": true,
+    "storage_path": "\\data\\storage\\1\\7\\v1\\08dd465d68ac.pdf",
+    "content_sha256": "08dd465d68acd72646134efbecfdaa12429589f88c66e7e43eb9bb8d05c2ebf5",
+    "space_id": "b8d03f672e93e11108ae67d4d193f64b"
+  },
+  "config": {
+    "provider": "openai_compatible",
+    "model": "text-embedding-v4",
+    "model_version": "text-embedding-v4",
+    "dim": 1024,
+    "base_url_id": "aliyun-bailian-beijing",
+    "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+    "chunker_version": "para-char-v1",
+    "chunk_size": 800,
+    "chunk_overlap": 120,
+    "model_identity_verification": "independent",
+    "generation_provider": "openai_compatible",
+    "generation_model": "qwen3.8-flash",
+    "generation_model_version": "qwen3.8-flash",
+    "generation_base_url_id": "aliyun-bailian-beijing",
+    "prompt_version": "grounded-v3",
+    "top_k": 5
+  }
+}
+$ cli worker --loop

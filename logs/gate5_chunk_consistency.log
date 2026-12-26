@@ -1,0 +1,13 @@
+PASS production_zero_mismatches: []
+PASS production_chunks_present: {"total_chunks": 433}
+PASS test_course_chunks_point_to_test_course: [{"code": "DS2026", "chunks": 404}, {"code": "DS2026_TEST", "chunks": 29}]
+PASS retrieval_uses_parent_chain: {"sql_has": "WHERE d.course_id = :course_id", "sql_forbids": "c.course_id = :course_id"}
+PASS historical_citations_readable: [{"n": 189, "with_document": 189, "inconsistent": 0}]
+PASS trigger_initialises_chunk_from_parent: {"chunk_course_id": 8, "document_course_id": 8}
+PASS parent_update_alone_creates_mismatch: [{"document_id": 10, "document_name": "gate5_tmp_doc", "document_course_id": 9, "chunk_course_id": 8, "chunks": 1}]
+PASS sync_updates_exactly_the_moved_chunks: {"updated_chunks": 1}
+PASS chunk_course_follows_parent: {"chunk_course_id": 9, "document_course_id": 9}
+PASS no_mismatch_anywhere_after_move: []
+PASS rollback_left_no_temp_rows: {"temp_courses": 0, "mismatches": []}
+PASS ds2026_retrieval_has_no_test_course_chunks: []
+{"result": "ALL_PASS", "checks": 12, "all_ok": true}

@@ -1,0 +1,12 @@
+$ PYTHONPATH=backend python tests/verify_0002_real_db.py   # real .env
+alembic_version: ['0002_import_idempotency_key']
+constraint def: UNIQUE (document_id, content_sha256, chunker_version, chunk_size, chunk_overlap, embedding_space_id)
+constraint columns: ['document_id', 'content_sha256', 'chunker_version', 'chunk_size', 'chunk_overlap', 'embedding_space_id']
+base version six-tuple: [2, '7a1bb221fe4e968b7fef16bbde24b20db07b339f0d6552ab5109cdc3a23bb5bb', 'para-char-v1', 800, 120, 'b8d03f672e93e11108ae67d4d193f64b']
+CASE A same 4 old-key columns, chunk_size=400/overlap=60: INSERT ACCEPTED (expected)
+CASE B duplicate six-tuple: REJECTED by uq_dv_import_idempotency (expected)
+CASE C duplicate of existing real version: REJECTED (expected)
+rows after rollback: 2 (before: 2 )
+chunks after rollback: 426 (before: 426 )
+RESULT: PASS - DB constraint matches importer.py; probe rows rolled back
+exit=0

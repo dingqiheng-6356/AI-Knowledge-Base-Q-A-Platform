@@ -1,0 +1,204 @@
+{
+  "checks": [
+    {
+      "name": "production_zero_mismatches",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "production_chunks_present",
+      "ok": true,
+      "detail": {
+        "total_chunks": 433
+      }
+    },
+    {
+      "name": "test_course_chunks_point_to_test_course",
+      "ok": true,
+      "detail": [
+        {
+          "code": "DS2026",
+          "chunks": 404
+        },
+        {
+          "code": "DS2026_TEST",
+          "chunks": 29
+        }
+      ]
+    },
+    {
+      "name": "retrieval_uses_parent_chain",
+      "ok": true,
+      "detail": {
+        "sql_has": "WHERE d.course_id = :course_id",
+        "sql_forbids": "c.course_id = :course_id"
+      }
+    },
+    {
+      "name": "historical_citations_readable",
+      "ok": true,
+      "detail": [
+        {
+          "n": 189,
+          "with_document": 189,
+          "inconsistent": 0
+        }
+      ]
+    },
+    {
+      "name": "trigger_initialises_chunk_from_parent",
+      "ok": true,
+      "detail": {
+        "chunk_course_id": 8,
+        "document_course_id": 8
+      }
+    },
+    {
+      "name": "parent_update_alone_creates_mismatch",
+      "ok": true,
+      "detail": [
+        {
+          "document_id": 10,
+          "document_name": "gate5_tmp_doc",
+          "document_course_id": 9,
+          "chunk_course_id": 8,
+          "chunks": 1
+        }
+      ]
+    },
+    {
+      "name": "sync_updates_exactly_the_moved_chunks",
+      "ok": true,
+      "detail": {
+        "updated_chunks": 1
+      }
+    },
+    {
+      "name": "chunk_course_follows_parent",
+      "ok": true,
+      "detail": {
+        "chunk_course_id": 9,
+        "document_course_id": 9
+      }
+    },
+    {
+      "name": "no_mismatch_anywhere_after_move",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "rollback_left_no_temp_rows",
+      "ok": true,
+      "detail": {
+        "temp_courses": 0,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "ds2026_retrieval_has_no_test_course_chunks",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "real_database": true,
+  "alembic_version": "0002_import_idempotency_key",
+  "total_chunks": 433,
+  "chunks_by_document_course": [
+    {
+      "code": "DS2026",
+      "chunks": 404
+    },
+    {
+      "code": "DS2026_TEST",
+      "chunks": 29
+    }
+  ],
+  "historical_citations": [
+    {
+      "n": 189,
+      "with_document": 189,
+      "inconsistent": 0
+    }
+  ],
+  "transactional_move_simulation": {
+    "source_course_id": 8,
+    "destination_course_id": 9,
+    "document_id": 10,
+    "version_id": 11,
+    "chunk_id": 436,
+    "updated_chunks": 1,
+    "rolled_back": true
+  },
+  "course_isolation_probe": {
+    "query": "course_qa_citation_notes 引用链路测试说明 第 137 页 TXT 片段",
+    "course_id": 1,
+    "top_k": 5,
+    "candidates": [
+      {
+        "id": 1,
+        "chunk_id": 432,
+        "document_version_id": 8,
+        "document_id": 7,
+        "version": 2,
+        "source_filename": "数据结构期末复习范围_演示用.pdf",
+        "page_start": 2,
+        "page_end": 3,
+        "distance": 0.44972688,
+        "snippet_preview": "程使用的教材是《Hello\n算法》数据结构部分，教材中的章节标题、重点回顾与学习建议用于知识学习，不构成考试或复\n习范围的发布说明。\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n第 2 页 / 共 3 页\n\n三、资料使用与核对说明\n本页是本课程演示复习范围的发布页。为便于核对，先说明资料"
+      },
+      {
+        "id": 2,
+        "chunk_id": 433,
+        "document_version_id": 8,
+        "document_id": 7,
+        "version": 2,
+        "source_filename": "数据结构期末复习范围_演示用.pdf",
+        "page_start": 3,
+        "page_end": 3,
+        "distance": 0.49587029,
+        "snippet_preview": "前有效状态的课程资料作答。\n5.\n版本与范围：本资料为三页文字型文件，采用可直接提取文字的排版，不使用扫描图片，以便解\n析、切分、向量化与引用回溯按同一套流程完成。范围清单集中放在本页末尾，便于学生打开第\n三页后集中核对，也便于问答系统只引用这一页的原文片段。\n四、本次复习范围清单（演示用）\n本次需掌握的排序算法：冒泡"
+      },
+      {
+        "id": 3,
+        "chunk_id": 94,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 76,
+        "page_end": 77,
+        "distance": 0.5060122,
+        "snippet_preview": " list）是一种线性数据结构，其中的每个元素都是一个节点对象，各个节点通过“引用”相连接。\n引用记录了下一个节点的内存地址，通过它可以从当前节点访问到下一个节点。\n链表的设计使得各个节点可以分散存储在内存各处，它们的内存地址无须连续。\n\n第4 章数组与链表\nwww.hello‑algo.com\n70\n图4‑5 链表定"
+      },
+      {
+        "id": 4,
+        "chunk_id": 5,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 5,
+        "page_end": 5,
+        "distance": 0.52354512,
+        "snippet_preview": "字编码*\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n52\n3.4 字符编码*\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+      },
+      {
+        "id": 5,
+        "chunk_id": 431,
+        "document_version_id": 8,
+        "document_id": 7,
+        "version": 2,
+        "source_filename": "数据结构期末复习范围_演示用.pdf",
+        "page_start": 1,
+        "page_end": 2,
+        "distance": 0.52857089,
+        "snippet_preview": "数据结构期末复习范围_演示用\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n一、文档用途\n本资料由项目方自行编写，用于演示课程知识库问答平台的能力：只有当课程资料中直接写明复\n习或考试范围时，系统才按该范围作答；没有这类资料时，系统必须明确拒答，而不是依据教材\n章节或通用常识推断一份复习重"
+      }
+    ],
+    "test_course_version_ids": [
+      2,
+      6
+    ]
+  },
+  "result": "ALL_PASS"
+}

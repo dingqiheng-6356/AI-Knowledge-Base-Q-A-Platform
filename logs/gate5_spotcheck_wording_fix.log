@@ -1,0 +1,18 @@
+{
+  "citations_checked": 140,
+  "levels": {
+    "pdf_text_confirmed": 140
+  },
+  "by_annotated_support": {
+    "gold_annotated_page": {
+      "pdf_text_confirmed": 50
+    },
+    "point_keyword_overlap": {
+      "pdf_text_confirmed": 54
+    },
+    "no_annotated_support": {
+      "pdf_text_confirmed": 36
+    }
+  },
+  "review_worksheet_sample_size": 52
+}

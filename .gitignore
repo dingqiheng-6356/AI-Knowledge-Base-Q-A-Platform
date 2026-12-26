@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+web/node_modules/
+web/dist/
+web/.env.local
+data/ingest/*
+data/storage/*
+!data/ingest/.gitkeep
+!data/storage/.gitkeep
+# Gate 4: the self-authored 3-page demo scope PDF is a deliverable (~50 KB).
+!data/ingest/数据结构期末复习范围_演示用.pdf

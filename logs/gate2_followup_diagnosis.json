@@ -1,0 +1,757 @@
+{
+  "question": "举一个三节点的例子",
+  "source": "read-only query on the real PostgreSQL database + real HTTP evidence file",
+  "old_turns_without_trace": [
+    {
+      "message_id": 14,
+      "status": "completed",
+      "prompt_version": "grounded-v1",
+      "sources_count": 2,
+      "latency_ms": {
+        "total_ms": 9124.0,
+        "embedding_ms": 247.07,
+        "retrieval_ms": 9.0,
+        "generation_ms": 7160.49,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "top5_chunk_ids": [
+        171,
+        185,
+        169,
+        173,
+        184
+      ],
+      "note": "old snapshot only stored candidates; no rewrite/raw output/reason"
+    },
+    {
+      "message_id": 16,
+      "status": "completed",
+      "prompt_version": "grounded-v1",
+      "sources_count": 3,
+      "latency_ms": {
+        "total_ms": 31513.01,
+        "embedding_ms": 423.76,
+        "retrieval_ms": 10.0,
+        "generation_ms": 31041.16,
+        "lease_renewals": 11,
+        "query_vector_dim": 1024
+      },
+      "top5_chunk_ids": [
+        214,
+        167,
+        166,
+        182,
+        175
+      ],
+      "note": "old snapshot only stored candidates; no rewrite/raw output/reason"
+    },
+    {
+      "message_id": 22,
+      "status": "insufficient_evidence",
+      "prompt_version": "grounded-v1",
+      "sources_count": 0,
+      "latency_ms": {
+        "total_ms": 8686.27,
+        "embedding_ms": 261.96,
+        "retrieval_ms": 56.91,
+        "generation_ms": 6341.76,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "top5_chunk_ids": [
+        171,
+        185,
+        173,
+        175,
+        169
+      ],
+      "note": "old snapshot only stored candidates; no rewrite/raw output/reason"
+    }
+  ],
+  "new_turns_with_trace": [
+    {
+      "message_id": 30,
+      "conversation_id": 11,
+      "client_request_id": "smoke-v2-q2",
+      "status": "completed",
+      "answer": "依据：二叉树的中序遍历遵循“左→根→右”的访问顺序，代码实现中的访问优先级也是“左子树 → 根节点 → 右子树” [1][4]；如果该二叉树是二叉搜索树，其中序遍历序列还会是升序的 [2][4]。\n\n辅助理解示例，不是课件原文： \n构造一个包含三个节点的二叉树：根节点为 2，左子节点为 1，右子节点为 3。 \n按中序遍历顺序先访问左子节点，再访问根节点，最后访问右子节点，得到的中序遍历序列为：1, 2, 3。",
+      "prompt_version": "grounded-v2",
+      "sources_count": 3,
+      "latency_ms": {
+        "total_ms": 10704.95,
+        "embedding_ms": 312.14,
+        "retrieval_ms": 11.98,
+        "generation_ms": 7442.93,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "conversation_updated_at": "2026-12-24T08:11:11.720717+00:00",
+      "has_trace": true,
+      "trace": {
+        "prompt_version": "grounded-v2",
+        "rewrite_mode": "model_rewrite",
+        "retrieval_question": "请举一个包含三个节点的二叉树的中序遍历例子。",
+        "original_question": "举一个三节点的例子",
+        "reason": "answered_with_valid_citations",
+        "generation_model": "qwen3.8-flash",
+        "generation_provider": "openai_compatible",
+        "query_model_observed": "text-embedding-v4",
+        "top_k": 5,
+        "top5": [
+          {
+            "id": 1,
+            "chunk_id": 171,
+            "distance": 0.302623,
+            "page_start": 137,
+            "page_end": 138,
+            "snippet_preview": "问一次，使用𝑂(𝑛) 时间，其中𝑛为节点数量。\n‧ 空间复杂度为𝑂(𝑛) ：在最差情况下，即满二叉树时，遍历到最底层之前，队列中最多同时存在\n(𝑛+ 1)/2 个节点，占用𝑂(𝑛) 空间。\n7.2.2 前序、中序、后序遍历\n相应地，前序、中"
+          },
+          {
+            "id": 2,
+            "chunk_id": 185,
+            "distance": 0.309799,
+            "page_start": 150,
+            "page_end": 151,
+            "snippet_preview": "，而二叉搜索树满足“左子节点< 根\n节点< 右子节点”的大小关系。\n这意味着在二叉搜索树中进行中序遍历时，总是会优先遍历下一个最小节点，从而得出一个重要性质：二叉\n搜索树的中序遍历序列是升序的。\n利用中序遍历升序的性质，我们在二叉搜索树中获"
+          },
+          {
+            "id": 3,
+            "chunk_id": 170,
+            "distance": 0.337678,
+            "page_start": 136,
+            "page_end": 137,
+            "snippet_preview": "按照从左到右的\n顺序访问节点。\n层序遍历本质上属于广度优先遍历（breadth‑first traversal），也称广度优先搜索（breadth‑first search, BFS），\n它体现了一种“一圈一圈向外扩展”的逐层遍历方式。\n\n"
+          },
+          {
+            "id": 4,
+            "chunk_id": 184,
+            "distance": 0.339346,
+            "page_start": 149,
+            "page_end": 150,
+            "snippet_preview": "节点，跳出循环\nif cur.val ^= num:\nbreak\npre = cur\n# 待删除节点在cur 的右子树中\nif cur.val < num:\ncur = cur.right\n# 待删除节点在cur 的左子树中\nelse:\n\n"
+          },
+          {
+            "id": 5,
+            "chunk_id": 173,
+            "distance": 0.339709,
+            "page_start": 139,
+            "page_end": 140,
+            "snippet_preview": "以基于迭代实现，有兴趣的读者可以自行研究。\n图7‑11 展示了前序遍历二叉树的递归过程，其可分为“递”和“归”两个逆向的部分。\n1.“递”表示开启新方法，程序在此过程中访问下一个节点。\n2.“归”表示函数返回，代表当前节点已经访问完毕。\n\n"
+          }
+        ],
+        "citation_valid": [
+          1,
+          4,
+          2
+        ],
+        "citation_invalid_removed": [],
+        "raw_model_answer": "依据：二叉树的中序遍历遵循“左→根→右”的访问顺序，代码实现中的访问优先级也是“左子树 → 根节点 → 右子树” [1][4]；如果该二叉树是二叉搜索树，其中序遍历序列还会是升序的 [2][4]。\n\n辅助理解示例，不是课件原文：  \n构造一个包含三个节点的二叉树：根节点为 2，左子节点为 1，右子节点为 3。  \n按中序遍历顺序先访问左子节点，再访问根节点，最后访问右子节点，得到的中序遍历序列为：1, 2, 3。",
+        "recorded_at": "2026-12-24T08:11:11.719861+00:00",
+        "latency_ms": {
+          "total_ms": 10704.95,
+          "embedding_ms": 312.14,
+          "retrieval_ms": 11.98,
+          "generation_ms": 7442.93,
+          "lease_renewals": 10,
+          "query_vector_dim": 1024
+        }
+      }
+    },
+    {
+      "message_id": 34,
+      "conversation_id": 12,
+      "client_request_id": "http-654864d67d6c",
+      "status": "completed",
+      "answer": "中序遍历的访问顺序为“左子树 → 根节点 → 右子树” [1]。\n\n辅助理解示例，不是课件原文：\n\n一棵包含三个节点的二叉树：\n\n```text\n 2\n / \\\n 1 3\n```\n\n按中序遍历：\n\n1. 先访问左子树节点 `1`\n2. 再访问根节点 `2`\n3. 最后访问右子树节点 `3`\n\n所以中序遍历结果是：\n\n```text\n1, 2, 3\n```",
+      "prompt_version": "grounded-v2",
+      "sources_count": 1,
+      "latency_ms": {
+        "total_ms": 14790.8,
+        "embedding_ms": 197.54,
+        "retrieval_ms": 49.99,
+        "generation_ms": 12267.32,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "conversation_updated_at": "2026-12-24T08:11:59.845902+00:00",
+      "has_trace": true,
+      "trace": {
+        "prompt_version": "grounded-v2",
+        "rewrite_mode": "model_rewrite",
+        "retrieval_question": "请举一个包含三个节点的二叉树中序遍历的例子。",
+        "original_question": "举一个三节点的例子",
+        "reason": "answered_with_valid_citations",
+        "generation_model": "qwen3.8-flash",
+        "generation_provider": "openai_compatible",
+        "query_model_observed": "text-embedding-v4",
+        "top_k": 5,
+        "top5": [
+          {
+            "id": 1,
+            "chunk_id": 171,
+            "distance": 0.295716,
+            "page_start": 137,
+            "page_end": 138,
+            "snippet_preview": "问一次，使用𝑂(𝑛) 时间，其中𝑛为节点数量。\n‧ 空间复杂度为𝑂(𝑛) ：在最差情况下，即满二叉树时，遍历到最底层之前，队列中最多同时存在\n(𝑛+ 1)/2 个节点，占用𝑂(𝑛) 空间。\n7.2.2 前序、中序、后序遍历\n相应地，前序、中"
+          },
+          {
+            "id": 2,
+            "chunk_id": 185,
+            "distance": 0.308723,
+            "page_start": 150,
+            "page_end": 151,
+            "snippet_preview": "，而二叉搜索树满足“左子节点< 根\n节点< 右子节点”的大小关系。\n这意味着在二叉搜索树中进行中序遍历时，总是会优先遍历下一个最小节点，从而得出一个重要性质：二叉\n搜索树的中序遍历序列是升序的。\n利用中序遍历升序的性质，我们在二叉搜索树中获"
+          },
+          {
+            "id": 3,
+            "chunk_id": 170,
+            "distance": 0.319368,
+            "page_start": 136,
+            "page_end": 137,
+            "snippet_preview": "按照从左到右的\n顺序访问节点。\n层序遍历本质上属于广度优先遍历（breadth‑first traversal），也称广度优先搜索（breadth‑first search, BFS），\n它体现了一种“一圈一圈向外扩展”的逐层遍历方式。\n\n"
+          },
+          {
+            "id": 4,
+            "chunk_id": 184,
+            "distance": 0.336755,
+            "page_start": 149,
+            "page_end": 150,
+            "snippet_preview": "节点，跳出循环\nif cur.val ^= num:\nbreak\npre = cur\n# 待删除节点在cur 的右子树中\nif cur.val < num:\ncur = cur.right\n# 待删除节点在cur 的左子树中\nelse:\n\n"
+          },
+          {
+            "id": 5,
+            "chunk_id": 169,
+            "distance": 0.336927,
+            "page_start": 135,
+            "page_end": 136,
+            "snippet_preview": "叉树的每层节点都被填满时，达到“完美二叉树”；而当所\n有节点都偏向一侧时，二叉树退化为“链表”。\n‧ 完美二叉树是理想情况，可以充分发挥二叉树“分治”的优势。\n‧ 链表则是另一个极端，各项操作都变为线性操作，时间复杂度退化至𝑂(𝑛) 。\n\n"
+          }
+        ],
+        "citation_valid": [
+          1
+        ],
+        "citation_invalid_removed": [],
+        "raw_model_answer": "中序遍历的访问顺序为“左子树 → 根节点 → 右子树” [1]。\n\n辅助理解示例，不是课件原文：\n\n一棵包含三个节点的二叉树：\n\n```text\n    2\n   / \\\n  1   3\n```\n\n按中序遍历：\n\n1. 先访问左子树节点 `1`\n2. 再访问根节点 `2`\n3. 最后访问右子树节点 `3`\n\n所以中序遍历结果是：\n\n```text\n1, 2, 3\n```",
+        "recorded_at": "2026-12-24T08:11:59.845411+00:00",
+        "latency_ms": {
+          "total_ms": 14790.8,
+          "embedding_ms": 197.54,
+          "retrieval_ms": 49.99,
+          "generation_ms": 12267.32,
+          "lease_renewals": 10,
+          "query_vector_dim": 1024
+        }
+      }
+    },
+    {
+      "message_id": 40,
+      "conversation_id": 15,
+      "client_request_id": "http-ded12420ba3a",
+      "status": "completed",
+      "answer": "中序遍历的访问顺序是“左子树 → 根节点 → 右子树” [1]。在二叉搜索树中，中序遍历也遵循“左 → 根 → 右”的顺序，并且遍历结果会呈升序 [4][2]。\n\n**辅助理解示例，不是课件原文：**\n\n构造一个包含三个节点的二叉搜索树：\n\n```text\n 2\n / \\\n 1 3\n```\n\n按照“左子树 → 根节点 → 右子树”的顺序访问：\n\n1. 先访问左子节点 `1`\n2. 再访问根节点 `2`\n3. 最后访问右子节点 `3`\n\n因此，这棵三节点二叉树的中序遍历结果是：\n\n```text\n1, 2, 3\n```",
+      "prompt_version": "grounded-v2",
+      "sources_count": 3,
+      "latency_ms": {
+        "total_ms": 11165.13,
+        "embedding_ms": 188.3,
+        "retrieval_ms": 50.94,
+        "generation_ms": 7744.77,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "conversation_updated_at": "2026-12-24T08:12:19.171317+00:00",
+      "has_trace": true,
+      "trace": {
+        "prompt_version": "grounded-v2",
+        "rewrite_mode": "model_rewrite",
+        "retrieval_question": "请举一个包含三个节点的二叉树中序遍历的例子。",
+        "original_question": "举一个三节点的例子",
+        "reason": "answered_with_valid_citations",
+        "generation_model": "qwen3.8-flash",
+        "generation_provider": "openai_compatible",
+        "query_model_observed": "text-embedding-v4",
+        "top_k": 5,
+        "top5": [
+          {
+            "id": 1,
+            "chunk_id": 171,
+            "distance": 0.295716,
+            "page_start": 137,
+            "page_end": 138,
+            "snippet_preview": "问一次，使用𝑂(𝑛) 时间，其中𝑛为节点数量。\n‧ 空间复杂度为𝑂(𝑛) ：在最差情况下，即满二叉树时，遍历到最底层之前，队列中最多同时存在\n(𝑛+ 1)/2 个节点，占用𝑂(𝑛) 空间。\n7.2.2 前序、中序、后序遍历\n相应地，前序、中"
+          },
+          {
+            "id": 2,
+            "chunk_id": 185,
+            "distance": 0.308723,
+            "page_start": 150,
+            "page_end": 151,
+            "snippet_preview": "，而二叉搜索树满足“左子节点< 根\n节点< 右子节点”的大小关系。\n这意味着在二叉搜索树中进行中序遍历时，总是会优先遍历下一个最小节点，从而得出一个重要性质：二叉\n搜索树的中序遍历序列是升序的。\n利用中序遍历升序的性质，我们在二叉搜索树中获"
+          },
+          {
+            "id": 3,
+            "chunk_id": 170,
+            "distance": 0.319368,
+            "page_start": 136,
+            "page_end": 137,
+            "snippet_preview": "按照从左到右的\n顺序访问节点。\n层序遍历本质上属于广度优先遍历（breadth‑first traversal），也称广度优先搜索（breadth‑first search, BFS），\n它体现了一种“一圈一圈向外扩展”的逐层遍历方式。\n\n"
+          },
+          {
+            "id": 4,
+            "chunk_id": 184,
+            "distance": 0.336755,
+            "page_start": 149,
+            "page_end": 150,
+            "snippet_preview": "节点，跳出循环\nif cur.val ^= num:\nbreak\npre = cur\n# 待删除节点在cur 的右子树中\nif cur.val < num:\ncur = cur.right\n# 待删除节点在cur 的左子树中\nelse:\n\n"
+          },
+          {
+            "id": 5,
+            "chunk_id": 169,
+            "distance": 0.336927,
+            "page_start": 135,
+            "page_end": 136,
+            "snippet_preview": "叉树的每层节点都被填满时，达到“完美二叉树”；而当所\n有节点都偏向一侧时，二叉树退化为“链表”。\n‧ 完美二叉树是理想情况，可以充分发挥二叉树“分治”的优势。\n‧ 链表则是另一个极端，各项操作都变为线性操作，时间复杂度退化至𝑂(𝑛) 。\n\n"
+          }
+        ],
+        "citation_valid": [
+          1,
+          4,
+          2
+        ],
+        "citation_invalid_removed": [],
+        "raw_model_answer": "中序遍历的访问顺序是“左子树 → 根节点 → 右子树” [1]。在二叉搜索树中，中序遍历也遵循“左 → 根 → 右”的顺序，并且遍历结果会呈升序 [4][2]。\n\n**辅助理解示例，不是课件原文：**\n\n构造一个包含三个节点的二叉搜索树：\n\n```text\n    2\n   / \\\n  1   3\n```\n\n按照“左子树 → 根节点 → 右子树”的顺序访问：\n\n1. 先访问左子节点 `1`\n2. 再访问根节点 `2`\n3. 最后访问右子节点 `3`\n\n因此，这棵三节点二叉树的中序遍历结果是：\n\n```text\n1, 2, 3\n```",
+        "recorded_at": "2026-12-24T08:12:19.170562+00:00",
+        "latency_ms": {
+          "total_ms": 11165.13,
+          "embedding_ms": 188.3,
+          "retrieval_ms": 50.94,
+          "generation_ms": 7744.77,
+          "lease_renewals": 10,
+          "query_vector_dim": 1024
+        }
+      }
+    },
+    {
+      "message_id": 44,
+      "conversation_id": 16,
+      "client_request_id": "http-774618fb5b0c",
+      "status": "completed",
+      "answer": "根据课件，中序遍历的访问顺序是“左子树 → 根节点 → 右子树” [1]，也表述为“左→根→右” [4]。\n\n辅助理解示例，不是课件原文： \n构造一个包含三个节点的二叉树：\n\n```text\n 2\n / \\\n 1 3\n```\n\n中序遍历过程为：先访问左子节点 `1`，再访问根节点 `2`，最后访问右子节点 `3`。 \n因此，中序遍历结果是：\n\n```text\n1 -> 2 -> 3\n```",
+      "prompt_version": "grounded-v2",
+      "sources_count": 2,
+      "latency_ms": {
+        "total_ms": 10495.8,
+        "embedding_ms": 181.01,
+        "retrieval_ms": 53.15,
+        "generation_ms": 8266.71,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "conversation_updated_at": "2026-12-24T08:12:35.959154+00:00",
+      "has_trace": true,
+      "trace": {
+        "prompt_version": "grounded-v2",
+        "rewrite_mode": "model_rewrite",
+        "retrieval_question": "请举一个包含三个节点的二叉树中序遍历的例子",
+        "original_question": "举一个三节点的例子",
+        "reason": "answered_with_valid_citations",
+        "generation_model": "qwen3.8-flash",
+        "generation_provider": "openai_compatible",
+        "query_model_observed": "text-embedding-v4",
+        "top_k": 5,
+        "top5": [
+          {
+            "id": 1,
+            "chunk_id": 171,
+            "distance": 0.316632,
+            "page_start": 137,
+            "page_end": 138,
+            "snippet_preview": "问一次，使用𝑂(𝑛) 时间，其中𝑛为节点数量。\n‧ 空间复杂度为𝑂(𝑛) ：在最差情况下，即满二叉树时，遍历到最底层之前，队列中最多同时存在\n(𝑛+ 1)/2 个节点，占用𝑂(𝑛) 空间。\n7.2.2 前序、中序、后序遍历\n相应地，前序、中"
+          },
+          {
+            "id": 2,
+            "chunk_id": 185,
+            "distance": 0.335586,
+            "page_start": 150,
+            "page_end": 151,
+            "snippet_preview": "，而二叉搜索树满足“左子节点< 根\n节点< 右子节点”的大小关系。\n这意味着在二叉搜索树中进行中序遍历时，总是会优先遍历下一个最小节点，从而得出一个重要性质：二叉\n搜索树的中序遍历序列是升序的。\n利用中序遍历升序的性质，我们在二叉搜索树中获"
+          },
+          {
+            "id": 3,
+            "chunk_id": 170,
+            "distance": 0.343015,
+            "page_start": 136,
+            "page_end": 137,
+            "snippet_preview": "按照从左到右的\n顺序访问节点。\n层序遍历本质上属于广度优先遍历（breadth‑first traversal），也称广度优先搜索（breadth‑first search, BFS），\n它体现了一种“一圈一圈向外扩展”的逐层遍历方式。\n\n"
+          },
+          {
+            "id": 4,
+            "chunk_id": 184,
+            "distance": 0.359272,
+            "page_start": 149,
+            "page_end": 150,
+            "snippet_preview": "节点，跳出循环\nif cur.val ^= num:\nbreak\npre = cur\n# 待删除节点在cur 的右子树中\nif cur.val < num:\ncur = cur.right\n# 待删除节点在cur 的左子树中\nelse:\n\n"
+          },
+          {
+            "id": 5,
+            "chunk_id": 173,
+            "distance": 0.363274,
+            "page_start": 139,
+            "page_end": 140,
+            "snippet_preview": "以基于迭代实现，有兴趣的读者可以自行研究。\n图7‑11 展示了前序遍历二叉树的递归过程，其可分为“递”和“归”两个逆向的部分。\n1.“递”表示开启新方法，程序在此过程中访问下一个节点。\n2.“归”表示函数返回，代表当前节点已经访问完毕。\n\n"
+          }
+        ],
+        "citation_valid": [
+          1,
+          4
+        ],
+        "citation_invalid_removed": [],
+        "raw_model_answer": "根据课件，中序遍历的访问顺序是“左子树 → 根节点 → 右子树” [1]，也表述为“左→根→右” [4]。\n\n辅助理解示例，不是课件原文：  \n构造一个包含三个节点的二叉树：\n\n```text\n      2\n     / \\\n    1   3\n```\n\n中序遍历过程为：先访问左子节点 `1`，再访问根节点 `2`，最后访问右子节点 `3`。  \n因此，中序遍历结果是：\n\n```text\n1 -> 2 -> 3\n```",
+        "recorded_at": "2026-12-24T08:12:35.958250+00:00",
+        "latency_ms": {
+          "total_ms": 10495.8,
+          "embedding_ms": 181.01,
+          "retrieval_ms": 53.15,
+          "generation_ms": 8266.71,
+          "lease_renewals": 10,
+          "query_vector_dim": 1024
+        }
+      }
+    },
+    {
+      "message_id": 52,
+      "conversation_id": 18,
+      "client_request_id": "http-de15bfd51adc",
+      "status": "completed",
+      "answer": "中序遍历的访问优先级是“左子树 → 根节点 → 右子树”[1]，也表述为“左 → 根 → 右”[5]。\n\n辅助理解示例，不是课件原文： \n构造一棵三节点二叉树，根节点值为 2，左子节点值为 1，右子节点值为 3。 \n按中序遍历规则：先访问左子树节点 1，再访问根节点 2，最后访问右子树节点 3，得到序列：\n\n1, 2, 3\n\n如果把这棵三节点树看作二叉搜索树，二叉搜索树满足“左子节点 < 根节点 < 右子节点”，其中序遍历序列是升序的[2][5]；上面的示例结果 1, 2, 3 正符合这一点。",
+      "prompt_version": "grounded-v2",
+      "sources_count": 3,
+      "latency_ms": {
+        "total_ms": 19111.33,
+        "embedding_ms": 605.31,
+        "retrieval_ms": 53.91,
+        "generation_ms": 15588.11,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "conversation_updated_at": "2026-12-24T08:17:01.281907+00:00",
+      "has_trace": true,
+      "trace": {
+        "prompt_version": "grounded-v2",
+        "rewrite_mode": "model_rewrite",
+        "retrieval_question": "请举一个三节点二叉树的中序遍历例子。",
+        "original_question": "举一个三节点的例子",
+        "reason": "answered_with_valid_citations",
+        "generation_model": "qwen3.8-flash",
+        "generation_provider": "openai_compatible",
+        "query_model_observed": "text-embedding-v4",
+        "top_k": 5,
+        "top5": [
+          {
+            "id": 1,
+            "chunk_id": 171,
+            "distance": 0.283852,
+            "page_start": 137,
+            "page_end": 138,
+            "snippet_preview": "问一次，使用𝑂(𝑛) 时间，其中𝑛为节点数量。\n‧ 空间复杂度为𝑂(𝑛) ：在最差情况下，即满二叉树时，遍历到最底层之前，队列中最多同时存在\n(𝑛+ 1)/2 个节点，占用𝑂(𝑛) 空间。\n7.2.2 前序、中序、后序遍历\n相应地，前序、中"
+          },
+          {
+            "id": 2,
+            "chunk_id": 185,
+            "distance": 0.285846,
+            "page_start": 150,
+            "page_end": 151,
+            "snippet_preview": "，而二叉搜索树满足“左子节点< 根\n节点< 右子节点”的大小关系。\n这意味着在二叉搜索树中进行中序遍历时，总是会优先遍历下一个最小节点，从而得出一个重要性质：二叉\n搜索树的中序遍历序列是升序的。\n利用中序遍历升序的性质，我们在二叉搜索树中获"
+          },
+          {
+            "id": 3,
+            "chunk_id": 169,
+            "distance": 0.310927,
+            "page_start": 135,
+            "page_end": 136,
+            "snippet_preview": "叉树的每层节点都被填满时，达到“完美二叉树”；而当所\n有节点都偏向一侧时，二叉树退化为“链表”。\n‧ 完美二叉树是理想情况，可以充分发挥二叉树“分治”的优势。\n‧ 链表则是另一个极端，各项操作都变为线性操作，时间复杂度退化至𝑂(𝑛) 。\n\n"
+          },
+          {
+            "id": 4,
+            "chunk_id": 173,
+            "distance": 0.311042,
+            "page_start": 139,
+            "page_end": 140,
+            "snippet_preview": "以基于迭代实现，有兴趣的读者可以自行研究。\n图7‑11 展示了前序遍历二叉树的递归过程，其可分为“递”和“归”两个逆向的部分。\n1.“递”表示开启新方法，程序在此过程中访问下一个节点。\n2.“归”表示函数返回，代表当前节点已经访问完毕。\n\n"
+          },
+          {
+            "id": 5,
+            "chunk_id": 184,
+            "distance": 0.317408,
+            "page_start": 149,
+            "page_end": 150,
+            "snippet_preview": "节点，跳出循环\nif cur.val ^= num:\nbreak\npre = cur\n# 待删除节点在cur 的右子树中\nif cur.val < num:\ncur = cur.right\n# 待删除节点在cur 的左子树中\nelse:\n\n"
+          }
+        ],
+        "citation_valid": [
+          1,
+          5,
+          2
+        ],
+        "citation_invalid_removed": [],
+        "raw_model_answer": "中序遍历的访问优先级是“左子树 → 根节点 → 右子树”[1]，也表述为“左 → 根 → 右”[5]。\n\n辅助理解示例，不是课件原文：  \n构造一棵三节点二叉树，根节点值为 2，左子节点值为 1，右子节点值为 3。  \n按中序遍历规则：先访问左子树节点 1，再访问根节点 2，最后访问右子树节点 3，得到序列：\n\n1, 2, 3\n\n如果把这棵三节点树看作二叉搜索树，二叉搜索树满足“左子节点 < 根节点 < 右子节点”，其中序遍历序列是升序的[2][5]；上面的示例结果 1, 2, 3 正符合这一点。",
+        "recorded_at": "2026-12-24T08:17:01.281377+00:00",
+        "latency_ms": {
+          "total_ms": 19111.33,
+          "embedding_ms": 605.31,
+          "retrieval_ms": 53.91,
+          "generation_ms": 15588.11,
+          "lease_renewals": 10,
+          "query_vector_dim": 1024
+        }
+      }
+    },
+    {
+      "message_id": 58,
+      "conversation_id": 21,
+      "client_request_id": "http-614c515f6cb2",
+      "status": "completed",
+      "answer": "中序遍历的访问优先级是“左子树 → 根节点 → 右子树”[1]。二叉树的中序遍历遵循“左 → 根 → 右”的遍历顺序[4]。如果这棵三节点二叉树同时是二叉搜索树，则其中序遍历序列会是升序的[2][4]。\n\n辅助理解示例，不是课件原文：\n\n构造一棵三节点二叉树：\n\n- 根节点：2\n- 左子节点：1\n- 右子节点：3\n\n中序遍历过程：\n\n1. 先遍历左子树：访问 1\n2. 再访问根节点：访问 2\n3. 最后遍历右子树：访问 3\n\n因此，这棵三节点二叉树的中序遍历结果为：\n\n```text\n1, 2, 3\n```",
+      "prompt_version": "grounded-v2",
+      "sources_count": 3,
+      "latency_ms": {
+        "total_ms": 13360.37,
+        "embedding_ms": 210.99,
+        "retrieval_ms": 51.59,
+        "generation_ms": 11087.72,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "conversation_updated_at": "2026-12-24T08:17:23.487736+00:00",
+      "has_trace": true,
+      "trace": {
+        "prompt_version": "grounded-v2",
+        "rewrite_mode": "model_rewrite",
+        "retrieval_question": "请举一个三节点二叉树的中序遍历例子",
+        "original_question": "举一个三节点的例子",
+        "reason": "answered_with_valid_citations",
+        "generation_model": "qwen3.8-flash",
+        "generation_provider": "openai_compatible",
+        "query_model_observed": "text-embedding-v4",
+        "top_k": 5,
+        "top5": [
+          {
+            "id": 1,
+            "chunk_id": 171,
+            "distance": 0.321764,
+            "page_start": 137,
+            "page_end": 138,
+            "snippet_preview": "问一次，使用𝑂(𝑛) 时间，其中𝑛为节点数量。\n‧ 空间复杂度为𝑂(𝑛) ：在最差情况下，即满二叉树时，遍历到最底层之前，队列中最多同时存在\n(𝑛+ 1)/2 个节点，占用𝑂(𝑛) 空间。\n7.2.2 前序、中序、后序遍历\n相应地，前序、中"
+          },
+          {
+            "id": 2,
+            "chunk_id": 185,
+            "distance": 0.330056,
+            "page_start": 150,
+            "page_end": 151,
+            "snippet_preview": "，而二叉搜索树满足“左子节点< 根\n节点< 右子节点”的大小关系。\n这意味着在二叉搜索树中进行中序遍历时，总是会优先遍历下一个最小节点，从而得出一个重要性质：二叉\n搜索树的中序遍历序列是升序的。\n利用中序遍历升序的性质，我们在二叉搜索树中获"
+          },
+          {
+            "id": 3,
+            "chunk_id": 173,
+            "distance": 0.350941,
+            "page_start": 139,
+            "page_end": 140,
+            "snippet_preview": "以基于迭代实现，有兴趣的读者可以自行研究。\n图7‑11 展示了前序遍历二叉树的递归过程，其可分为“递”和“归”两个逆向的部分。\n1.“递”表示开启新方法，程序在此过程中访问下一个节点。\n2.“归”表示函数返回，代表当前节点已经访问完毕。\n\n"
+          },
+          {
+            "id": 4,
+            "chunk_id": 184,
+            "distance": 0.356744,
+            "page_start": 149,
+            "page_end": 150,
+            "snippet_preview": "节点，跳出循环\nif cur.val ^= num:\nbreak\npre = cur\n# 待删除节点在cur 的右子树中\nif cur.val < num:\ncur = cur.right\n# 待删除节点在cur 的左子树中\nelse:\n\n"
+          },
+          {
+            "id": 5,
+            "chunk_id": 175,
+            "distance": 0.357403,
+            "page_start": 141,
+            "page_end": 142,
+            "snippet_preview": "None ，因\n此我们无法仅凭该序列来推测None 的数量和分布位置。这意味着存在多种二叉树结构都符合该层序遍历序\n列。\n如图7‑13 所示，给定一棵非完美二叉树，上述数组表示方法已经失效。\n图7‑13 层序遍历序列对应多种二叉树可能性\n\n"
+          }
+        ],
+        "citation_valid": [
+          1,
+          4,
+          2
+        ],
+        "citation_invalid_removed": [],
+        "raw_model_answer": "中序遍历的访问优先级是“左子树 → 根节点 → 右子树”[1]。二叉树的中序遍历遵循“左 → 根 → 右”的遍历顺序[4]。如果这棵三节点二叉树同时是二叉搜索树，则其中序遍历序列会是升序的[2][4]。\n\n辅助理解示例，不是课件原文：\n\n构造一棵三节点二叉树：\n\n- 根节点：2\n- 左子节点：1\n- 右子节点：3\n\n中序遍历过程：\n\n1. 先遍历左子树：访问 1\n2. 再访问根节点：访问 2\n3. 最后遍历右子树：访问 3\n\n因此，这棵三节点二叉树的中序遍历结果为：\n\n```text\n1, 2, 3\n```",
+        "recorded_at": "2026-12-24T08:17:23.487182+00:00",
+        "latency_ms": {
+          "total_ms": 13360.37,
+          "embedding_ms": 210.99,
+          "retrieval_ms": 51.59,
+          "generation_ms": 11087.72,
+          "lease_renewals": 10,
+          "query_vector_dim": 1024
+        }
+      }
+    },
+    {
+      "message_id": 62,
+      "conversation_id": 22,
+      "client_request_id": "http-cbb7f301ad47",
+      "status": "completed",
+      "answer": "依据片段，中序遍历的访问优先级是“左子树 → 根节点 → 右子树” [1]，也即“左 → 根 → 右” [4]。如果这棵三节点二叉树同时是二叉搜索树，则满足“左子节点 < 根节点 < 右子节点”，中序遍历序列会是升序 [2] [4]。\n\n辅助理解示例，不是课件原文： \n构造一棵包含三个节点的二叉树：根节点为 2，左子节点为 1，右子节点为 3。按照中序遍历“左 → 根 → 右”的顺序访问，得到的中序遍历结果为：1, 2, 3。",
+      "prompt_version": "grounded-v2",
+      "sources_count": 3,
+      "latency_ms": {
+        "total_ms": 9536.84,
+        "embedding_ms": 192.98,
+        "retrieval_ms": 52.88,
+        "generation_ms": 6680.88,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "conversation_updated_at": "2026-12-24T08:17:44.630274+00:00",
+      "has_trace": true,
+      "trace": {
+        "prompt_version": "grounded-v2",
+        "rewrite_mode": "model_rewrite",
+        "retrieval_question": "请举一个包含三个节点的二叉树的中序遍历例子。",
+        "original_question": "举一个三节点的例子",
+        "reason": "answered_with_valid_citations",
+        "generation_model": "qwen3.8-flash",
+        "generation_provider": "openai_compatible",
+        "query_model_observed": "text-embedding-v4",
+        "top_k": 5,
+        "top5": [
+          {
+            "id": 1,
+            "chunk_id": 171,
+            "distance": 0.302623,
+            "page_start": 137,
+            "page_end": 138,
+            "snippet_preview": "问一次，使用𝑂(𝑛) 时间，其中𝑛为节点数量。\n‧ 空间复杂度为𝑂(𝑛) ：在最差情况下，即满二叉树时，遍历到最底层之前，队列中最多同时存在\n(𝑛+ 1)/2 个节点，占用𝑂(𝑛) 空间。\n7.2.2 前序、中序、后序遍历\n相应地，前序、中"
+          },
+          {
+            "id": 2,
+            "chunk_id": 185,
+            "distance": 0.309799,
+            "page_start": 150,
+            "page_end": 151,
+            "snippet_preview": "，而二叉搜索树满足“左子节点< 根\n节点< 右子节点”的大小关系。\n这意味着在二叉搜索树中进行中序遍历时，总是会优先遍历下一个最小节点，从而得出一个重要性质：二叉\n搜索树的中序遍历序列是升序的。\n利用中序遍历升序的性质，我们在二叉搜索树中获"
+          },
+          {
+            "id": 3,
+            "chunk_id": 170,
+            "distance": 0.337678,
+            "page_start": 136,
+            "page_end": 137,
+            "snippet_preview": "按照从左到右的\n顺序访问节点。\n层序遍历本质上属于广度优先遍历（breadth‑first traversal），也称广度优先搜索（breadth‑first search, BFS），\n它体现了一种“一圈一圈向外扩展”的逐层遍历方式。\n\n"
+          },
+          {
+            "id": 4,
+            "chunk_id": 184,
+            "distance": 0.339346,
+            "page_start": 149,
+            "page_end": 150,
+            "snippet_preview": "节点，跳出循环\nif cur.val ^= num:\nbreak\npre = cur\n# 待删除节点在cur 的右子树中\nif cur.val < num:\ncur = cur.right\n# 待删除节点在cur 的左子树中\nelse:\n\n"
+          },
+          {
+            "id": 5,
+            "chunk_id": 173,
+            "distance": 0.339709,
+            "page_start": 139,
+            "page_end": 140,
+            "snippet_preview": "以基于迭代实现，有兴趣的读者可以自行研究。\n图7‑11 展示了前序遍历二叉树的递归过程，其可分为“递”和“归”两个逆向的部分。\n1.“递”表示开启新方法，程序在此过程中访问下一个节点。\n2.“归”表示函数返回，代表当前节点已经访问完毕。\n\n"
+          }
+        ],
+        "citation_valid": [
+          1,
+          4,
+          2
+        ],
+        "citation_invalid_removed": [],
+        "raw_model_answer": "依据片段，中序遍历的访问优先级是“左子树 → 根节点 → 右子树” [1]，也即“左 → 根 → 右” [4]。如果这棵三节点二叉树同时是二叉搜索树，则满足“左子节点 < 根节点 < 右子节点”，中序遍历序列会是升序 [2] [4]。\n\n辅助理解示例，不是课件原文：  \n构造一棵包含三个节点的二叉树：根节点为 2，左子节点为 1，右子节点为 3。按照中序遍历“左 → 根 → 右”的顺序访问，得到的中序遍历结果为：1, 2, 3。",
+        "recorded_at": "2026-12-24T08:17:44.629610+00:00",
+        "latency_ms": {
+          "total_ms": 9536.84,
+          "embedding_ms": 192.98,
+          "retrieval_ms": 52.88,
+          "generation_ms": 6680.88,
+          "lease_renewals": 10,
+          "query_vector_dim": 1024
+        }
+      }
+    }
+  ],
+  "http_db_matched": [
+    {
+      "message_id": 52,
+      "step": "chat_q2_followup",
+      "client_request_id": "http-de15bfd51adc",
+      "http_status": 200,
+      "http_status_field": "completed",
+      "db_status": "completed",
+      "rewrite_mode": "model_rewrite",
+      "retrieval_question": "请举一个三节点二叉树的中序遍历例子。",
+      "top5_chunk_ids": [
+        171,
+        185,
+        169,
+        173,
+        184
+      ],
+      "reason": "answered_with_valid_citations",
+      "sources_count": 3
+    },
+    {
+      "message_id": 58,
+      "step": "chat_stability_2_q2",
+      "client_request_id": "http-614c515f6cb2",
+      "http_status": 200,
+      "http_status_field": "completed",
+      "db_status": "completed",
+      "rewrite_mode": "model_rewrite",
+      "retrieval_question": "请举一个三节点二叉树的中序遍历例子",
+      "top5_chunk_ids": [
+        171,
+        185,
+        173,
+        184,
+        175
+      ],
+      "reason": "answered_with_valid_citations",
+      "sources_count": 3
+    },
+    {
+      "message_id": 62,
+      "step": "chat_stability_3_q2",
+      "client_request_id": "http-cbb7f301ad47",
+      "http_status": 200,
+      "http_status_field": "completed",
+      "db_status": "completed",
+      "rewrite_mode": "model_rewrite",
+      "retrieval_question": "请举一个包含三个节点的二叉树的中序遍历例子。",
+      "top5_chunk_ids": [
+        171,
+        185,
+        170,
+        184,
+        173
+      ],
+      "reason": "answered_with_valid_citations",
+      "sources_count": 3
+    }
+  ],
+  "counts": {
+    "total": 10,
+    "without_trace": 3,
+    "with_trace": 7,
+    "completed": 9,
+    "insufficient_evidence": 1,
+    "http_matched": 3,
+    "http_match_scope": "client_request_id of logs/gate2_http_evidence.json (the latest E2E run only); earlier runs are listed in new_turns_with_trace but cannot match the latest rid set"
+  },
+  "conclusion": "The old HTTP failure had 5 real candidates including the definition chunk 171 and the BST-order chunk 185, and a real generation call (generation_ms present), so retrieval was NOT empty. The old prompt's rule 3 treated 'no ready-made example in the deck' as insufficient evidence; the model emitted INSUFFICIENT_EVIDENCE (or an uncited text) and the backend returned the fixed insufficient_evidence text. grounded-v2 narrows rule 3 and explicitly permits a labelled '辅助理解示例，不是课件原文' when the chunks carry a definition/rule, and persists rewrite text, Top5, raw output and reason for auditing.",
+  "no_fabrication": "DB rows and HTTP records only; no evaluation scores."
+}

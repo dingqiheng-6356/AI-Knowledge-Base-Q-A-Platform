@@ -1,0 +1,143 @@
+{
+  "corpus_chunks_total": 431,
+  "corpus_chunks_by_course": {
+    "DS2026": 402,
+    "DS2026_TEST": 29
+  },
+  "heldout_questions": 10,
+  "disjoint_from_main_50": true,
+  "items": [
+    {
+      "id": "H01",
+      "course_code": "DS2026",
+      "question": "这门课期末笔试具体安排在哪个考场、几点开考？",
+      "corpus_chunks_scanned": 402,
+      "term_hits": {
+        "考场": [],
+        "开考": [],
+        "笔试安排": []
+      },
+      "term_hit_total": 0,
+      "verified": true
+    },
+    {
+      "id": "H02",
+      "course_code": "DS2026",
+      "question": "老师允许期末带一张手写公式纸入场吗？",
+      "corpus_chunks_scanned": 402,
+      "term_hits": {
+        "公式纸": [],
+        "入场": [],
+        "允许带": []
+      },
+      "term_hit_total": 0,
+      "verified": true
+    },
+    {
+      "id": "H03",
+      "course_code": "DS2026",
+      "question": "课程组公布的期末试卷命题人和审题人分别是谁？",
+      "corpus_chunks_scanned": 402,
+      "term_hits": {
+        "命题人": [],
+        "审题人": [],
+        "命题": []
+      },
+      "term_hit_total": 0,
+      "verified": true
+    },
+    {
+      "id": "H04",
+      "course_code": "DS2026",
+      "question": "助教公布的每周答疑时间固定是周几？",
+      "corpus_chunks_scanned": 402,
+      "term_hits": {
+        "答疑时间": [],
+        "周几": [],
+        "助教": []
+      },
+      "term_hit_total": 0,
+      "verified": true
+    },
+    {
+      "id": "H05",
+      "course_code": "DS2026",
+      "question": "老师指定的课外必读论文一共几篇？",
+      "corpus_chunks_scanned": 402,
+      "term_hits": {
+        "必读论文": [],
+        "课外": [],
+        "几篇": []
+      },
+      "term_hit_total": 0,
+      "verified": true
+    },
+    {
+      "id": "H06",
+      "course_code": "DS2026",
+      "question": "本门课缓考与免修申请的截止日期是哪天？",
+      "corpus_chunks_scanned": 402,
+      "term_hits": {
+        "缓考": [],
+        "免修": [],
+        "截止日期": []
+      },
+      "term_hit_total": 0,
+      "verified": true
+    },
+    {
+      "id": "H07",
+      "course_code": "DS2026",
+      "question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "corpus_chunks_scanned": 402,
+      "term_hits": {
+        "100 万条": [],
+        "实测内存": [],
+        "内存占用峰值": []
+      },
+      "term_hit_total": 0,
+      "verified": true
+    },
+    {
+      "id": "H08",
+      "course_code": "DS2026",
+      "question": "DS2026 教学班的上课节次和教室编号是什么？",
+      "corpus_chunks_scanned": 402,
+      "term_hits": {
+        "教学班": [],
+        "节次": [],
+        "教室编号": []
+      },
+      "term_hit_total": 0,
+      "verified": true
+    },
+    {
+      "id": "H09",
+      "course_code": "DS2026",
+      "question": "课程平台里本班期末成绩排名前五的同学是谁？",
+      "corpus_chunks_scanned": 402,
+      "term_hits": {
+        "排名前五": [],
+        "成绩排名": [],
+        "期末成绩": []
+      },
+      "term_hit_total": 0,
+      "verified": true
+    },
+    {
+      "id": "H10",
+      "course_code": "DS2026_TEST",
+      "question": "这门测试课程里老师公布的期末重点章节是哪几章？",
+      "corpus_chunks_scanned": 29,
+      "term_hits": {
+        "重点章节": [],
+        "老师公布": []
+      },
+      "term_hit_total": 0,
+      "verified": true
+    }
+  ],
+  "problems": [],
+  "result": "ALL_PASS",
+  "note": "特征词 0 命中只是无答案标签的辅助证据，不等于语义上绝对不存在的形式化证明；该组题不与 baseline 10/10 合并统计。"
+}

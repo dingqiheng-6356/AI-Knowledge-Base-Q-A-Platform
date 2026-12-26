@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "review_date": "2026-12-24",
+    "reviewer": "WorkBuddy（维护者侧 AI 助手辅助逐条核对真实回答、参考要点、真实 chunk 原文与原 PDF 页面文本后记录；非人类评审、非第三方人类评审，也不是被测生成模型自评）",
+    "sources": [
+      "logs/gate5_baseline_results.json（50 次真实 /chat）",
+      "logs/gate5_review_worksheet.txt（要点关键词命中 / 第二模型要点评审结论 / 引用清单）",
+      "logs/gate5_manual_review_dump.txt（24 条抽样引用的回答原文与 chunk 原文）",
+      "logs/gate5_error_cases_dump.txt（11 个要点缺失案例的回答原文与 Top5）",
+      "logs/gate5_pdf_citation_check.json（140 条引用逐条对照原 PDF 物理页）",
+      "data/ingest/*.pdf（PyMuPDF 抽取的原 PDF 文字）"
+    ],
+    "method": "引用支持度采用分层抽样（no_annotated_support 14 条 + gold_annotated_page 5 条 + point_keyword_overlap 5 条），逐条核对回答中该编号对应的说法、被引用 chunk 原文与原 PDF 页文本；回答正确性复核覆盖全部 11 个要点未全覆盖案例与 5 个检索未命中案例。",
+    "limits": "人工复核由维护者侧 AI 助手完成，不冒充第三方人类；未覆盖的 116 条引用由逐条原 PDF 文本比对 + 要点关键词比对覆盖，未做逐条语义判断。"
+  },
+  "citation_spot_check": {
+    "sample_size": 24,
+    "pdf_text_confirmed": 24,
+    "verdicts": {"supported": 22, "partial": 2, "unsupported": 0},
+    "items": [
+      {"key": "B04[3]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 43（2.3.1）原文含『时间复杂度分析统计的不是算法运行时间，而是运行时间随数据量变大时的增长趋势』，支持回答中『不是直接统计具体运行时间，而是统计增长趋势』；原 PDF 34-35 页文本一致。"},
+      {"key": "B04[2]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 62（2.5 小结）含『复杂度分析可以消除实际测试的弊端，分析结果适用于所有运行平台』，支持回答第 [2] 处说法。"},
+      {"key": "B07[2]", "level": "no_annotated_support", "verdict": "partial", "note": "chunk 62 末尾只到『相关内存空间可分为输入空间、暂存空间、输出空间。通常』，『输入空间不纳入空间复杂度计算』的完整表述在下一 chunk 63（回答的 [3]）；[2] 单独看是相关但不完整支持。"},
+      {"key": "B09[2]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 108（4.4.3 缓存效率）含『数组比链表的数据访问模式更具可预测性』『空间局部性』『更高的缓存命中率』，直接支持回答 [2] 的说法；PDF 87 页文本一致。"},
+      {"key": "B10[1]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 95 含『插入节点…只需改变两个节点引用（指针）即可，时间复杂度 O(1)』与『删除节点…只需改变一个节点的引用』，直接支持回答。"},
+      {"key": "B13[3]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 164（6.4 Q&A）含『开放寻址法都有不能直接删除元素的缺陷』『标记为已删除的空间可以再次使用』『哈希表扩容能够缓解哈希冲突』，支持回答 [3] 的三处说法。"},
+      {"key": "B14[4]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 162（6.4 小结）含『开放寻址通过多次探测』『线性探测使用固定步长，缺点是不能删除元素』『哈希算法通常采用大质数作为模数』，支持回答 [4] 的小结式归纳。"},
+      {"key": "B17[2]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 185 含『二叉搜索树满足左子节点<根节点<右子节点的大小关系』，直接支持回答第 3 点。"},
+      {"key": "B17[4]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 181 含『二叉搜索树不允许存在重复节点，否则将违反其定义』，直接支持回答第 4 点。"},
+      {"key": "B18[2]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 201（表 8-1）含入堆/出堆 O(log n)、peek O(1)，支持回答中复杂度说法。"},
+      {"key": "C01[4]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 93（4.2 链表）含『存储数组的内存空间必须是连续的』『各个节点可以分散存储在内存各处』，支持回答 [4] 的存储方式描述。"},
+      {"key": "C01[3]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 110（4.5 Q&A）含『数组元素则必须是相同类型的，这样才能通过计算偏移量来获取对应元素位置』，支持回答 [3]。"},
+      {"key": "C01[2]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 108 支持回答 [2] 的『数据访问模式更可预测』『空间局部性更好』『缓存命中率更高』。"},
+      {"key": "C01[5]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 107 含『数组的元素紧密排列，不需要额外空间存储引用』『链表以节点为单位进行动态内存分配』『更容易导致内存碎片化』，支持回答 [5] 多处说法。"},
+      {"key": "B01[2]", "level": "gold_annotated_page", "verdict": "supported", "note": "chunk 27 即标注的 1.2.1 算法定义页，回答四点全部逐句对应原文。"},
+      {"key": "B02[1]", "level": "gold_annotated_page", "verdict": "supported", "note": "chunk 28 即标注的 1.2.2 数据结构定义页，回答三个设计目标均可逐句核对。"},
+      {"key": "B03[1]", "level": "gold_annotated_page", "verdict": "supported", "note": "chunk 32 含两种方法与实际测试两方面局限，回答完整对应。"},
+      {"key": "B03[3]", "level": "gold_annotated_page", "verdict": "partial", "note": "chunk 31 是 2.1 引言，末尾才出现『效率评估方法主要分』，『实际测试、理论估算』的完整表述在 chunk 32（回答的 [1]）；[3] 对『两种方法是实际测试和理论估算』只提供上下文支持。"},
+      {"key": "B04[1]", "level": "gold_annotated_page", "verdict": "supported", "note": "chunk 32 含渐近复杂度分析定义与三方面优势，回答 [1] 对应。"},
+      {"key": "B03[2]", "level": "point_keyword_overlap", "verdict": "supported", "note": "chunk 62 的 2.5 小结含『实际测试…难以消除测试环境的影响，且会耗费大量计算资源』，支持回答 [2]。"},
+      {"key": "B04[4]", "level": "point_keyword_overlap", "verdict": "supported", "note": "chunk 44 含『运行平台和计算操作类型都与算法运行时间的增长趋势无关…单位时间…简化为操作数量统计』，支持回答 [3][4] 的说法。"},
+      {"key": "B07[1]", "level": "point_keyword_overlap", "verdict": "supported", "note": "chunk 56 含输入/暂存/输出空间定义与暂存空间三部分，支持回答 [1][5]。"},
+      {"key": "B07[3]", "level": "point_keyword_overlap", "verdict": "supported", "note": "chunk 63 含『输入空间不纳入空间复杂度计算』，支持回答 [3]。"},
+      {"key": "B08[2]", "level": "point_keyword_overlap", "verdict": "supported", "note": "chunk 66 含『物理结构…可分为连续空间存储（数组）和分散空间存储（链表）』，支持回答 [2][3]。"}
+    ],
+    "conclusion": "24 条抽样引用的原文均能在所标 PDF 物理页中找到，22 条直接支持对应说法，2 条为『相邻 chunk 才有完整表述』的部分支持，0 条发现伪造引用或与原文矛盾。自动标记 no_annotated_support 只是『不在标注 gold/要点关键词内』的保守提示，不等于错误引用；36 条这类引用主要来自教材小结、Q&A、相关章节的补充证据。"
+  },
+  "answer_correctness_review": {
+    "scope": "11 个要点未全覆盖案例 + 5 个检索未命中案例（与前者有重叠），其余 29 个全覆盖案例由参考要点关键词覆盖率与 qwen3.7-plus 第二模型要点评审（同供应商，非独立第三方）覆盖",
+    "items": [
+      {"id": "B10", "verdict": "partially_correct", "note": "访问 O(n)、增删 O(1) 均正确且带引用；缺少『分散存储/可灵活扩展』要点，回答未覆盖该概念。"},
+      {"id": "B15", "verdict": "partially_correct", "note": "节点结构与 8 个术语完整；漏掉『非线性、分治逻辑』这一概念性要点。"},
+      {"id": "B16", "verdict": "partially_correct", "note": "DFS/递归部分正确；对复杂度明确表示『本次提供的片段没有直接给出…不能依据片段确定』，属于 grounded 的谨慎表述，但标注页（PDF 139 页 chunk 173）不在 Top5，因此漏掉 O(n) 时间/空间两个要点。是检索覆盖不足，不是编造。"},
+      {"id": "B17", "verdict": "partially_correct", "note": "核心条件正确；要点评分未命中『左右子树也是二叉搜索树』是等价说法未列入 any_of 造成的关键词漏判（回答第 2 点已表达），另缺『查找与二分查找原理一致』要点。"},
+      {"id": "C01", "verdict": "partially_correct", "note": "回答覆盖面很广但漏掉 O(1)/O(n) 访问效率的定量对比；标注的对比表 chunk 97 未进 Top5（retrieval_miss）。"},
+      {"id": "C02", "verdict": "partially_correct", "note": "栈/队列规则与操作位置完整，缺『操作均 O(1)』；表中 O(1) 未在回答中出现。"},
+      {"id": "C06", "verdict": "partially_correct", "note": "空间复杂度说法正确（快排 O(log n)、归并 O(n)、链表 O(1)）；对稳定性明确表示『没有直接给出…建议核实』，没有编造，但归并『稳定排序』所在 chunk 268 未进 Top5，造成两个要点缺失。"},
+      {"id": "X01", "verdict": "partially_correct", "note": "正确列出快排/归并/堆排序与 O(n log n)、分治原因；缺『基于比较的排序理论最优 O(n log n)』，对应 chunk 252 未进 Top5。"},
+      {"id": "X02", "verdict": "partially_correct", "note": "演示 PDF 第 3 页清单、归并拓展阅读、演示资料身份声明均正确且引用第 3 页；缺『教材归并排序划分+合并两阶段』，虽然 chunk 282 已在 Top5 但生成侧未取用，属于生成侧要点取舍。"},
+      {"id": "X05", "verdict": "partially_correct", "note": "数组 O(1)、二分查找依赖数组、堆用数组表示均正确；缺索引映射公式 2i+1 等细节（chunk 203 未在 Top5）。"},
+      {"id": "X07", "verdict": "partially_correct", "note": "用真实片段推导入堆/出堆/建堆/堆排序成本，全部有引用且无编造；但标注的堆排序章节 chunk 270/271 未进 Top5，因此缺『循环 n-1 轮』『原地 O(1) 且非稳定』，改用等效推导说明 O(n log n)。"}
+    ],
+    "conclusion": "11 个案例均为要点覆盖不全，没有发现与资料矛盾或伪造引用的回答；根因主要是 Top5 固定预算下跨章节/跨文档所需片段未同时进入候选（5 例明确 retrieval_miss），少数为生成侧未取用已在候选内的片段（X02）或关键词等价说法漏判（B17）。"
+  }
+}

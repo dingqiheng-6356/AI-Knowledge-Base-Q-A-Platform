@@ -1,0 +1,99 @@
+$ PYTHONPATH=backend python -m app.cli ask --course DS2026 --question "请给出表面码量子纠错的阈值定理证明，以及超导量子芯片的具体退相干时间实验参数" --client-request-id gate2-q2
+{
+  "ok": true,
+  "status": "insufficient_evidence",
+  "answer": "当前课程资料不足以回答这个问题",
+  "sources": [],
+  "message_id": 6,
+  "conversation_id": 3,
+  "turn_id": 3,
+  "diagnostics": {
+    "retrieval_top5": [
+      {
+        "id": 1,
+        "chunk_id": 284,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 240,
+        "page_end": 241,
+        "distance": 0.59741187,
+        "snippet_preview": "数组为[1, 0, 0, 0, 0] ，\n这个结果是不正确的。\n再深入思考一下，如果我们选择nums[right] 为基准数，那么正好反过来，必须先“从左往右查找”。\nQ：关于快速排序的递归深度优化，为什么选短的数组能保证递归深度不超过log 𝑛？\n递归深度就是当前未返回的递归方法的数量。每轮哨兵划分我们将原数组划分为"
+      },
+      {
+        "id": 2,
+        "chunk_id": 262,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 222,
+        "page_end": 222,
+        "distance": 0.60625411,
+        "snippet_preview": "快速排序的平均时间复杂度与“归并排\n序”和“堆排序”相同，但通常快速排序的效率更高，主要有以下原因。\n‧ 出现最差情况的概率很低：虽然快速排序的最差时间复杂度为𝑂(𝑛2) ，没有归并排序稳定，但在绝大\n多数情况下，快速排序能在𝑂(𝑛log 𝑛) 的时间复杂度下运行。\n‧ 缓存使用效率高：在执行哨兵划分操作时，系统可将整"
+      },
+      {
+        "id": 3,
+        "chunk_id": 42,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 34,
+        "page_end": 34,
+        "distance": 0.61575817,
+        "snippet_preview": "些因素都会影响代码的运行效率。\n2. 评估各种计算操作所需的运行时间，例如加法操作+ 需要1 ns ，乘法操作* 需要10 ns ，打印操作\nprint() 需要5 ns 等。\n3. 统计代码中所有的计算操作，并将所有操作的执行时间求和，从而得到运行时间。\n例如在以下代码中，输入数据大小为𝑛：\n# 在某运行平台下\nde"
+      },
+      {
+        "id": 4,
+        "chunk_id": 49,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 40,
+        "page_end": 41,
+        "distance": 0.61671053,
+        "snippet_preview": "和平方阶三种时间复杂度。\n图2‑10 常数阶、线性阶和平方阶的时间复杂度\n以冒泡排序为例，外层循环执行𝑛−1 次，内层循环执行𝑛−1、𝑛−2、…、2、1 次，平均为𝑛/2 次，因\n此时间复杂度为𝑂((𝑛−1)𝑛/2) = 𝑂(𝑛2) ：\n\n第2 章复杂度分析\nwww.hello‑algo.com\n34\n# ^^= Fi"
+      },
+      {
+        "id": 5,
+        "chunk_id": 46,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 37,
+        "page_end": 38,
+        "distance": 0.61880407,
+        "snippet_preview": " 忽略𝑇(𝑛) 中的常数。因为它们都与𝑛无关，所以对时间复杂度不产生影响。\n2. 省略所有系数。例如，循环2𝑛次、5𝑛+ 1 次等，都可以简化记为𝑛次，因为𝑛前面的系数对时间复\n杂度没有影响。\n3. 循环嵌套时使用乘法。总操作数量等于外层循环和内层循环操作数量之积，每一层循环依然可以分别\n套用第1. 点和第2. 点的技"
+      }
+    ],
+    "citation_mapping": {
+      "valid": [],
+      "invalid_removed": [],
+      "sources": []
+    },
+    "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+    "generation_provider": "openai_compatible",
+    "generation_model": "qwen3.8-flash",
+    "embedding_model": "text-embedding-v4",
+    "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+    "embedding_dim": 1024,
+    "prompt_version": "grounded-v1",
+    "top_k": 5,
+    "latency_ms": {
+      "embedding_ms": 639.06,
+      "retrieval_ms": 8.51,
+      "query_vector_dim": 1024,
+      "generation_ms": 1740.45,
+      "total_ms": 2396.37
+    },
+    "rewrite_mode": "no_history_noop",
+    "retrieval_question": "请给出表面码量子纠错的阈值定理证明，以及超导量子芯片的具体退相干时间实验参数",
+    "query_model_observed": "text-embedding-v4",
+    "reason": "model_insufficient_evidence_marker"
+  }
+}
+exit=0

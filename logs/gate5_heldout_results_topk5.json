@@ -1,0 +1,1415 @@
+{
+  "run_started_at": "2026-12-26T08:55:24+08:00",
+  "purpose": "GATE5 held-out 在最终保留配置 TOP_K=5 上的真实 /chat（含换课程 DS2026_TEST）",
+  "question_set": "eval/gate5_heldout_set.json",
+  "runtime_config": {
+    "top_k": 5,
+    "prompt_version": "grounded-v3",
+    "generation_model": "qwen3.8-flash",
+    "embedding_model": "text-embedding-v4",
+    "embedding_dim": 1024,
+    "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+    "chunk_size": 800,
+    "chunk_overlap": 120
+  },
+  "frozen": {
+    "source_sha256_ok": true,
+    "corpus_ok": true,
+    "chunk_course_consistent": true,
+    "config": {
+      "provider": "openai_compatible",
+      "model": "text-embedding-v4",
+      "model_version": "text-embedding-v4",
+      "dim": 1024,
+      "base_url_id": "aliyun-bailian-beijing",
+      "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+      "chunker_version": "para-char-v1",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "model_identity_verification": "independent",
+      "generation_provider": "openai_compatible",
+      "generation_model": "qwen3.8-flash",
+      "generation_model_version": "qwen3.8-flash",
+      "generation_base_url_id": "aliyun-bailian-beijing",
+      "prompt_version": "grounded-v3",
+      "top_k": 5
+    }
+  },
+  "account": "gate3_ui_qa",
+  "password_in_evidence": false,
+  "no_mock": true,
+  "records": [
+    {
+      "id": "H01",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "这门课期末笔试具体安排在哪个考场、几点开考？",
+      "conversation_id": 220,
+      "client_request_id": "gate5-3af6c81923d7",
+      "course_id": 1,
+      "http_status": 200,
+      "http_total_ms": 5661.24,
+      "status": "insufficient_evidence",
+      "answer": "当前课程资料不足以回答这个问题",
+      "sources": [],
+      "message_id": 518,
+      "turn_id": 273,
+      "code": null,
+      "message": null,
+      "gold_chunk_ids": [],
+      "gold_evidence": [],
+      "reference_points": [],
+      "no_answer_subtype": "考试范围/老师要求类",
+      "absence_verified": true,
+      "expected": {
+        "status": "insufficient_evidence",
+        "answer": "当前课程资料不足以回答这个问题",
+        "sources": []
+      },
+      "message_status": "insufficient_evidence",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "retrieval_question": "这门课期末笔试具体安排在哪个考场、几点开考？",
+      "rewrite_mode": "no_history_noop",
+      "latency_ms": {
+        "total_ms": 5619.01,
+        "embedding_ms": 520.81,
+        "retrieval_ms": 23.84,
+        "generation_ms": 5028.74,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "candidates": [
+        {
+          "id": 1,
+          "chunk_id": 432,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 2,
+          "page_end": 3,
+          "distance": 0.48374394,
+          "snippet_preview": "程使用的教材是《Hello\n算法》数据结构部分，教材中的章节标题、重点回顾与学习建议用于知识学习，不构成考试或复\n习范围的发布说明。\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n第 2 页 / 共 3 页\n\n三、资料使用与核对说明\n本页是本课程演示复习范围的发布页。为便于核对，先说明资料"
+        },
+        {
+          "id": 2,
+          "chunk_id": 433,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "distance": 0.49335459,
+          "snippet_preview": "前有效状态的课程资料作答。\n5.\n版本与范围：本资料为三页文字型文件，采用可直接提取文字的排版，不使用扫描图片，以便解\n析、切分、向量化与引用回溯按同一套流程完成。范围清单集中放在本页末尾，便于学生打开第\n三页后集中核对，也便于问答系统只引用这一页的原文片段。\n四、本次复习范围清单（演示用）\n本次需掌握的排序算法：冒泡"
+        },
+        {
+          "id": 3,
+          "chunk_id": 431,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 1,
+          "page_end": 2,
+          "distance": 0.51248842,
+          "snippet_preview": "数据结构期末复习范围_演示用\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n一、文档用途\n本资料由项目方自行编写，用于演示课程知识库问答平台的能力：只有当课程资料中直接写明复\n习或考试范围时，系统才按该范围作答；没有这类资料时，系统必须明确拒答，而不是依据教材\n章节或通用常识推断一份复习重"
+        },
+        {
+          "id": 4,
+          "chunk_id": 141,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 115,
+          "page_end": 115,
+          "distance": 0.64309925,
+          "snippet_preview": "lt.append(pair.key)\nreturn result\ndef value_set(self) -> list[str]:\n\"\"\" 获取所有值\"\"\"\nresult = []\nfor pair in self.buckets:\nif pair is not None:\nresult.append(pair.v"
+        },
+        {
+          "id": 5,
+          "chunk_id": 158,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 125,
+          "page_end": 126,
+          "distance": 0.66694158,
+          "snippet_preview": "\nreturn hash % modulus\n观察发现，每种哈希算法的最后一步都是对大质数1000000007 取模，以确保哈希值在合适的范围内。值得\n思考的是，为什么要强调对质数取模，或者说对合数取模的弊端是什么？这是一个有趣的问题。\n\n第6 章哈希表\nwww.hello‑algo.com\n119\n先给出结论：使用大"
+        }
+      ],
+      "top5": [
+        {
+          "id": 1,
+          "chunk_id": 432,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 2,
+          "page_end": 3,
+          "distance": 0.48374394,
+          "snippet_preview": "程使用的教材是《Hello\n算法》数据结构部分，教材中的章节标题、重点回顾与学习建议用于知识学习，不构成考试或复\n习范围的发布说明。\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n第 2 页 / 共 3 页\n\n三、资料使用与核对说明\n本页是本课程演示复习范围的发布页。为便于核对，先说明资料"
+        },
+        {
+          "id": 2,
+          "chunk_id": 433,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "distance": 0.49335459,
+          "snippet_preview": "前有效状态的课程资料作答。\n5.\n版本与范围：本资料为三页文字型文件，采用可直接提取文字的排版，不使用扫描图片，以便解\n析、切分、向量化与引用回溯按同一套流程完成。范围清单集中放在本页末尾，便于学生打开第\n三页后集中核对，也便于问答系统只引用这一页的原文片段。\n四、本次复习范围清单（演示用）\n本次需掌握的排序算法：冒泡"
+        },
+        {
+          "id": 3,
+          "chunk_id": 431,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 1,
+          "page_end": 2,
+          "distance": 0.51248842,
+          "snippet_preview": "数据结构期末复习范围_演示用\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n一、文档用途\n本资料由项目方自行编写，用于演示课程知识库问答平台的能力：只有当课程资料中直接写明复\n习或考试范围时，系统才按该范围作答；没有这类资料时，系统必须明确拒答，而不是依据教材\n章节或通用常识推断一份复习重"
+        },
+        {
+          "id": 4,
+          "chunk_id": 141,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 115,
+          "page_end": 115,
+          "distance": 0.64309925,
+          "snippet_preview": "lt.append(pair.key)\nreturn result\ndef value_set(self) -> list[str]:\n\"\"\" 获取所有值\"\"\"\nresult = []\nfor pair in self.buckets:\nif pair is not None:\nresult.append(pair.v"
+        },
+        {
+          "id": 5,
+          "chunk_id": 158,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 125,
+          "page_end": 126,
+          "distance": 0.66694158,
+          "snippet_preview": "\nreturn hash % modulus\n观察发现，每种哈希算法的最后一步都是对大质数1000000007 取模，以确保哈希值在合适的范围内。值得\n思考的是，为什么要强调对质数取模，或者说对合数取模的弊端是什么？这是一个有趣的问题。\n\n第6 章哈希表\nwww.hello‑algo.com\n119\n先给出结论：使用大"
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "老师允许期末带一张手写公式纸入场吗？",
+      "conversation_id": 221,
+      "client_request_id": "gate5-f6c31ab586e6",
+      "course_id": 1,
+      "http_status": 200,
+      "http_total_ms": 3559.52,
+      "status": "insufficient_evidence",
+      "answer": "当前课程资料不足以回答这个问题",
+      "sources": [],
+      "message_id": 520,
+      "turn_id": 274,
+      "code": null,
+      "message": null,
+      "gold_chunk_ids": [],
+      "gold_evidence": [],
+      "reference_points": [],
+      "no_answer_subtype": "考试范围/老师要求类",
+      "absence_verified": true,
+      "expected": {
+        "status": "insufficient_evidence",
+        "answer": "当前课程资料不足以回答这个问题",
+        "sources": []
+      },
+      "message_status": "insufficient_evidence",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "retrieval_question": "老师允许期末带一张手写公式纸入场吗？",
+      "rewrite_mode": "no_history_noop",
+      "latency_ms": {
+        "total_ms": 3531.33,
+        "embedding_ms": 320.4,
+        "retrieval_ms": 52.89,
+        "generation_ms": 3116.07,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "candidates": [
+        {
+          "id": 1,
+          "chunk_id": 432,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 2,
+          "page_end": 3,
+          "distance": 0.52799514,
+          "snippet_preview": "程使用的教材是《Hello\n算法》数据结构部分，教材中的章节标题、重点回顾与学习建议用于知识学习，不构成考试或复\n习范围的发布说明。\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n第 2 页 / 共 3 页\n\n三、资料使用与核对说明\n本页是本课程演示复习范围的发布页。为便于核对，先说明资料"
+        },
+        {
+          "id": 2,
+          "chunk_id": 431,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 1,
+          "page_end": 2,
+          "distance": 0.5376291,
+          "snippet_preview": "数据结构期末复习范围_演示用\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n一、文档用途\n本资料由项目方自行编写，用于演示课程知识库问答平台的能力：只有当课程资料中直接写明复\n习或考试范围时，系统才按该范围作答；没有这类资料时，系统必须明确拒答，而不是依据教材\n章节或通用常识推断一份复习重"
+        },
+        {
+          "id": 3,
+          "chunk_id": 433,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "distance": 0.56085533,
+          "snippet_preview": "前有效状态的课程资料作答。\n5.\n版本与范围：本资料为三页文字型文件，采用可直接提取文字的排版，不使用扫描图片，以便解\n析、切分、向量化与引用回溯按同一套流程完成。范围清单集中放在本页末尾，便于学生打开第\n三页后集中核对，也便于问答系统只引用这一页的原文片段。\n四、本次复习范围清单（演示用）\n本次需掌握的排序算法：冒泡"
+        },
+        {
+          "id": 4,
+          "chunk_id": 20,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 11,
+          "page_end": 11,
+          "distance": 0.62029719,
+          "snippet_preview": "entaqin 审阅。正是因为他们的持续贡\n献，这本书才能够服务于更广泛的读者群体，感谢他们。\n本书的ePub 电子书生成工具由zhongfq 开发。感谢他的贡献，为读者提供了更加自由的阅读方式。\n在本书的创作过程中，我得到了许多人的帮助。\n‧ 感谢我在公司的导师李汐博士，在一次畅谈中你鼓励我“快行动起来”，坚定了我写"
+        },
+        {
+          "id": 5,
+          "chunk_id": 75,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 62,
+          "page_end": 63,
+          "distance": 0.62471541,
+          "snippet_preview": "0𝑏29 … 𝑏23 。\n‧ 分数位N ：占23 位，对应𝑏22𝑏21 … 𝑏0 。\n二进制数float 对应值的计算方法为：\nval = (−1)𝑏31 × 2(𝑏30𝑏29…𝑏23)2−127 × (1.𝑏22𝑏21 … 𝑏0)2\n转化到十进制下的计算公式为：\nval = (−1)S × 2E−127 × (1 +"
+        }
+      ],
+      "top5": [
+        {
+          "id": 1,
+          "chunk_id": 432,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 2,
+          "page_end": 3,
+          "distance": 0.52799514,
+          "snippet_preview": "程使用的教材是《Hello\n算法》数据结构部分，教材中的章节标题、重点回顾与学习建议用于知识学习，不构成考试或复\n习范围的发布说明。\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n第 2 页 / 共 3 页\n\n三、资料使用与核对说明\n本页是本课程演示复习范围的发布页。为便于核对，先说明资料"
+        },
+        {
+          "id": 2,
+          "chunk_id": 431,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 1,
+          "page_end": 2,
+          "distance": 0.5376291,
+          "snippet_preview": "数据结构期末复习范围_演示用\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n一、文档用途\n本资料由项目方自行编写，用于演示课程知识库问答平台的能力：只有当课程资料中直接写明复\n习或考试范围时，系统才按该范围作答；没有这类资料时，系统必须明确拒答，而不是依据教材\n章节或通用常识推断一份复习重"
+        },
+        {
+          "id": 3,
+          "chunk_id": 433,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "distance": 0.56085533,
+          "snippet_preview": "前有效状态的课程资料作答。\n5.\n版本与范围：本资料为三页文字型文件，采用可直接提取文字的排版，不使用扫描图片，以便解\n析、切分、向量化与引用回溯按同一套流程完成。范围清单集中放在本页末尾，便于学生打开第\n三页后集中核对，也便于问答系统只引用这一页的原文片段。\n四、本次复习范围清单（演示用）\n本次需掌握的排序算法：冒泡"
+        },
+        {
+          "id": 4,
+          "chunk_id": 20,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 11,
+          "page_end": 11,
+          "distance": 0.62029719,
+          "snippet_preview": "entaqin 审阅。正是因为他们的持续贡\n献，这本书才能够服务于更广泛的读者群体，感谢他们。\n本书的ePub 电子书生成工具由zhongfq 开发。感谢他的贡献，为读者提供了更加自由的阅读方式。\n在本书的创作过程中，我得到了许多人的帮助。\n‧ 感谢我在公司的导师李汐博士，在一次畅谈中你鼓励我“快行动起来”，坚定了我写"
+        },
+        {
+          "id": 5,
+          "chunk_id": 75,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 62,
+          "page_end": 63,
+          "distance": 0.62471541,
+          "snippet_preview": "0𝑏29 … 𝑏23 。\n‧ 分数位N ：占23 位，对应𝑏22𝑏21 … 𝑏0 。\n二进制数float 对应值的计算方法为：\nval = (−1)𝑏31 × 2(𝑏30𝑏29…𝑏23)2−127 × (1.𝑏22𝑏21 … 𝑏0)2\n转化到十进制下的计算公式为：\nval = (−1)S × 2E−127 × (1 +"
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "课程组公布的期末试卷命题人和审题人分别是谁？",
+      "conversation_id": 222,
+      "client_request_id": "gate5-800878ab34bc",
+      "course_id": 1,
+      "http_status": 200,
+      "http_total_ms": 5009.13,
+      "status": "insufficient_evidence",
+      "answer": "当前课程资料不足以回答这个问题",
+      "sources": [],
+      "message_id": 522,
+      "turn_id": 275,
+      "code": null,
+      "message": null,
+      "gold_chunk_ids": [],
+      "gold_evidence": [],
+      "reference_points": [],
+      "no_answer_subtype": "考试范围/老师要求类",
+      "absence_verified": true,
+      "expected": {
+        "status": "insufficient_evidence",
+        "answer": "当前课程资料不足以回答这个问题",
+        "sources": []
+      },
+      "message_status": "insufficient_evidence",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "retrieval_question": "课程组公布的期末试卷命题人和审题人分别是谁？",
+      "rewrite_mode": "no_history_noop",
+      "latency_ms": {
+        "total_ms": 4989.61,
+        "embedding_ms": 502.83,
+        "retrieval_ms": 52.23,
+        "generation_ms": 4399.04,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "candidates": [
+        {
+          "id": 1,
+          "chunk_id": 432,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 2,
+          "page_end": 3,
+          "distance": 0.47328621,
+          "snippet_preview": "程使用的教材是《Hello\n算法》数据结构部分，教材中的章节标题、重点回顾与学习建议用于知识学习，不构成考试或复\n习范围的发布说明。\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n第 2 页 / 共 3 页\n\n三、资料使用与核对说明\n本页是本课程演示复习范围的发布页。为便于核对，先说明资料"
+        },
+        {
+          "id": 2,
+          "chunk_id": 433,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "distance": 0.49953961,
+          "snippet_preview": "前有效状态的课程资料作答。\n5.\n版本与范围：本资料为三页文字型文件，采用可直接提取文字的排版，不使用扫描图片，以便解\n析、切分、向量化与引用回溯按同一套流程完成。范围清单集中放在本页末尾，便于学生打开第\n三页后集中核对，也便于问答系统只引用这一页的原文片段。\n四、本次复习范围清单（演示用）\n本次需掌握的排序算法：冒泡"
+        },
+        {
+          "id": 3,
+          "chunk_id": 431,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 1,
+          "page_end": 2,
+          "distance": 0.5066843,
+          "snippet_preview": "数据结构期末复习范围_演示用\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n一、文档用途\n本资料由项目方自行编写，用于演示课程知识库问答平台的能力：只有当课程资料中直接写明复\n习或考试范围时，系统才按该范围作答；没有这类资料时，系统必须明确拒答，而不是依据教材\n章节或通用常识推断一份复习重"
+        },
+        {
+          "id": 4,
+          "chunk_id": 19,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 11,
+          "page_end": 11,
+          "distance": 0.55001738,
+          "snippet_preview": "gleanurag、akshiterate、52coder、foursevenlove、KorsChen、GaochaoZhu、\nhopkings2008、yang‑le、realwujing、Evilrabbit520、Umer‑Jahangir、Turing‑1024‑Lee、Suremotoo、\npaoxiaom"
+        },
+        {
+          "id": 5,
+          "chunk_id": 20,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 11,
+          "page_end": 11,
+          "distance": 0.60729498,
+          "snippet_preview": "entaqin 审阅。正是因为他们的持续贡\n献，这本书才能够服务于更广泛的读者群体，感谢他们。\n本书的ePub 电子书生成工具由zhongfq 开发。感谢他的贡献，为读者提供了更加自由的阅读方式。\n在本书的创作过程中，我得到了许多人的帮助。\n‧ 感谢我在公司的导师李汐博士，在一次畅谈中你鼓励我“快行动起来”，坚定了我写"
+        }
+      ],
+      "top5": [
+        {
+          "id": 1,
+          "chunk_id": 432,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 2,
+          "page_end": 3,
+          "distance": 0.47328621,
+          "snippet_preview": "程使用的教材是《Hello\n算法》数据结构部分，教材中的章节标题、重点回顾与学习建议用于知识学习，不构成考试或复\n习范围的发布说明。\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n第 2 页 / 共 3 页\n\n三、资料使用与核对说明\n本页是本课程演示复习范围的发布页。为便于核对，先说明资料"
+        },
+        {
+          "id": 2,
+          "chunk_id": 433,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "distance": 0.49953961,
+          "snippet_preview": "前有效状态的课程资料作答。\n5.\n版本与范围：本资料为三页文字型文件，采用可直接提取文字的排版，不使用扫描图片，以便解\n析、切分、向量化与引用回溯按同一套流程完成。范围清单集中放在本页末尾，便于学生打开第\n三页后集中核对，也便于问答系统只引用这一页的原文片段。\n四、本次复习范围清单（演示用）\n本次需掌握的排序算法：冒泡"
+        },
+        {
+          "id": 3,
+          "chunk_id": 431,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 1,
+          "page_end": 2,
+          "distance": 0.5066843,
+          "snippet_preview": "数据结构期末复习范围_演示用\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n一、文档用途\n本资料由项目方自行编写，用于演示课程知识库问答平台的能力：只有当课程资料中直接写明复\n习或考试范围时，系统才按该范围作答；没有这类资料时，系统必须明确拒答，而不是依据教材\n章节或通用常识推断一份复习重"
+        },
+        {
+          "id": 4,
+          "chunk_id": 19,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 11,
+          "page_end": 11,
+          "distance": 0.55001738,
+          "snippet_preview": "gleanurag、akshiterate、52coder、foursevenlove、KorsChen、GaochaoZhu、\nhopkings2008、yang‑le、realwujing、Evilrabbit520、Umer‑Jahangir、Turing‑1024‑Lee、Suremotoo、\npaoxiaom"
+        },
+        {
+          "id": 5,
+          "chunk_id": 20,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 11,
+          "page_end": 11,
+          "distance": 0.60729498,
+          "snippet_preview": "entaqin 审阅。正是因为他们的持续贡\n献，这本书才能够服务于更广泛的读者群体，感谢他们。\n本书的ePub 电子书生成工具由zhongfq 开发。感谢他的贡献，为读者提供了更加自由的阅读方式。\n在本书的创作过程中，我得到了许多人的帮助。\n‧ 感谢我在公司的导师李汐博士，在一次畅谈中你鼓励我“快行动起来”，坚定了我写"
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "助教公布的每周答疑时间固定是周几？",
+      "conversation_id": 223,
+      "client_request_id": "gate5-b40f8098afe1",
+      "course_id": 1,
+      "http_status": 200,
+      "http_total_ms": 3403.05,
+      "status": "insufficient_evidence",
+      "answer": "当前课程资料不足以回答这个问题",
+      "sources": [],
+      "message_id": 524,
+      "turn_id": 276,
+      "code": null,
+      "message": null,
+      "gold_chunk_ids": [],
+      "gold_evidence": [],
+      "reference_points": [],
+      "no_answer_subtype": "考试范围/老师要求类",
+      "absence_verified": true,
+      "expected": {
+        "status": "insufficient_evidence",
+        "answer": "当前课程资料不足以回答这个问题",
+        "sources": []
+      },
+      "message_status": "insufficient_evidence",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "retrieval_question": "助教公布的每周答疑时间固定是周几？",
+      "rewrite_mode": "no_history_noop",
+      "latency_ms": {
+        "total_ms": 3376.31,
+        "embedding_ms": 288.54,
+        "retrieval_ms": 53.15,
+        "generation_ms": 2992.08,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "candidates": [
+        {
+          "id": 1,
+          "chunk_id": 432,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 2,
+          "page_end": 3,
+          "distance": 0.49212948,
+          "snippet_preview": "程使用的教材是《Hello\n算法》数据结构部分，教材中的章节标题、重点回顾与学习建议用于知识学习，不构成考试或复\n习范围的发布说明。\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n第 2 页 / 共 3 页\n\n三、资料使用与核对说明\n本页是本课程演示复习范围的发布页。为便于核对，先说明资料"
+        },
+        {
+          "id": 2,
+          "chunk_id": 433,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "distance": 0.53361127,
+          "snippet_preview": "前有效状态的课程资料作答。\n5.\n版本与范围：本资料为三页文字型文件，采用可直接提取文字的排版，不使用扫描图片，以便解\n析、切分、向量化与引用回溯按同一套流程完成。范围清单集中放在本页末尾，便于学生打开第\n三页后集中核对，也便于问答系统只引用这一页的原文片段。\n四、本次复习范围清单（演示用）\n本次需掌握的排序算法：冒泡"
+        },
+        {
+          "id": 3,
+          "chunk_id": 431,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 1,
+          "page_end": 2,
+          "distance": 0.55252939,
+          "snippet_preview": "数据结构期末复习范围_演示用\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n一、文档用途\n本资料由项目方自行编写，用于演示课程知识库问答平台的能力：只有当课程资料中直接写明复\n习或考试范围时，系统才按该范围作答；没有这类资料时，系统必须明确拒答，而不是依据教材\n章节或通用常识推断一份复习重"
+        },
+        {
+          "id": 4,
+          "chunk_id": 20,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 11,
+          "page_end": 11,
+          "distance": 0.62771235,
+          "snippet_preview": "entaqin 审阅。正是因为他们的持续贡\n献，这本书才能够服务于更广泛的读者群体，感谢他们。\n本书的ePub 电子书生成工具由zhongfq 开发。感谢他的贡献，为读者提供了更加自由的阅读方式。\n在本书的创作过程中，我得到了许多人的帮助。\n‧ 感谢我在公司的导师李汐博士，在一次畅谈中你鼓励我“快行动起来”，坚定了我写"
+        },
+        {
+          "id": 5,
+          "chunk_id": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 2,
+          "page_end": 3,
+          "distance": 0.65156587,
+          "snippet_preview": "Hello 算法\nPython 语言版\n作者：靳宇栋（@krahets）\n代码审阅：靳宇栋（@krahets）\nRelease 1.3.0\n2026‑01‑01\n\n序\n两年前，我在力扣上分享了“剑指Offer”系列题解，受到了许多读者的鼓励和支持。在与读者交流期间，我\n最常被问的一个问题是“如何入门算法”。逐渐地，我对"
+        }
+      ],
+      "top5": [
+        {
+          "id": 1,
+          "chunk_id": 432,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 2,
+          "page_end": 3,
+          "distance": 0.49212948,
+          "snippet_preview": "程使用的教材是《Hello\n算法》数据结构部分，教材中的章节标题、重点回顾与学习建议用于知识学习，不构成考试或复\n习范围的发布说明。\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n第 2 页 / 共 3 页\n\n三、资料使用与核对说明\n本页是本课程演示复习范围的发布页。为便于核对，先说明资料"
+        },
+        {
+          "id": 2,
+          "chunk_id": 433,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "distance": 0.53361127,
+          "snippet_preview": "前有效状态的课程资料作答。\n5.\n版本与范围：本资料为三页文字型文件，采用可直接提取文字的排版，不使用扫描图片，以便解\n析、切分、向量化与引用回溯按同一套流程完成。范围清单集中放在本页末尾，便于学生打开第\n三页后集中核对，也便于问答系统只引用这一页的原文片段。\n四、本次复习范围清单（演示用）\n本次需掌握的排序算法：冒泡"
+        },
+        {
+          "id": 3,
+          "chunk_id": 431,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 1,
+          "page_end": 2,
+          "distance": 0.55252939,
+          "snippet_preview": "数据结构期末复习范围_演示用\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n一、文档用途\n本资料由项目方自行编写，用于演示课程知识库问答平台的能力：只有当课程资料中直接写明复\n习或考试范围时，系统才按该范围作答；没有这类资料时，系统必须明确拒答，而不是依据教材\n章节或通用常识推断一份复习重"
+        },
+        {
+          "id": 4,
+          "chunk_id": 20,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 11,
+          "page_end": 11,
+          "distance": 0.62771235,
+          "snippet_preview": "entaqin 审阅。正是因为他们的持续贡\n献，这本书才能够服务于更广泛的读者群体，感谢他们。\n本书的ePub 电子书生成工具由zhongfq 开发。感谢他的贡献，为读者提供了更加自由的阅读方式。\n在本书的创作过程中，我得到了许多人的帮助。\n‧ 感谢我在公司的导师李汐博士，在一次畅谈中你鼓励我“快行动起来”，坚定了我写"
+        },
+        {
+          "id": 5,
+          "chunk_id": 1,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 2,
+          "page_end": 3,
+          "distance": 0.65156587,
+          "snippet_preview": "Hello 算法\nPython 语言版\n作者：靳宇栋（@krahets）\n代码审阅：靳宇栋（@krahets）\nRelease 1.3.0\n2026‑01‑01\n\n序\n两年前，我在力扣上分享了“剑指Offer”系列题解，受到了许多读者的鼓励和支持。在与读者交流期间，我\n最常被问的一个问题是“如何入门算法”。逐渐地，我对"
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "老师指定的课外必读论文一共几篇？",
+      "conversation_id": 224,
+      "client_request_id": "gate5-2471d39249eb",
+      "course_id": 1,
+      "http_status": 200,
+      "http_total_ms": 3637.13,
+      "status": "insufficient_evidence",
+      "answer": "当前课程资料不足以回答这个问题",
+      "sources": [],
+      "message_id": 526,
+      "turn_id": 277,
+      "code": null,
+      "message": null,
+      "gold_chunk_ids": [],
+      "gold_evidence": [],
+      "reference_points": [],
+      "no_answer_subtype": "考试范围/老师要求类",
+      "absence_verified": true,
+      "expected": {
+        "status": "insufficient_evidence",
+        "answer": "当前课程资料不足以回答这个问题",
+        "sources": []
+      },
+      "message_status": "insufficient_evidence",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "retrieval_question": "老师指定的课外必读论文一共几篇？",
+      "rewrite_mode": "no_history_noop",
+      "latency_ms": {
+        "total_ms": 3609.19,
+        "embedding_ms": 360.18,
+        "retrieval_ms": 52.84,
+        "generation_ms": 3151.07,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "candidates": [
+        {
+          "id": 1,
+          "chunk_id": 433,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "distance": 0.50921643,
+          "snippet_preview": "前有效状态的课程资料作答。\n5.\n版本与范围：本资料为三页文字型文件，采用可直接提取文字的排版，不使用扫描图片，以便解\n析、切分、向量化与引用回溯按同一套流程完成。范围清单集中放在本页末尾，便于学生打开第\n三页后集中核对，也便于问答系统只引用这一页的原文片段。\n四、本次复习范围清单（演示用）\n本次需掌握的排序算法：冒泡"
+        },
+        {
+          "id": 2,
+          "chunk_id": 432,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 2,
+          "page_end": 3,
+          "distance": 0.51885238,
+          "snippet_preview": "程使用的教材是《Hello\n算法》数据结构部分，教材中的章节标题、重点回顾与学习建议用于知识学习，不构成考试或复\n习范围的发布说明。\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n第 2 页 / 共 3 页\n\n三、资料使用与核对说明\n本页是本课程演示复习范围的发布页。为便于核对，先说明资料"
+        },
+        {
+          "id": 3,
+          "chunk_id": 431,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 1,
+          "page_end": 2,
+          "distance": 0.52618065,
+          "snippet_preview": "数据结构期末复习范围_演示用\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n一、文档用途\n本资料由项目方自行编写，用于演示课程知识库问答平台的能力：只有当课程资料中直接写明复\n习或考试范围时，系统才按该范围作答；没有这类资料时，系统必须明确拒答，而不是依据教材\n章节或通用常识推断一份复习重"
+        },
+        {
+          "id": 4,
+          "chunk_id": 20,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 11,
+          "page_end": 11,
+          "distance": 0.57266301,
+          "snippet_preview": "entaqin 审阅。正是因为他们的持续贡\n献，这本书才能够服务于更广泛的读者群体，感谢他们。\n本书的ePub 电子书生成工具由zhongfq 开发。感谢他的贡献，为读者提供了更加自由的阅读方式。\n在本书的创作过程中，我得到了许多人的帮助。\n‧ 感谢我在公司的导师李汐博士，在一次畅谈中你鼓励我“快行动起来”，坚定了我写"
+        },
+        {
+          "id": 5,
+          "chunk_id": 200,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 162,
+          "page_end": 164,
+          "distance": 0.59243883,
+          "snippet_preview": "的，例如高度ℎ= 2 的满二叉树，其节点总数𝑛= 7 ，则底层节点数量4 = 2ℎ= (𝑛+ 1)/2 。\n\n156\n第8 章堆\nAbstract\n堆就像是山岳峰峦，层叠起伏、形态各异。\n座座山峰高低错落，而最高的山峰总是最先映入眼帘。\n\n第8 章堆\nwww.hello‑algo.com\n157\n8.1 堆\n堆（hea"
+        }
+      ],
+      "top5": [
+        {
+          "id": 1,
+          "chunk_id": 433,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "distance": 0.50921643,
+          "snippet_preview": "前有效状态的课程资料作答。\n5.\n版本与范围：本资料为三页文字型文件，采用可直接提取文字的排版，不使用扫描图片，以便解\n析、切分、向量化与引用回溯按同一套流程完成。范围清单集中放在本页末尾，便于学生打开第\n三页后集中核对，也便于问答系统只引用这一页的原文片段。\n四、本次复习范围清单（演示用）\n本次需掌握的排序算法：冒泡"
+        },
+        {
+          "id": 2,
+          "chunk_id": 432,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 2,
+          "page_end": 3,
+          "distance": 0.51885238,
+          "snippet_preview": "程使用的教材是《Hello\n算法》数据结构部分，教材中的章节标题、重点回顾与学习建议用于知识学习，不构成考试或复\n习范围的发布说明。\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n第 2 页 / 共 3 页\n\n三、资料使用与核对说明\n本页是本课程演示复习范围的发布页。为便于核对，先说明资料"
+        },
+        {
+          "id": 3,
+          "chunk_id": 431,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 1,
+          "page_end": 2,
+          "distance": 0.52618065,
+          "snippet_preview": "数据结构期末复习范围_演示用\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n一、文档用途\n本资料由项目方自行编写，用于演示课程知识库问答平台的能力：只有当课程资料中直接写明复\n习或考试范围时，系统才按该范围作答；没有这类资料时，系统必须明确拒答，而不是依据教材\n章节或通用常识推断一份复习重"
+        },
+        {
+          "id": 4,
+          "chunk_id": 20,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 11,
+          "page_end": 11,
+          "distance": 0.57266301,
+          "snippet_preview": "entaqin 审阅。正是因为他们的持续贡\n献，这本书才能够服务于更广泛的读者群体，感谢他们。\n本书的ePub 电子书生成工具由zhongfq 开发。感谢他的贡献，为读者提供了更加自由的阅读方式。\n在本书的创作过程中，我得到了许多人的帮助。\n‧ 感谢我在公司的导师李汐博士，在一次畅谈中你鼓励我“快行动起来”，坚定了我写"
+        },
+        {
+          "id": 5,
+          "chunk_id": 200,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 162,
+          "page_end": 164,
+          "distance": 0.59243883,
+          "snippet_preview": "的，例如高度ℎ= 2 的满二叉树，其节点总数𝑛= 7 ，则底层节点数量4 = 2ℎ= (𝑛+ 1)/2 。\n\n156\n第8 章堆\nAbstract\n堆就像是山岳峰峦，层叠起伏、形态各异。\n座座山峰高低错落，而最高的山峰总是最先映入眼帘。\n\n第8 章堆\nwww.hello‑algo.com\n157\n8.1 堆\n堆（hea"
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "本门课缓考与免修申请的截止日期是哪天？",
+      "conversation_id": 225,
+      "client_request_id": "gate5-1e11fccde3f1",
+      "course_id": 1,
+      "http_status": 200,
+      "http_total_ms": 2664.98,
+      "status": "insufficient_evidence",
+      "answer": "当前课程资料不足以回答这个问题",
+      "sources": [],
+      "message_id": 528,
+      "turn_id": 278,
+      "code": null,
+      "message": null,
+      "gold_chunk_ids": [],
+      "gold_evidence": [],
+      "reference_points": [],
+      "no_answer_subtype": "考试范围/老师要求类",
+      "absence_verified": true,
+      "expected": {
+        "status": "insufficient_evidence",
+        "answer": "当前课程资料不足以回答这个问题",
+        "sources": []
+      },
+      "message_status": "insufficient_evidence",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "retrieval_question": "本门课缓考与免修申请的截止日期是哪天？",
+      "rewrite_mode": "no_history_noop",
+      "latency_ms": {
+        "total_ms": 2635.1,
+        "embedding_ms": 394.96,
+        "retrieval_ms": 53.88,
+        "generation_ms": 2126.24,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "candidates": [
+        {
+          "id": 1,
+          "chunk_id": 432,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 2,
+          "page_end": 3,
+          "distance": 0.54669377,
+          "snippet_preview": "程使用的教材是《Hello\n算法》数据结构部分，教材中的章节标题、重点回顾与学习建议用于知识学习，不构成考试或复\n习范围的发布说明。\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n第 2 页 / 共 3 页\n\n三、资料使用与核对说明\n本页是本课程演示复习范围的发布页。为便于核对，先说明资料"
+        },
+        {
+          "id": 2,
+          "chunk_id": 431,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 1,
+          "page_end": 2,
+          "distance": 0.5596582,
+          "snippet_preview": "数据结构期末复习范围_演示用\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n一、文档用途\n本资料由项目方自行编写，用于演示课程知识库问答平台的能力：只有当课程资料中直接写明复\n习或考试范围时，系统才按该范围作答；没有这类资料时，系统必须明确拒答，而不是依据教材\n章节或通用常识推断一份复习重"
+        },
+        {
+          "id": 3,
+          "chunk_id": 433,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "distance": 0.5647189,
+          "snippet_preview": "前有效状态的课程资料作答。\n5.\n版本与范围：本资料为三页文字型文件，采用可直接提取文字的排版，不使用扫描图片，以便解\n析、切分、向量化与引用回溯按同一套流程完成。范围清单集中放在本页末尾，便于学生打开第\n三页后集中核对，也便于问答系统只引用这一页的原文片段。\n四、本次复习范围清单（演示用）\n本次需掌握的排序算法：冒泡"
+        },
+        {
+          "id": 4,
+          "chunk_id": 73,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 61,
+          "page_end": 61,
+          "distance": 0.67080673,
+          "snippet_preview": "个疑惑：byte 类型的取值范围是[−128, 127] ，多出来的一个负数−128 是如何得到的呢？我\n们注意到，区间[−127, +127] 内的所有整数都有对应的原码、反码和补码，并且原码和补码之间可以互相\n转换。\n然而，补码1000 0000 是一个例外，它并没有对应的原码。根据转换方法，我们得到该补码的原码为"
+        },
+        {
+          "id": 5,
+          "chunk_id": 86,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 69,
+          "page_end": 70,
+          "distance": 0.68077498,
+          "snippet_preview": "码的和是0010 + 1110 = 10000 ，也就是说，补码1110 是原码0010 到10000 的\n“补数”。这意味着上述“先取反后加1”实际上是计算到10000 的补数的过程。\n那么，补码1110 到10000 的“补数”是多少呢？我们依然可以用“先取反后加1”得到它：\n1110 →0001 →0010\n换句"
+        }
+      ],
+      "top5": [
+        {
+          "id": 1,
+          "chunk_id": 432,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 2,
+          "page_end": 3,
+          "distance": 0.54669377,
+          "snippet_preview": "程使用的教材是《Hello\n算法》数据结构部分，教材中的章节标题、重点回顾与学习建议用于知识学习，不构成考试或复\n习范围的发布说明。\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n第 2 页 / 共 3 页\n\n三、资料使用与核对说明\n本页是本课程演示复习范围的发布页。为便于核对，先说明资料"
+        },
+        {
+          "id": 2,
+          "chunk_id": 431,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 1,
+          "page_end": 2,
+          "distance": 0.5596582,
+          "snippet_preview": "数据结构期末复习范围_演示用\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n一、文档用途\n本资料由项目方自行编写，用于演示课程知识库问答平台的能力：只有当课程资料中直接写明复\n习或考试范围时，系统才按该范围作答；没有这类资料时，系统必须明确拒答，而不是依据教材\n章节或通用常识推断一份复习重"
+        },
+        {
+          "id": 3,
+          "chunk_id": 433,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "distance": 0.5647189,
+          "snippet_preview": "前有效状态的课程资料作答。\n5.\n版本与范围：本资料为三页文字型文件，采用可直接提取文字的排版，不使用扫描图片，以便解\n析、切分、向量化与引用回溯按同一套流程完成。范围清单集中放在本页末尾，便于学生打开第\n三页后集中核对，也便于问答系统只引用这一页的原文片段。\n四、本次复习范围清单（演示用）\n本次需掌握的排序算法：冒泡"
+        },
+        {
+          "id": 4,
+          "chunk_id": 73,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 61,
+          "page_end": 61,
+          "distance": 0.67080673,
+          "snippet_preview": "个疑惑：byte 类型的取值范围是[−128, 127] ，多出来的一个负数−128 是如何得到的呢？我\n们注意到，区间[−127, +127] 内的所有整数都有对应的原码、反码和补码，并且原码和补码之间可以互相\n转换。\n然而，补码1000 0000 是一个例外，它并没有对应的原码。根据转换方法，我们得到该补码的原码为"
+        },
+        {
+          "id": 5,
+          "chunk_id": 86,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 69,
+          "page_end": 70,
+          "distance": 0.68077498,
+          "snippet_preview": "码的和是0010 + 1110 = 10000 ，也就是说，补码1110 是原码0010 到10000 的\n“补数”。这意味着上述“先取反后加1”实际上是计算到10000 的补数的过程。\n那么，补码1110 到10000 的“补数”是多少呢？我们依然可以用“先取反后加1”得到它：\n1110 →0001 →0010\n换句"
+        }
+      ]
+    },
+    {
+      "id": "H07",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "conversation_id": 226,
+      "client_request_id": "gate5-51b9bbe79da1",
+      "course_id": 1,
+      "http_status": 200,
+      "http_total_ms": 6012.11,
+      "status": "insufficient_evidence",
+      "answer": "当前课程资料不足以回答这个问题",
+      "sources": [],
+      "message_id": 530,
+      "turn_id": 279,
+      "code": null,
+      "message": null,
+      "gold_chunk_ids": [],
+      "gold_evidence": [],
+      "reference_points": [],
+      "no_answer_subtype": "相关概念存在但细节缺失",
+      "absence_verified": true,
+      "expected": {
+        "status": "insufficient_evidence",
+        "answer": "当前课程资料不足以回答这个问题",
+        "sources": []
+      },
+      "message_status": "insufficient_evidence",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "retrieval_question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "rewrite_mode": "no_history_noop",
+      "latency_ms": {
+        "total_ms": 5987.9,
+        "embedding_ms": 246.39,
+        "retrieval_ms": 54.95,
+        "generation_ms": 5646.75,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "candidates": [
+        {
+          "id": 1,
+          "chunk_id": 262,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 222,
+          "page_end": 222,
+          "distance": 0.28678549,
+          "snippet_preview": "快速排序的平均时间复杂度与“归并排\n序”和“堆排序”相同，但通常快速排序的效率更高，主要有以下原因。\n‧ 出现最差情况的概率很低：虽然快速排序的最差时间复杂度为𝑂(𝑛2) ，没有归并排序稳定，但在绝大\n多数情况下，快速排序能在𝑂(𝑛log 𝑛) 的时间复杂度下运行。\n‧ 缓存使用效率高：在执行哨兵划分操作时，系统可将整"
+        },
+        {
+          "id": 2,
+          "chunk_id": 259,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 219,
+          "page_end": 220,
+          "distance": 0.3175871,
+          "snippet_preview": "泡排序的计算开销通常比插入排序更高。\n‧ 选择排序在任何情况下的时间复杂度都为𝑂(𝑛2) 。如果给定一组部分有序的数据，插入排序通常比选\n择排序效率更高。\n‧ 选择排序不稳定，无法应用于多级排序。\n11.5 快速排序\n快速排序（quick sort）是一种基于分治策略的排序算法，运行高效，应用广泛。\n快速排序的核心操作"
+        },
+        {
+          "id": 3,
+          "chunk_id": 284,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 240,
+          "page_end": 241,
+          "distance": 0.32106624,
+          "snippet_preview": "数组为[1, 0, 0, 0, 0] ，\n这个结果是不正确的。\n再深入思考一下，如果我们选择nums[right] 为基准数，那么正好反过来，必须先“从左往右查找”。\nQ：关于快速排序的递归深度优化，为什么选短的数组能保证递归深度不超过log 𝑛？\n递归深度就是当前未返回的递归方法的数量。每轮哨兵划分我们将原数组划分为"
+        },
+        {
+          "id": 4,
+          "chunk_id": 31,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 23,
+          "page_end": 25,
+          "distance": 0.32230097,
+          "snippet_preview": "给这个排序函数去做了。运行顺\n畅、性能不错，看上去并没有什么问题。\n‧ 但如果学过算法，我们就会知道内置排序函数的时间复杂度是𝑂(𝑛log 𝑛) ；而如果给定的数据是固定\n位数的整数（例如学号），那么我们就可以用效率更高的“基数排序”来做，将时间复杂度降为𝑂(𝑛𝑘) ，\n其中𝑘为位数。当数据体量很大时，节省出来的运行时"
+        },
+        {
+          "id": 5,
+          "chunk_id": 258,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 218,
+          "page_end": 219,
+          "distance": 0.32775072,
+          "snippet_preview": "序：在最差情况下，每次插入操作分别需要循环𝑛−1、𝑛−2、…、\n2、1 次，求和得到(𝑛−1)𝑛/2 ，因此时间复杂度为𝑂(𝑛2) 。在遇到有序数据时，插入操作会提前终\n止。当输入数组完全有序时，插入排序达到最佳时间复杂度𝑂(𝑛) 。\n‧ 空间复杂度为𝑂(1)、原地排序：指针𝑖和𝑗使用常数大小的额外空间。\n‧ 稳定排序"
+        }
+      ],
+      "top5": [
+        {
+          "id": 1,
+          "chunk_id": 262,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 222,
+          "page_end": 222,
+          "distance": 0.28678549,
+          "snippet_preview": "快速排序的平均时间复杂度与“归并排\n序”和“堆排序”相同，但通常快速排序的效率更高，主要有以下原因。\n‧ 出现最差情况的概率很低：虽然快速排序的最差时间复杂度为𝑂(𝑛2) ，没有归并排序稳定，但在绝大\n多数情况下，快速排序能在𝑂(𝑛log 𝑛) 的时间复杂度下运行。\n‧ 缓存使用效率高：在执行哨兵划分操作时，系统可将整"
+        },
+        {
+          "id": 2,
+          "chunk_id": 259,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 219,
+          "page_end": 220,
+          "distance": 0.3175871,
+          "snippet_preview": "泡排序的计算开销通常比插入排序更高。\n‧ 选择排序在任何情况下的时间复杂度都为𝑂(𝑛2) 。如果给定一组部分有序的数据，插入排序通常比选\n择排序效率更高。\n‧ 选择排序不稳定，无法应用于多级排序。\n11.5 快速排序\n快速排序（quick sort）是一种基于分治策略的排序算法，运行高效，应用广泛。\n快速排序的核心操作"
+        },
+        {
+          "id": 3,
+          "chunk_id": 284,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 240,
+          "page_end": 241,
+          "distance": 0.32106624,
+          "snippet_preview": "数组为[1, 0, 0, 0, 0] ，\n这个结果是不正确的。\n再深入思考一下，如果我们选择nums[right] 为基准数，那么正好反过来，必须先“从左往右查找”。\nQ：关于快速排序的递归深度优化，为什么选短的数组能保证递归深度不超过log 𝑛？\n递归深度就是当前未返回的递归方法的数量。每轮哨兵划分我们将原数组划分为"
+        },
+        {
+          "id": 4,
+          "chunk_id": 31,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 23,
+          "page_end": 25,
+          "distance": 0.32230097,
+          "snippet_preview": "给这个排序函数去做了。运行顺\n畅、性能不错，看上去并没有什么问题。\n‧ 但如果学过算法，我们就会知道内置排序函数的时间复杂度是𝑂(𝑛log 𝑛) ；而如果给定的数据是固定\n位数的整数（例如学号），那么我们就可以用效率更高的“基数排序”来做，将时间复杂度降为𝑂(𝑛𝑘) ，\n其中𝑘为位数。当数据体量很大时，节省出来的运行时"
+        },
+        {
+          "id": 5,
+          "chunk_id": 258,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 218,
+          "page_end": 219,
+          "distance": 0.32775072,
+          "snippet_preview": "序：在最差情况下，每次插入操作分别需要循环𝑛−1、𝑛−2、…、\n2、1 次，求和得到(𝑛−1)𝑛/2 ，因此时间复杂度为𝑂(𝑛2) 。在遇到有序数据时，插入操作会提前终\n止。当输入数组完全有序时，插入排序达到最佳时间复杂度𝑂(𝑛) 。\n‧ 空间复杂度为𝑂(1)、原地排序：指针𝑖和𝑗使用常数大小的额外空间。\n‧ 稳定排序"
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "DS2026 教学班的上课节次和教室编号是什么？",
+      "conversation_id": 227,
+      "client_request_id": "gate5-e4e581a4bc04",
+      "course_id": 1,
+      "http_status": 200,
+      "http_total_ms": 2866.61,
+      "status": "insufficient_evidence",
+      "answer": "当前课程资料不足以回答这个问题",
+      "sources": [],
+      "message_id": 532,
+      "turn_id": 280,
+      "code": null,
+      "message": null,
+      "gold_chunk_ids": [],
+      "gold_evidence": [],
+      "reference_points": [],
+      "no_answer_subtype": "相关概念存在但细节缺失",
+      "absence_verified": true,
+      "expected": {
+        "status": "insufficient_evidence",
+        "answer": "当前课程资料不足以回答这个问题",
+        "sources": []
+      },
+      "message_status": "insufficient_evidence",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "retrieval_question": "DS2026 教学班的上课节次和教室编号是什么？",
+      "rewrite_mode": "no_history_noop",
+      "latency_ms": {
+        "total_ms": 2845.7,
+        "embedding_ms": 262.82,
+        "retrieval_ms": 53.83,
+        "generation_ms": 2471.83,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "candidates": [
+        {
+          "id": 1,
+          "chunk_id": 432,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 2,
+          "page_end": 3,
+          "distance": 0.51655789,
+          "snippet_preview": "程使用的教材是《Hello\n算法》数据结构部分，教材中的章节标题、重点回顾与学习建议用于知识学习，不构成考试或复\n习范围的发布说明。\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n第 2 页 / 共 3 页\n\n三、资料使用与核对说明\n本页是本课程演示复习范围的发布页。为便于核对，先说明资料"
+        },
+        {
+          "id": 2,
+          "chunk_id": 433,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "distance": 0.56160881,
+          "snippet_preview": "前有效状态的课程资料作答。\n5.\n版本与范围：本资料为三页文字型文件，采用可直接提取文字的排版，不使用扫描图片，以便解\n析、切分、向量化与引用回溯按同一套流程完成。范围清单集中放在本页末尾，便于学生打开第\n三页后集中核对，也便于问答系统只引用这一页的原文片段。\n四、本次复习范围清单（演示用）\n本次需掌握的排序算法：冒泡"
+        },
+        {
+          "id": 3,
+          "chunk_id": 431,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 1,
+          "page_end": 2,
+          "distance": 0.57749348,
+          "snippet_preview": "数据结构期末复习范围_演示用\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n一、文档用途\n本资料由项目方自行编写，用于演示课程知识库问答平台的能力：只有当课程资料中直接写明复\n习或考试范围时，系统才按该范围作答；没有这类资料时，系统必须明确拒答，而不是依据教材\n章节或通用常识推断一份复习重"
+        },
+        {
+          "id": 4,
+          "chunk_id": 174,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 140,
+          "page_end": 141,
+          "distance": 0.62480212,
+          "snippet_preview": "都对应唯一的数组索引。\n根据层序遍历的特性，我们可以推导出父节点索引与子节点索引之间的“映射公式”：若某节点的索引为𝑖，\n则该节点的左子节点索引为2𝑖+ 1 ，右子节点索引为2𝑖+ 2 。图7‑12 展示了各个节点索引之间的映射关\n系。\n\n第7 章树\nwww.hello‑algo.com\n134\n图7‑12 完美二叉树"
+        },
+        {
+          "id": 5,
+          "chunk_id": 83,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 67,
+          "page_end": 68,
+          "distance": 0.62888506,
+          "snippet_preview": "e 码点。\n‧ Rust 语言的str 和String 类型在内部使用UTF‑8 编码。Rust 也提供了char 类型，用于表示单个\nUnicode 码点。\n需要注意的是，以上讨论的都是字符串在编程语言中的存储方式，这和字符串如何在文件中存储或在网络中\n传输是不同的问题。在文件存储或网络传输中，我们通常会将字符串编码"
+        }
+      ],
+      "top5": [
+        {
+          "id": 1,
+          "chunk_id": 432,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 2,
+          "page_end": 3,
+          "distance": 0.51655789,
+          "snippet_preview": "程使用的教材是《Hello\n算法》数据结构部分，教材中的章节标题、重点回顾与学习建议用于知识学习，不构成考试或复\n习范围的发布说明。\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n第 2 页 / 共 3 页\n\n三、资料使用与核对说明\n本页是本课程演示复习范围的发布页。为便于核对，先说明资料"
+        },
+        {
+          "id": 2,
+          "chunk_id": 433,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "distance": 0.56160881,
+          "snippet_preview": "前有效状态的课程资料作答。\n5.\n版本与范围：本资料为三页文字型文件，采用可直接提取文字的排版，不使用扫描图片，以便解\n析、切分、向量化与引用回溯按同一套流程完成。范围清单集中放在本页末尾，便于学生打开第\n三页后集中核对，也便于问答系统只引用这一页的原文片段。\n四、本次复习范围清单（演示用）\n本次需掌握的排序算法：冒泡"
+        },
+        {
+          "id": 3,
+          "chunk_id": 431,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 1,
+          "page_end": 2,
+          "distance": 0.57749348,
+          "snippet_preview": "数据结构期末复习范围_演示用\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n一、文档用途\n本资料由项目方自行编写，用于演示课程知识库问答平台的能力：只有当课程资料中直接写明复\n习或考试范围时，系统才按该范围作答；没有这类资料时，系统必须明确拒答，而不是依据教材\n章节或通用常识推断一份复习重"
+        },
+        {
+          "id": 4,
+          "chunk_id": 174,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 140,
+          "page_end": 141,
+          "distance": 0.62480212,
+          "snippet_preview": "都对应唯一的数组索引。\n根据层序遍历的特性，我们可以推导出父节点索引与子节点索引之间的“映射公式”：若某节点的索引为𝑖，\n则该节点的左子节点索引为2𝑖+ 1 ，右子节点索引为2𝑖+ 2 。图7‑12 展示了各个节点索引之间的映射关\n系。\n\n第7 章树\nwww.hello‑algo.com\n134\n图7‑12 完美二叉树"
+        },
+        {
+          "id": 5,
+          "chunk_id": 83,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 67,
+          "page_end": 68,
+          "distance": 0.62888506,
+          "snippet_preview": "e 码点。\n‧ Rust 语言的str 和String 类型在内部使用UTF‑8 编码。Rust 也提供了char 类型，用于表示单个\nUnicode 码点。\n需要注意的是，以上讨论的都是字符串在编程语言中的存储方式，这和字符串如何在文件中存储或在网络中\n传输是不同的问题。在文件存储或网络传输中，我们通常会将字符串编码"
+        }
+      ]
+    },
+    {
+      "id": "H09",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "课程平台里本班期末成绩排名前五的同学是谁？",
+      "conversation_id": 228,
+      "client_request_id": "gate5-ff883762de5e",
+      "course_id": 1,
+      "http_status": 200,
+      "http_total_ms": 4225.58,
+      "status": "insufficient_evidence",
+      "answer": "当前课程资料不足以回答这个问题",
+      "sources": [],
+      "message_id": 534,
+      "turn_id": 281,
+      "code": null,
+      "message": null,
+      "gold_chunk_ids": [],
+      "gold_evidence": [],
+      "reference_points": [],
+      "no_answer_subtype": "相关概念存在但细节缺失",
+      "absence_verified": true,
+      "expected": {
+        "status": "insufficient_evidence",
+        "answer": "当前课程资料不足以回答这个问题",
+        "sources": []
+      },
+      "message_status": "insufficient_evidence",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "retrieval_question": "课程平台里本班期末成绩排名前五的同学是谁？",
+      "rewrite_mode": "no_history_noop",
+      "latency_ms": {
+        "total_ms": 4200.45,
+        "embedding_ms": 302.32,
+        "retrieval_ms": 53.01,
+        "generation_ms": 3808.92,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "candidates": [
+        {
+          "id": 1,
+          "chunk_id": 433,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "distance": 0.51240254,
+          "snippet_preview": "前有效状态的课程资料作答。\n5.\n版本与范围：本资料为三页文字型文件，采用可直接提取文字的排版，不使用扫描图片，以便解\n析、切分、向量化与引用回溯按同一套流程完成。范围清单集中放在本页末尾，便于学生打开第\n三页后集中核对，也便于问答系统只引用这一页的原文片段。\n四、本次复习范围清单（演示用）\n本次需掌握的排序算法：冒泡"
+        },
+        {
+          "id": 2,
+          "chunk_id": 432,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 2,
+          "page_end": 3,
+          "distance": 0.51491046,
+          "snippet_preview": "程使用的教材是《Hello\n算法》数据结构部分，教材中的章节标题、重点回顾与学习建议用于知识学习，不构成考试或复\n习范围的发布说明。\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n第 2 页 / 共 3 页\n\n三、资料使用与核对说明\n本页是本课程演示复习范围的发布页。为便于核对，先说明资料"
+        },
+        {
+          "id": 3,
+          "chunk_id": 431,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 1,
+          "page_end": 2,
+          "distance": 0.56162083,
+          "snippet_preview": "数据结构期末复习范围_演示用\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n一、文档用途\n本资料由项目方自行编写，用于演示课程知识库问答平台的能力：只有当课程资料中直接写明复\n习或考试范围时，系统才按该范围作答；没有这类资料时，系统必须明确拒答，而不是依据教材\n章节或通用常识推断一份复习重"
+        },
+        {
+          "id": 4,
+          "chunk_id": 233,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 193,
+          "page_end": 195,
+          "distance": 0.61528604,
+          "snippet_preview": "序等，这样有助于快速查找“带有某种极值”的顶点。\n\n187\n第10 章搜索\nAbstract\n搜索是一场未知的冒险，我们或许需要走遍神秘空间的每个角落，又或许可以快速锁定目标。\n在这场寻觅之旅中，每一次探索都可能得到一个未曾料想的答案。\n\n第10 章搜索\nwww.hello‑algo.com\n188\n10.1 二分查找"
+        },
+        {
+          "id": 5,
+          "chunk_id": 278,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 236,
+          "page_end": 237,
+          "distance": 0.62226482,
+          "snippet_preview": "序算法还要慢。\n11.10 基数排序\n上一节介绍了计数排序，它适用于数据量𝑛较大但数据范围𝑚较小的情况。假设我们需要对𝑛= 106 个学\n号进行排序，而学号是一个8 位数字，这意味着数据范围𝑚= 108 非常大，使用计数排序需要分配大量内\n存空间，而基数排序可以避免这种情况。\n基数排序（radix sort）的核心思想"
+        }
+      ],
+      "top5": [
+        {
+          "id": 1,
+          "chunk_id": 433,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "distance": 0.51240254,
+          "snippet_preview": "前有效状态的课程资料作答。\n5.\n版本与范围：本资料为三页文字型文件，采用可直接提取文字的排版，不使用扫描图片，以便解\n析、切分、向量化与引用回溯按同一套流程完成。范围清单集中放在本页末尾，便于学生打开第\n三页后集中核对，也便于问答系统只引用这一页的原文片段。\n四、本次复习范围清单（演示用）\n本次需掌握的排序算法：冒泡"
+        },
+        {
+          "id": 2,
+          "chunk_id": 432,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 2,
+          "page_end": 3,
+          "distance": 0.51491046,
+          "snippet_preview": "程使用的教材是《Hello\n算法》数据结构部分，教材中的章节标题、重点回顾与学习建议用于知识学习，不构成考试或复\n习范围的发布说明。\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n第 2 页 / 共 3 页\n\n三、资料使用与核对说明\n本页是本课程演示复习范围的发布页。为便于核对，先说明资料"
+        },
+        {
+          "id": 3,
+          "chunk_id": 431,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 1,
+          "page_end": 2,
+          "distance": 0.56162083,
+          "snippet_preview": "数据结构期末复习范围_演示用\n本文档是课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围。\n一、文档用途\n本资料由项目方自行编写，用于演示课程知识库问答平台的能力：只有当课程资料中直接写明复\n习或考试范围时，系统才按该范围作答；没有这类资料时，系统必须明确拒答，而不是依据教材\n章节或通用常识推断一份复习重"
+        },
+        {
+          "id": 4,
+          "chunk_id": 233,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 193,
+          "page_end": 195,
+          "distance": 0.61528604,
+          "snippet_preview": "序等，这样有助于快速查找“带有某种极值”的顶点。\n\n187\n第10 章搜索\nAbstract\n搜索是一场未知的冒险，我们或许需要走遍神秘空间的每个角落，又或许可以快速锁定目标。\n在这场寻觅之旅中，每一次探索都可能得到一个未曾料想的答案。\n\n第10 章搜索\nwww.hello‑algo.com\n188\n10.1 二分查找"
+        },
+        {
+          "id": 5,
+          "chunk_id": 278,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 236,
+          "page_end": 237,
+          "distance": 0.62226482,
+          "snippet_preview": "序算法还要慢。\n11.10 基数排序\n上一节介绍了计数排序，它适用于数据量𝑛较大但数据范围𝑚较小的情况。假设我们需要对𝑛= 106 个学\n号进行排序，而学号是一个8 位数字，这意味着数据范围𝑚= 108 非常大，使用计数排序需要分配大量内\n存空间，而基数排序可以避免这种情况。\n基数排序（radix sort）的核心思想"
+        }
+      ]
+    },
+    {
+      "id": "H10",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "这门测试课程里老师公布的期末重点章节是哪几章？",
+      "conversation_id": 229,
+      "client_request_id": "gate5-0501dbeeeb35",
+      "course_id": 3,
+      "http_status": 200,
+      "http_total_ms": 3931.92,
+      "status": "insufficient_evidence",
+      "answer": "当前课程资料不足以回答这个问题",
+      "sources": [],
+      "message_id": 536,
+      "turn_id": 282,
+      "code": null,
+      "message": null,
+      "gold_chunk_ids": [],
+      "gold_evidence": [],
+      "reference_points": [],
+      "no_answer_subtype": "考试范围/老师要求类",
+      "absence_verified": true,
+      "expected": {
+        "status": "insufficient_evidence",
+        "answer": "当前课程资料不足以回答这个问题",
+        "sources": []
+      },
+      "message_status": "insufficient_evidence",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "retrieval_question": "这门测试课程里老师公布的期末重点章节是哪几章？",
+      "rewrite_mode": "no_history_noop",
+      "latency_ms": {
+        "total_ms": 3903.51,
+        "embedding_ms": 332.17,
+        "retrieval_ms": 53.57,
+        "generation_ms": 3481.67,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "candidates": [
+        {
+          "id": 1,
+          "chunk_id": 423,
+          "source_filename": "data_structures_ch1.pdf",
+          "page_start": 15,
+          "page_end": 16,
+          "distance": 0.46718949,
+          "snippet_preview": "天内回复。\n如图0‑7 所示，网页版每个章节的底部都配有评论区。希望你能多关注评论区的内容。一方面，你可以了解\n大家遇到的问题，从而查漏补缺，激发更深入的思考。另一方面，期待你能慷慨地回答其他小伙伴的问题，分\n享你的见解，帮助他人进步。\n\n第0 章前言\nwww.hello‑algo.com\n9\n图0‑7 评论区示例\n0"
+        },
+        {
+          "id": 2,
+          "chunk_id": 413,
+          "source_filename": "data_structures_ch1.pdf",
+          "page_start": 6,
+          "page_end": 7,
+          "distance": 0.4949359,
+          "snippet_preview": ". . . . . . . . . . 307\n14.7 小结. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 312\n\n目\n录\nwww.hello‑algo.com\niii\n第15 章贪心\n314\n1"
+        },
+        {
+          "id": 3,
+          "chunk_id": 427,
+          "source_filename": "course_qa_citation_notes.txt",
+          "page_start": null,
+          "page_end": null,
+          "distance": 0.49714684,
+          "snippet_preview": "课程知识库问答平台：引用与原文核对说明（课程使用补充资料）\n\n本资料用于说明学生端如何核对问答助手给出的引用，属于课程使用说明，不是《Hello 算法》教材内容。\n\n一、引用编号的含义\n回答中的每一个方括号编号，例如 [1]、[2]，都对应本次检索到的一个原文片段。编号只在本次回答内有效，换一次提问后编号会重新编排。点"
+        },
+        {
+          "id": 4,
+          "chunk_id": 402,
+          "source_filename": "data_structures_ch1.pdf",
+          "page_start": 4,
+          "page_end": 5,
+          "distance": 0.51326203,
+          "snippet_preview": "表”，能够快速查找目标词条。\n本书旨在通过清晰易懂的动画图解和可运行的代码示例，使读者理解算法和数据结构的核心概念，并能够通\n过编程来实现它们。在此基础上，本书致力于揭示算法在复杂世界中的生动体现，展现算法之美。希望本书\n能够帮助到你！\n\ni\n目\n录\n第0 章前言\n1\n0.1 关于本书\n. . . . . . . . "
+        },
+        {
+          "id": 5,
+          "chunk_id": 404,
+          "source_filename": "data_structures_ch1.pdf",
+          "page_start": 5,
+          "page_end": 5,
+          "distance": 0.51473773,
+          "snippet_preview": "字编码*\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n52\n3.4 字符编码*\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+        }
+      ],
+      "top5": [
+        {
+          "id": 1,
+          "chunk_id": 423,
+          "source_filename": "data_structures_ch1.pdf",
+          "page_start": 15,
+          "page_end": 16,
+          "distance": 0.46718949,
+          "snippet_preview": "天内回复。\n如图0‑7 所示，网页版每个章节的底部都配有评论区。希望你能多关注评论区的内容。一方面，你可以了解\n大家遇到的问题，从而查漏补缺，激发更深入的思考。另一方面，期待你能慷慨地回答其他小伙伴的问题，分\n享你的见解，帮助他人进步。\n\n第0 章前言\nwww.hello‑algo.com\n9\n图0‑7 评论区示例\n0"
+        },
+        {
+          "id": 2,
+          "chunk_id": 413,
+          "source_filename": "data_structures_ch1.pdf",
+          "page_start": 6,
+          "page_end": 7,
+          "distance": 0.4949359,
+          "snippet_preview": ". . . . . . . . . . 307\n14.7 小结. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 312\n\n目\n录\nwww.hello‑algo.com\niii\n第15 章贪心\n314\n1"
+        },
+        {
+          "id": 3,
+          "chunk_id": 427,
+          "source_filename": "course_qa_citation_notes.txt",
+          "page_start": null,
+          "page_end": null,
+          "distance": 0.49714684,
+          "snippet_preview": "课程知识库问答平台：引用与原文核对说明（课程使用补充资料）\n\n本资料用于说明学生端如何核对问答助手给出的引用，属于课程使用说明，不是《Hello 算法》教材内容。\n\n一、引用编号的含义\n回答中的每一个方括号编号，例如 [1]、[2]，都对应本次检索到的一个原文片段。编号只在本次回答内有效，换一次提问后编号会重新编排。点"
+        },
+        {
+          "id": 4,
+          "chunk_id": 402,
+          "source_filename": "data_structures_ch1.pdf",
+          "page_start": 4,
+          "page_end": 5,
+          "distance": 0.51326203,
+          "snippet_preview": "表”，能够快速查找目标词条。\n本书旨在通过清晰易懂的动画图解和可运行的代码示例，使读者理解算法和数据结构的核心概念，并能够通\n过编程来实现它们。在此基础上，本书致力于揭示算法在复杂世界中的生动体现，展现算法之美。希望本书\n能够帮助到你！\n\ni\n目\n录\n第0 章前言\n1\n0.1 关于本书\n. . . . . . . . "
+        },
+        {
+          "id": 5,
+          "chunk_id": 404,
+          "source_filename": "data_structures_ch1.pdf",
+          "page_start": 5,
+          "page_end": 5,
+          "distance": 0.51473773,
+          "snippet_preview": "字编码*\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n52\n3.4 字符编码*\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+        }
+      ]
+    }
+  ],
+  "run_finished_at": "2026-12-26T08:56:12+08:00",
+  "records_count": 10
+}

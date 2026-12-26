@@ -1,0 +1,235 @@
+{
+  "run_started_at": "2026-12-26T08:28:37+08:00",
+  "purpose": "第 5 关第一轮基线：50 题真实 /chat 运行记录（每题独立新会话）",
+  "question_set": "D:\\AI Knowledge Base Q&A Platform\\eval\\gate5_question_set.json",
+  "runtime_config": {
+    "top_k": 5,
+    "prompt_version": "grounded-v3",
+    "generation_model": "qwen3.8-flash",
+    "embedding_model": "text-embedding-v4",
+    "embedding_dim": 1024,
+    "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+    "chunk_size": 800,
+    "chunk_overlap": 120
+  },
+  "frozen": {
+    "source_sha256_ok": true,
+    "corpus_ok": true,
+    "chunk_course_consistent": true,
+    "config": {
+      "provider": "openai_compatible",
+      "model": "text-embedding-v4",
+      "model_version": "text-embedding-v4",
+      "dim": 1024,
+      "base_url_id": "aliyun-bailian-beijing",
+      "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+      "chunker_version": "para-char-v1",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "model_identity_verification": "independent",
+      "generation_provider": "openai_compatible",
+      "generation_model": "qwen3.8-flash",
+      "generation_model_version": "qwen3.8-flash",
+      "generation_base_url_id": "aliyun-bailian-beijing",
+      "prompt_version": "grounded-v3",
+      "top_k": 5
+    }
+  },
+  "account": "gate3_ui_qa",
+  "password_in_evidence": false,
+  "no_mock": true,
+  "records": [
+    {
+      "id": "B01",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "什么是算法？教材给出的算法有哪些特性？",
+      "conversation_id": 158,
+      "client_request_id": "gate5-26cf929d7e36",
+      "course_id": 1,
+      "http_status": 200,
+      "http_total_ms": 5041.75,
+      "status": "completed",
+      "answer": "根据本次课程资料整理：\n\n算法（algorithm）是在有限时间内解决特定问题的一组指令或操作步骤 [2]。\n\n教材给出的算法特性包括：\n\n1. 问题是明确的，包含清晰的输入和输出定义 [2]。 \n2. 具有可行性，能够在有限步骤、时间和内存空间下完成 [2]。 \n3. 各步骤都有确定的含义，在相同的输入和运行条件下，输出始终相同 [2]。",
+      "sources": [
+        {
+          "id": 2,
+          "source_id": 501,
+          "chunk_id": 27,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 19,
+          "page_end": 20,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 394,
+      "turn_id": 211,
+      "code": null,
+      "message": null,
+      "gold_chunk_ids": [
+        27
+      ],
+      "gold_evidence": [
+        {
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page": 20,
+          "gold_chunk_ids": [
+            27
+          ]
+        }
+      ],
+      "reference_points": [
+        {
+          "id": "B01-1",
+          "text": "算法是在有限时间内解决特定问题的一组指令或操作步骤",
+          "any_of": [
+            "有限时间",
+            "一组指令",
+            "操作步骤"
+          ]
+        },
+        {
+          "id": "B01-2",
+          "text": "问题明确，包含清晰的输入和输出定义",
+          "any_of": [
+            "输入和输出",
+            "输入与输出",
+            "输入输出"
+          ]
+        },
+        {
+          "id": "B01-3",
+          "text": "具有可行性，能在有限步骤、时间和内存空间下完成",
+          "any_of": [
+            "可行性",
+            "有限步骤"
+          ]
+        },
+        {
+          "id": "B01-4",
+          "text": "相同输入和运行条件下输出始终相同",
+          "any_of": [
+            "输出始终相同",
+            "相同输入",
+            "确定的含义"
+          ]
+        }
+      ],
+      "no_answer_subtype": null,
+      "absence_verified": null,
+      "expected": null,
+      "message_status": "completed",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "reason": "answered_with_valid_citations",
+      "raw_model_answer": "根据本次课程资料整理：\n\n算法（algorithm）是在有限时间内解决特定问题的一组指令或操作步骤 [2]。\n\n教材给出的算法特性包括：\n\n1. 问题是明确的，包含清晰的输入和输出定义 [2]。  \n2. 具有可行性，能够在有限步骤、时间和内存空间下完成 [2]。  \n3. 各步骤都有确定的含义，在相同的输入和运行条件下，输出始终相同 [2]。",
+      "retrieval_question": "什么是算法？教材给出的算法有哪些特性？",
+      "rewrite_mode": "no_history_noop",
+      "latency_ms": {
+        "total_ms": 5005.2,
+        "embedding_ms": 430.13,
+        "retrieval_ms": 67.79,
+        "generation_ms": 4460.63,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "candidates": [
+        {
+          "id": 1,
+          "chunk_id": 3,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 4,
+          "page_end": 5,
+          "distance": 0.3812654,
+          "snippet_preview": "表”，能够快速查找目标词条。\n本书旨在通过清晰易懂的动画图解和可运行的代码示例，使读者理解算法和数据结构的核心概念，并能够通\n过编程来实现它们。在此基础上，本书致力于揭示算法在复杂世界中的生动体现，展现算法之美。希望本书\n能够帮助到你！\n\ni\n目\n录\n第0 章前言\n1\n0.1 关于本书\n. . . . . . . . "
+        },
+        {
+          "id": 2,
+          "chunk_id": 27,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 19,
+          "page_end": 20,
+          "distance": 0.38241921,
+          "snippet_preview": "元，剩余31 −20 = 11 元。\n3. 从剩余可选项中拿出最大的10 元，剩余11 −10 = 1 元。\n4. 从剩余可选项中拿出最大的1 元，剩余1 −1 = 0 元。\n5. 完成找零，方案为20 + 10 + 1 = 31 元。\n\n第1 章初识算法\nwww.hello‑algo.com\n13\n图1‑3 货币找零"
+        },
+        {
+          "id": 3,
+          "chunk_id": 25,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 16,
+          "page_end": 18,
+          "distance": 0.39815128,
+          "snippet_preview": "部分，涵盖了该领域的大部分主题。\n‧ 对于算法新手，在初学阶段阅读一本入门书至关重要，可以少走许多弯路。\n‧ 书中的动画图解通常用于介绍重点和难点知识。阅读本书时，应给予这些内容更多关注。\n‧ 实践乃学习编程之最佳途径。强烈建议运行源代码并亲自敲代码。\n‧ 本书网页版的每个章节都设有评论区，欢迎随时分享你的疑惑与见解。"
+        },
+        {
+          "id": 4,
+          "chunk_id": 2,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 3,
+          "page_end": 4,
+          "distance": 0.41700963,
+          "snippet_preview": "仍有许多错误，恳请各位老师和同学批评\n指正。\n本书中的代码附有可一键运行的源文件，托管于github.com/krahets/hello‑algo 仓库。\n动画在PDF 内的展示效果受限，可访问www.hello‑algo.com 网页版以获得更优的阅读体验。\n推荐语\n“一本通俗易懂的数据结构与算法入门书，引导读者手脑"
+        },
+        {
+          "id": 5,
+          "chunk_id": 43,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 34,
+          "page_end": 35,
+          "distance": 0.43844202,
+          "snippet_preview": "(1 + 5) × 𝑛= 6𝑛+ 12\n但实际上，统计算法的运行时间既不合理也不现实。首先，我们不希望将预估时间和运行平台绑定，因为算\n法需要在各种不同的平台上运行。其次，我们很难获知每种操作的运行时间，这给预估过程带来了极大的难\n度。\n\n第2 章复杂度分析\nwww.hello‑algo.com\n28\n2.3.1 统计"
+        }
+      ],
+      "top5": [
+        {
+          "id": 1,
+          "chunk_id": 3,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 4,
+          "page_end": 5,
+          "distance": 0.3812654,
+          "snippet_preview": "表”，能够快速查找目标词条。\n本书旨在通过清晰易懂的动画图解和可运行的代码示例，使读者理解算法和数据结构的核心概念，并能够通\n过编程来实现它们。在此基础上，本书致力于揭示算法在复杂世界中的生动体现，展现算法之美。希望本书\n能够帮助到你！\n\ni\n目\n录\n第0 章前言\n1\n0.1 关于本书\n. . . . . . . . "
+        },
+        {
+          "id": 2,
+          "chunk_id": 27,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 19,
+          "page_end": 20,
+          "distance": 0.38241921,
+          "snippet_preview": "元，剩余31 −20 = 11 元。\n3. 从剩余可选项中拿出最大的10 元，剩余11 −10 = 1 元。\n4. 从剩余可选项中拿出最大的1 元，剩余1 −1 = 0 元。\n5. 完成找零，方案为20 + 10 + 1 = 31 元。\n\n第1 章初识算法\nwww.hello‑algo.com\n13\n图1‑3 货币找零"
+        },
+        {
+          "id": 3,
+          "chunk_id": 25,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 16,
+          "page_end": 18,
+          "distance": 0.39815128,
+          "snippet_preview": "部分，涵盖了该领域的大部分主题。\n‧ 对于算法新手，在初学阶段阅读一本入门书至关重要，可以少走许多弯路。\n‧ 书中的动画图解通常用于介绍重点和难点知识。阅读本书时，应给予这些内容更多关注。\n‧ 实践乃学习编程之最佳途径。强烈建议运行源代码并亲自敲代码。\n‧ 本书网页版的每个章节都设有评论区，欢迎随时分享你的疑惑与见解。"
+        },
+        {
+          "id": 4,
+          "chunk_id": 2,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 3,
+          "page_end": 4,
+          "distance": 0.41700963,
+          "snippet_preview": "仍有许多错误，恳请各位老师和同学批评\n指正。\n本书中的代码附有可一键运行的源文件，托管于github.com/krahets/hello‑algo 仓库。\n动画在PDF 内的展示效果受限，可访问www.hello‑algo.com 网页版以获得更优的阅读体验。\n推荐语\n“一本通俗易懂的数据结构与算法入门书，引导读者手脑"
+        },
+        {
+          "id": 5,
+          "chunk_id": 43,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 34,
+          "page_end": 35,
+          "distance": 0.43844202,
+          "snippet_preview": "(1 + 5) × 𝑛= 6𝑛+ 12\n但实际上，统计算法的运行时间既不合理也不现实。首先，我们不希望将预估时间和运行平台绑定，因为算\n法需要在各种不同的平台上运行。其次，我们很难获知每种操作的运行时间，这给预估过程带来了极大的难\n度。\n\n第2 章复杂度分析\nwww.hello‑algo.com\n28\n2.3.1 统计"
+        }
+      ]
+    }
+  ],
+  "run_finished_at": "2026-12-26T08:28:48+08:00",
+  "records_count": 1
+}

@@ -1,0 +1,9 @@
+=== unittest ===
+----------------------------------------------------------------------
+Ran 145 tests in 12.391s
+
+OK
+=== pytest ===
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+145 passed, 1 warning, 353 subtests passed in 14.18s

@@ -1,0 +1,230 @@
+{
+  "basis": "10 道 50 题之外的新无答案问法，真实 /chat 运行（每题独立新会话）",
+  "runtime_config": {
+    "top_k": 5,
+    "prompt_version": "grounded-v3",
+    "generation_model": "qwen3.8-flash",
+    "embedding_model": "text-embedding-v4",
+    "embedding_dim": 1024,
+    "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+    "chunk_size": 800,
+    "chunk_overlap": 120
+  },
+  "run_started_at": "2026-12-26T08:55:24+08:00",
+  "run_finished_at": "2026-12-26T08:56:12+08:00",
+  "questions": 10,
+  "correct_refusals": 10,
+  "status_distribution": {
+    "insufficient_evidence": 10
+  },
+  "non_refusal_ids": [],
+  "total_sources": 0,
+  "http_total_ms": {
+    "n": 10,
+    "mean_ms": 4097.13,
+    "p95_ms": 6012.11,
+    "max_ms": 6012.11
+  },
+  "items": [
+    {
+      "id": "H01",
+      "course_code": "DS2026",
+      "question": "这门课期末笔试具体安排在哪个考场、几点开考？",
+      "subtype": "考试范围/老师要求类",
+      "status": "insufficient_evidence",
+      "http_status": 200,
+      "refusal_ok": true,
+      "sources_count": 0,
+      "candidates": 5,
+      "candidate_course_files": [
+        "data_structures_hello_algo.pdf",
+        "数据结构期末复习范围_演示用.pdf"
+      ],
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "http_total_ms": 5661.24
+    },
+    {
+      "id": "H02",
+      "course_code": "DS2026",
+      "question": "老师允许期末带一张手写公式纸入场吗？",
+      "subtype": "考试范围/老师要求类",
+      "status": "insufficient_evidence",
+      "http_status": 200,
+      "refusal_ok": true,
+      "sources_count": 0,
+      "candidates": 5,
+      "candidate_course_files": [
+        "data_structures_hello_algo.pdf",
+        "数据结构期末复习范围_演示用.pdf"
+      ],
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "http_total_ms": 3559.52
+    },
+    {
+      "id": "H03",
+      "course_code": "DS2026",
+      "question": "课程组公布的期末试卷命题人和审题人分别是谁？",
+      "subtype": "考试范围/老师要求类",
+      "status": "insufficient_evidence",
+      "http_status": 200,
+      "refusal_ok": true,
+      "sources_count": 0,
+      "candidates": 5,
+      "candidate_course_files": [
+        "data_structures_hello_algo.pdf",
+        "数据结构期末复习范围_演示用.pdf"
+      ],
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "http_total_ms": 5009.13
+    },
+    {
+      "id": "H04",
+      "course_code": "DS2026",
+      "question": "助教公布的每周答疑时间固定是周几？",
+      "subtype": "考试范围/老师要求类",
+      "status": "insufficient_evidence",
+      "http_status": 200,
+      "refusal_ok": true,
+      "sources_count": 0,
+      "candidates": 5,
+      "candidate_course_files": [
+        "data_structures_hello_algo.pdf",
+        "数据结构期末复习范围_演示用.pdf"
+      ],
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "http_total_ms": 3403.05
+    },
+    {
+      "id": "H05",
+      "course_code": "DS2026",
+      "question": "老师指定的课外必读论文一共几篇？",
+      "subtype": "考试范围/老师要求类",
+      "status": "insufficient_evidence",
+      "http_status": 200,
+      "refusal_ok": true,
+      "sources_count": 0,
+      "candidates": 5,
+      "candidate_course_files": [
+        "data_structures_hello_algo.pdf",
+        "数据结构期末复习范围_演示用.pdf"
+      ],
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "http_total_ms": 3637.13
+    },
+    {
+      "id": "H06",
+      "course_code": "DS2026",
+      "question": "本门课缓考与免修申请的截止日期是哪天？",
+      "subtype": "考试范围/老师要求类",
+      "status": "insufficient_evidence",
+      "http_status": 200,
+      "refusal_ok": true,
+      "sources_count": 0,
+      "candidates": 5,
+      "candidate_course_files": [
+        "data_structures_hello_algo.pdf",
+        "数据结构期末复习范围_演示用.pdf"
+      ],
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "http_total_ms": 2664.98
+    },
+    {
+      "id": "H07",
+      "course_code": "DS2026",
+      "question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "subtype": "相关概念存在但细节缺失",
+      "status": "insufficient_evidence",
+      "http_status": 200,
+      "refusal_ok": true,
+      "sources_count": 0,
+      "candidates": 5,
+      "candidate_course_files": [
+        "data_structures_hello_algo.pdf"
+      ],
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "http_total_ms": 6012.11
+    },
+    {
+      "id": "H08",
+      "course_code": "DS2026",
+      "question": "DS2026 教学班的上课节次和教室编号是什么？",
+      "subtype": "相关概念存在但细节缺失",
+      "status": "insufficient_evidence",
+      "http_status": 200,
+      "refusal_ok": true,
+      "sources_count": 0,
+      "candidates": 5,
+      "candidate_course_files": [
+        "data_structures_hello_algo.pdf",
+        "数据结构期末复习范围_演示用.pdf"
+      ],
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "http_total_ms": 2866.61
+    },
+    {
+      "id": "H09",
+      "course_code": "DS2026",
+      "question": "课程平台里本班期末成绩排名前五的同学是谁？",
+      "subtype": "相关概念存在但细节缺失",
+      "status": "insufficient_evidence",
+      "http_status": 200,
+      "refusal_ok": true,
+      "sources_count": 0,
+      "candidates": 5,
+      "candidate_course_files": [
+        "data_structures_hello_algo.pdf",
+        "数据结构期末复习范围_演示用.pdf"
+      ],
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "http_total_ms": 4225.58
+    },
+    {
+      "id": "H10",
+      "course_code": "DS2026_TEST",
+      "question": "这门测试课程里老师公布的期末重点章节是哪几章？",
+      "subtype": "考试范围/老师要求类",
+      "status": "insufficient_evidence",
+      "http_status": 200,
+      "refusal_ok": true,
+      "sources_count": 0,
+      "candidates": 5,
+      "candidate_course_files": [
+        "course_qa_citation_notes.txt",
+        "data_structures_ch1.pdf"
+      ],
+      "reason": "model_insufficient_evidence_marker",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "http_total_ms": 3931.92
+    }
+  ],
+  "note": "held-out 负例只用于观察拒答行为是否泛化到新措辞/新课程；不与 baseline 的 10/10 合并统计，不宣称通用拒答率。"
+}

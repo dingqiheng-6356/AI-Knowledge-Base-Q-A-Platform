@@ -1,0 +1,100 @@
+$ PYTHONPATH=backend python -m app.cli ask --course DS2026 --question "这门课期末考试的题型、分值分布和补考安排是什么？" --client-request-id gate2-near-scope-no-answer
+{
+  "ok": true,
+  "status": "insufficient_evidence",
+  "answer": "当前课程资料不足以回答这个问题",
+  "sources": [],
+  "message_id": 18,
+  "conversation_id": 8,
+  "turn_id": 10,
+  "diagnostics": {
+    "retrieval_top5": [
+      {
+        "id": 1,
+        "chunk_id": 86,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 69,
+        "page_end": 70,
+        "distance": 0.55853677,
+        "snippet_preview": "码的和是0010 + 1110 = 10000 ，也就是说，补码1110 是原码0010 到10000 的\n“补数”。这意味着上述“先取反后加1”实际上是计算到10000 的补数的过程。\n那么，补码1110 到10000 的“补数”是多少呢？我们依然可以用“先取反后加1”得到它：\n1110 →0001 →0010\n换句"
+      },
+      {
+        "id": 2,
+        "chunk_id": 85,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 68,
+        "page_end": 69,
+        "distance": 0.56264049,
+        "snippet_preview": "码方法决定。例如，Java、JavaScript、TypeScript、C# 都采用UTF‑16\n编码（保存Unicode 码点），因此char 类型的长度为2 字节。\nQ：基于数组实现的数据结构也称“静态数据结构”是否有歧义？栈也可以进行出栈和入栈等操作，这些操\n作都是“动态”的。\n栈确实可以实现动态的数据操作，但数"
+      },
+      {
+        "id": 3,
+        "chunk_id": 71,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 59,
+        "page_end": 60,
+        "distance": 0.56894027,
+        "snippet_preview": "型和对象引用\ndata = [0, 0.0, 'a', False, ListNode(0)]\n3.3 数字编码*\nTip\n在本书中，标题带有* 符号的是选读章节。如果你时间有限或感到理解困难，可以先跳过，等学完必\n读章节后再单独攻克。\n\n第3 章数据结构\nwww.hello‑algo.com\n53\n3.3.1 原码、"
+      },
+      {
+        "id": 4,
+        "chunk_id": 73,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 61,
+        "page_end": 61,
+        "distance": 0.57309049,
+        "snippet_preview": "个疑惑：byte 类型的取值范围是[−128, 127] ，多出来的一个负数−128 是如何得到的呢？我\n们注意到，区间[−127, +127] 内的所有整数都有对应的原码、反码和补码，并且原码和补码之间可以互相\n转换。\n然而，补码1000 0000 是一个例外，它并没有对应的原码。根据转换方法，我们得到该补码的原码为"
+      },
+      {
+        "id": 5,
+        "chunk_id": 72,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 60,
+        "page_end": 61,
+        "distance": 0.57525429,
+        "snippet_preview": " 1000 0010\n= 1000 0011\n→−3\n为了解决此问题，计算机引入了反码（1’s complement）。如果我们先将原码转换为反码，并在反码下计算\n1 + (−2) ，最后将结果从反码转换回原码，则可得到正确结果−1 。\n\n第3 章数据结构\nwww.hello‑algo.com\n54\n1 + (−2)\n"
+      }
+    ],
+    "citation_mapping": {
+      "valid": [],
+      "invalid_removed": [],
+      "sources": []
+    },
+    "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+    "generation_provider": "openai_compatible",
+    "generation_model": "qwen3.8-flash",
+    "embedding_model": "text-embedding-v4",
+    "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+    "embedding_dim": 1024,
+    "prompt_version": "grounded-v1",
+    "top_k": 5,
+    "latency_ms": {
+      "lease_renewals": 9,
+      "embedding_ms": 603.81,
+      "retrieval_ms": 11.45,
+      "query_vector_dim": 1024,
+      "generation_ms": 2168.9,
+      "total_ms": 2820.44
+    },
+    "rewrite_mode": "no_history_noop",
+    "retrieval_question": "这门课期末考试的题型、分值分布和补考安排是什么？",
+    "query_model_observed": "text-embedding-v4",
+    "reason": "model_insufficient_evidence_marker"
+  }
+}
+exit=0

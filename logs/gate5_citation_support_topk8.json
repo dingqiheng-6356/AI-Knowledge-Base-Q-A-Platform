@@ -1,0 +1,3177 @@
+{
+  "per_question": [
+    {
+      "question_id": "B01",
+      "citations": [
+        {
+          "question_id": "B01",
+          "source_id": 503,
+          "citation_index": 2,
+          "chunk_id": 27,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 19,
+          "page_end": 20,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "B02",
+      "citations": [
+        {
+          "question_id": "B02",
+          "source_id": 504,
+          "citation_index": 1,
+          "chunk_id": 28,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 20,
+          "page_end": 21,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "组织和存储数据",
+            "组织和存储",
+            "数据内容",
+            "数据操作方法",
+            "数据之间关系",
+            "空间占用尽量少"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "B03",
+      "citations": [
+        {
+          "question_id": "B03",
+          "source_id": 505,
+          "citation_index": 1,
+          "chunk_id": 32,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 25,
+          "page_end": 25,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "实际测试",
+            "理论估算"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B03",
+          "source_id": 506,
+          "citation_index": 2,
+          "chunk_id": 62,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 52,
+          "page_end": 53,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "实际测试",
+            "测试环境",
+            "计算资源"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B03",
+          "source_id": 507,
+          "citation_index": 8,
+          "chunk_id": 61,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 51,
+          "page_end": 52,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "B04",
+      "citations": [
+        {
+          "question_id": "B04",
+          "source_id": 508,
+          "citation_index": 1,
+          "chunk_id": 32,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 25,
+          "page_end": 25,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B04",
+          "source_id": 509,
+          "citation_index": 6,
+          "chunk_id": 33,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 25,
+          "page_end": 26,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "输入数据规模",
+            "增长趋势",
+            "增长趋势",
+            "不是运行时间",
+            "具体值"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B04",
+          "source_id": 510,
+          "citation_index": 3,
+          "chunk_id": 43,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 34,
+          "page_end": 35,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B04",
+          "source_id": 511,
+          "citation_index": 8,
+          "chunk_id": 64,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 53,
+          "page_end": 55,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "增长趋势",
+            "增长趋势"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B04",
+          "source_id": 512,
+          "citation_index": 7,
+          "chunk_id": 45,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 36,
+          "page_end": 37,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "增长趋势",
+            "增长趋势"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B04",
+          "source_id": 513,
+          "citation_index": 2,
+          "chunk_id": 62,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 52,
+          "page_end": 53,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B04",
+          "source_id": 514,
+          "citation_index": 4,
+          "chunk_id": 44,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 35,
+          "page_end": 36,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "增长趋势",
+            "增长趋势"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "B05",
+      "citations": [
+        {
+          "question_id": "B05",
+          "source_id": 515,
+          "citation_index": 1,
+          "chunk_id": 45,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 36,
+          "page_end": 37,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "渐近上界",
+            "操作数量",
+            "渐近上界"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B05",
+          "source_id": 516,
+          "citation_index": 8,
+          "chunk_id": 53,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 44,
+          "page_end": 45,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B05",
+          "source_id": 517,
+          "citation_index": 6,
+          "chunk_id": 46,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 37,
+          "page_end": 38,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "操作数量",
+            "忽略",
+            "系数"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "B06",
+      "citations": [
+        {
+          "question_id": "B06",
+          "source_id": 518,
+          "citation_index": 1,
+          "chunk_id": 47,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 38,
+          "page_end": 39,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "B07",
+      "citations": [
+        {
+          "question_id": "B07",
+          "source_id": 519,
+          "citation_index": 5,
+          "chunk_id": 55,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 46,
+          "page_end": 46,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B07",
+          "source_id": 520,
+          "citation_index": 7,
+          "chunk_id": 32,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 25,
+          "page_end": 25,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B07",
+          "source_id": 521,
+          "citation_index": 1,
+          "chunk_id": 56,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 46,
+          "page_end": 47,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "输入空间",
+            "暂存空间",
+            "输出空间",
+            "暂存空间",
+            "输出空间"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B07",
+          "source_id": 522,
+          "citation_index": 2,
+          "chunk_id": 62,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 52,
+          "page_end": 53,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "B08",
+      "citations": [
+        {
+          "question_id": "B08",
+          "source_id": 523,
+          "citation_index": 1,
+          "chunk_id": 65,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 54,
+          "page_end": 56,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "数组",
+            "图"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B08",
+          "source_id": 524,
+          "citation_index": 2,
+          "chunk_id": 66,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 56,
+          "page_end": 57,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "图",
+            "物理结构",
+            "连续",
+            "分散"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B08",
+          "source_id": 525,
+          "citation_index": 3,
+          "chunk_id": 67,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 57,
+          "page_end": 58,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "数组",
+            "链表",
+            "图",
+            "物理结构",
+            "连续",
+            "分散"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "B09",
+      "citations": [
+        {
+          "question_id": "B09",
+          "source_id": 526,
+          "citation_index": 5,
+          "chunk_id": 88,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 71,
+          "page_end": 72,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "连续的内存空间",
+            "内存地址"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B09",
+          "source_id": 527,
+          "citation_index": 6,
+          "chunk_id": 110,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 88,
+          "page_end": 88,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B09",
+          "source_id": 528,
+          "citation_index": 1,
+          "chunk_id": 92,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 75,
+          "page_end": 76,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "长度"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B09",
+          "source_id": 529,
+          "citation_index": 2,
+          "chunk_id": 108,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 87,
+          "page_end": 87,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B09",
+          "source_id": 530,
+          "citation_index": 8,
+          "chunk_id": 107,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 86,
+          "page_end": 87,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B09",
+          "source_id": 531,
+          "citation_index": 3,
+          "chunk_id": 90,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 73,
+          "page_end": 74,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "向前移动"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B09",
+          "source_id": 532,
+          "citation_index": 4,
+          "chunk_id": 109,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 87,
+          "page_end": 88,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "随机访问"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "B10",
+      "citations": [
+        {
+          "question_id": "B10",
+          "source_id": 533,
+          "citation_index": 5,
+          "chunk_id": 96,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 78,
+          "page_end": 79,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "改变一个节点的引用",
+            "指针"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B10",
+          "source_id": 534,
+          "citation_index": 1,
+          "chunk_id": 95,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 77,
+          "page_end": 78,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B10",
+          "source_id": 535,
+          "citation_index": 6,
+          "chunk_id": 111,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 88,
+          "page_end": 89,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "从头节点"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B10",
+          "source_id": 536,
+          "citation_index": 4,
+          "chunk_id": 109,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 87,
+          "page_end": 88,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "分散"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B10",
+          "source_id": 537,
+          "citation_index": 8,
+          "chunk_id": 94,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 76,
+          "page_end": 77,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "分散"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B10",
+          "source_id": 538,
+          "citation_index": 3,
+          "chunk_id": 108,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 87,
+          "page_end": 87,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B10",
+          "source_id": 539,
+          "citation_index": 7,
+          "chunk_id": 107,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 86,
+          "page_end": 87,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "指针"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "B11",
+      "citations": [
+        {
+          "question_id": "B11",
+          "source_id": 540,
+          "citation_index": 1,
+          "chunk_id": 114,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 90,
+          "page_end": 92,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "先入后出"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B11",
+          "source_id": 541,
+          "citation_index": 2,
+          "chunk_id": 115,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 92,
+          "page_end": 93,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "栈顶",
+            "出栈",
+            "peek",
+            "𝑂(1)"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B11",
+          "source_id": 542,
+          "citation_index": 6,
+          "chunk_id": 135,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 109,
+          "page_end": 110,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "先入后出",
+            "栈底"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B11",
+          "source_id": 543,
+          "citation_index": 4,
+          "chunk_id": 118,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 95,
+          "page_end": 96,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "push"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "B12",
+      "citations": [
+        {
+          "question_id": "B12",
+          "source_id": 544,
+          "citation_index": 5,
+          "chunk_id": 114,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 90,
+          "page_end": 92,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "先入先出"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B12",
+          "source_id": 545,
+          "citation_index": 6,
+          "chunk_id": 135,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 109,
+          "page_end": 110,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "队首",
+            "队首"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B12",
+          "source_id": 546,
+          "citation_index": 1,
+          "chunk_id": 120,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 97,
+          "page_end": 98,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "先入先出",
+            "队首",
+            "队尾",
+            "入队",
+            "出队",
+            "队尾"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B12",
+          "source_id": 547,
+          "citation_index": 8,
+          "chunk_id": 121,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 98,
+          "page_end": 99,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "队首",
+            "队尾",
+            "队尾",
+            "队首"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B12",
+          "source_id": 548,
+          "citation_index": 7,
+          "chunk_id": 123,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 100,
+          "page_end": 101,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "队尾",
+            "入队",
+            "出队",
+            "队尾"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "B13",
+      "citations": [
+        {
+          "question_id": "B13",
+          "source_id": 549,
+          "citation_index": 6,
+          "chunk_id": 136,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 110,
+          "page_end": 112,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B13",
+          "source_id": 550,
+          "citation_index": 2,
+          "chunk_id": 162,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 128,
+          "page_end": 128,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "𝑂(1)",
+            "𝑂(1)",
+            "哈希函数"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B13",
+          "source_id": 551,
+          "citation_index": 4,
+          "chunk_id": 137,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 112,
+          "page_end": 113,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "𝑂(1)",
+            "𝑂(1)"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B13",
+          "source_id": 552,
+          "citation_index": 1,
+          "chunk_id": 163,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 128,
+          "page_end": 129,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "桶"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B13",
+          "source_id": 553,
+          "citation_index": 5,
+          "chunk_id": 143,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 116,
+          "page_end": 117,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "桶"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B13",
+          "source_id": 554,
+          "citation_index": 3,
+          "chunk_id": 164,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 129,
+          "page_end": 130,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "B14",
+      "citations": [
+        {
+          "question_id": "B14",
+          "source_id": 555,
+          "citation_index": 1,
+          "chunk_id": 142,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 115,
+          "page_end": 116,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "多个输入对应同一输出",
+            "冲突"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B14",
+          "source_id": 556,
+          "citation_index": 4,
+          "chunk_id": 162,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 128,
+          "page_end": 128,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B14",
+          "source_id": 557,
+          "citation_index": 2,
+          "chunk_id": 143,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 116,
+          "page_end": 117,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "冲突",
+            "扩容",
+            "负载因子",
+            "0.75"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B14",
+          "source_id": 558,
+          "citation_index": 3,
+          "chunk_id": 163,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 128,
+          "page_end": 129,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "冲突"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B14",
+          "source_id": 559,
+          "citation_index": 6,
+          "chunk_id": 154,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 123,
+          "page_end": 123,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "链式地址",
+            "开放寻址"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B14",
+          "source_id": 560,
+          "citation_index": 8,
+          "chunk_id": 164,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 129,
+          "page_end": 130,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "链式地址",
+            "开放寻址"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "B15",
+      "citations": [
+        {
+          "question_id": "B15",
+          "source_id": 561,
+          "citation_index": 2,
+          "chunk_id": 165,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 129,
+          "page_end": 131,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B15",
+          "source_id": 562,
+          "citation_index": 3,
+          "chunk_id": 197,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 160,
+          "page_end": 161,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "非线性数据结构",
+            "分治逻辑",
+            "一分为二",
+            "两个指针"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B15",
+          "source_id": 563,
+          "citation_index": 1,
+          "chunk_id": 166,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 131,
+          "page_end": 132,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "根节点",
+            "叶节点"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "B16",
+      "citations": [
+        {
+          "question_id": "B16",
+          "source_id": 564,
+          "citation_index": 1,
+          "chunk_id": 171,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 137,
+          "page_end": 138,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "深度优先遍历",
+            "𝑂(𝑛)",
+            "𝑂(𝑛)"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B16",
+          "source_id": 565,
+          "citation_index": 7,
+          "chunk_id": 230,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 191,
+          "page_end": 192,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "DFS",
+            "递归",
+            "回溯"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B16",
+          "source_id": 566,
+          "citation_index": 8,
+          "chunk_id": 198,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 161,
+          "page_end": 161,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "DFS"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B16",
+          "source_id": 567,
+          "citation_index": 2,
+          "chunk_id": 170,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 136,
+          "page_end": 137,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "B17",
+      "citations": [
+        {
+          "question_id": "B17",
+          "source_id": 568,
+          "citation_index": 1,
+          "chunk_id": 179,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 144,
+          "page_end": 145,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "左子树中所有节点的值",
+            "左子树",
+            "右子树",
+            "也是二叉搜索树",
+            "同样满足条件"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B17",
+          "source_id": 569,
+          "citation_index": 3,
+          "chunk_id": 178,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 143,
+          "page_end": 144,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B17",
+          "source_id": 570,
+          "citation_index": 4,
+          "chunk_id": 181,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 146,
+          "page_end": 147,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "B18",
+      "citations": [
+        {
+          "question_id": "B18",
+          "source_id": 571,
+          "citation_index": 3,
+          "chunk_id": 200,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 162,
+          "page_end": 164,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B18",
+          "source_id": 572,
+          "citation_index": 5,
+          "chunk_id": 212,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 175,
+          "page_end": 176,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "小顶堆",
+            "最大",
+            "数组"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B18",
+          "source_id": 573,
+          "citation_index": 1,
+          "chunk_id": 213,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 176,
+          "page_end": 177,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "完全二叉树",
+            "堆顶",
+            "数组"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "B19",
+      "citations": [
+        {
+          "question_id": "B19",
+          "source_id": 574,
+          "citation_index": 3,
+          "chunk_id": 250,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 208,
+          "page_end": 210,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "有序数据",
+            "𝑂(log"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B19",
+          "source_id": 575,
+          "citation_index": 5,
+          "chunk_id": 233,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 193,
+          "page_end": 195,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B19",
+          "source_id": 576,
+          "citation_index": 1,
+          "chunk_id": 236,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 197,
+          "page_end": 198,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B19",
+          "source_id": 577,
+          "citation_index": 4,
+          "chunk_id": 248,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 207,
+          "page_end": 208,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "数组",
+            "𝑂(1)"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B19",
+          "source_id": 578,
+          "citation_index": 2,
+          "chunk_id": 289,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 245,
+          "page_end": 245,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "分治策略",
+            "𝑂(log",
+            "𝑂(1)"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "B20",
+      "citations": [
+        {
+          "question_id": "B20",
+          "source_id": 579,
+          "citation_index": 1,
+          "chunk_id": 254,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 214,
+          "page_end": 215,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "相邻元素",
+            "比较与交换",
+            "交换",
+            "冒泡",
+            "稳定排序"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B20",
+          "source_id": 580,
+          "citation_index": 5,
+          "chunk_id": 255,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 215,
+          "page_end": 216,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "交换",
+            "冒泡"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B20",
+          "source_id": 581,
+          "citation_index": 2,
+          "chunk_id": 256,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 216,
+          "page_end": 217,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "交换",
+            "最大元素",
+            "最右端",
+            "冒泡",
+            "标志"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "B20",
+          "source_id": 582,
+          "citation_index": 8,
+          "chunk_id": 281,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 238,
+          "page_end": 238,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "𝑂(𝑛",
+            "自适应"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "C01",
+      "citations": [
+        {
+          "question_id": "C01",
+          "source_id": 583,
+          "citation_index": 8,
+          "chunk_id": 97,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 79,
+          "page_end": 80,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C01",
+          "source_id": 584,
+          "citation_index": 4,
+          "chunk_id": 93,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 76,
+          "page_end": 76,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C01",
+          "source_id": 585,
+          "citation_index": 1,
+          "chunk_id": 109,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 87,
+          "page_end": 88,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "分散"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C01",
+          "source_id": 586,
+          "citation_index": 7,
+          "chunk_id": 95,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 77,
+          "page_end": 78,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C01",
+          "source_id": 587,
+          "citation_index": 5,
+          "chunk_id": 107,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 86,
+          "page_end": 87,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C01",
+          "source_id": 588,
+          "citation_index": 6,
+          "chunk_id": 106,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 85,
+          "page_end": 86,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C01",
+          "source_id": 589,
+          "citation_index": 2,
+          "chunk_id": 108,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 87,
+          "page_end": 87,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "C02",
+      "citations": [
+        {
+          "question_id": "C02",
+          "source_id": 590,
+          "citation_index": 1,
+          "chunk_id": 114,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 90,
+          "page_end": 92,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "先入后出",
+            "先入先出"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C02",
+          "source_id": 591,
+          "citation_index": 2,
+          "chunk_id": 135,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 109,
+          "page_end": 110,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "先入后出",
+            "队首"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C02",
+          "source_id": 592,
+          "citation_index": 3,
+          "chunk_id": 119,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 96,
+          "page_end": 97,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "入栈",
+            "出栈"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C02",
+          "source_id": 593,
+          "citation_index": 6,
+          "chunk_id": 115,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 92,
+          "page_end": 93,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "栈顶",
+            "出栈",
+            "𝑂(1)"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C02",
+          "source_id": 594,
+          "citation_index": 4,
+          "chunk_id": 120,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 97,
+          "page_end": 98,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "先入先出",
+            "队尾",
+            "队首",
+            "入队",
+            "出队"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C02",
+          "source_id": 595,
+          "citation_index": 5,
+          "chunk_id": 126,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 102,
+          "page_end": 103,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "入队"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "C03",
+      "citations": [
+        {
+          "question_id": "C03",
+          "source_id": 596,
+          "citation_index": 1,
+          "chunk_id": 62,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 52,
+          "page_end": 53,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C03",
+          "source_id": 597,
+          "citation_index": 8,
+          "chunk_id": 43,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 34,
+          "page_end": 35,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "运行时间"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C03",
+          "source_id": 598,
+          "citation_index": 5,
+          "chunk_id": 55,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 46,
+          "page_end": 46,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C03",
+          "source_id": 599,
+          "citation_index": 4,
+          "chunk_id": 63,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 53,
+          "page_end": 53,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C03",
+          "source_id": 600,
+          "citation_index": 6,
+          "chunk_id": 57,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 47,
+          "page_end": 48,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C03",
+          "source_id": 601,
+          "citation_index": 3,
+          "chunk_id": 61,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 51,
+          "page_end": 52,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C03",
+          "source_id": 602,
+          "citation_index": 2,
+          "chunk_id": 64,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 53,
+          "page_end": 55,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "增长趋势"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "C04",
+      "citations": [
+        {
+          "question_id": "C04",
+          "source_id": 603,
+          "citation_index": 7,
+          "chunk_id": 33,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 25,
+          "page_end": 26,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C04",
+          "source_id": 604,
+          "citation_index": 8,
+          "chunk_id": 34,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 26,
+          "page_end": 27,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C04",
+          "source_id": 605,
+          "citation_index": 1,
+          "chunk_id": 40,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 32,
+          "page_end": 33,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C04",
+          "source_id": 606,
+          "citation_index": 5,
+          "chunk_id": 36,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 28,
+          "page_end": 29,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C04",
+          "source_id": 607,
+          "citation_index": 3,
+          "chunk_id": 37,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 29,
+          "page_end": 30,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C04",
+          "source_id": 608,
+          "citation_index": 2,
+          "chunk_id": 38,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 30,
+          "page_end": 31,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "尾递归"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C04",
+          "source_id": 609,
+          "citation_index": 4,
+          "chunk_id": 41,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 33,
+          "page_end": 34,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "C05",
+      "citations": [
+        {
+          "question_id": "C05",
+          "source_id": 610,
+          "citation_index": 1,
+          "chunk_id": 254,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 214,
+          "page_end": 215,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "非稳定排序",
+            "相对顺序",
+            "稳定排序"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C05",
+          "source_id": 611,
+          "citation_index": 7,
+          "chunk_id": 253,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 212,
+          "page_end": 214,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C05",
+          "source_id": 612,
+          "citation_index": 2,
+          "chunk_id": 259,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 219,
+          "page_end": 220,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "任何情况下",
+            "𝑂(𝑛",
+            "部分有序"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C05",
+          "source_id": 613,
+          "citation_index": 8,
+          "chunk_id": 251,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 209,
+          "page_end": 211,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "𝑂(𝑛"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C05",
+          "source_id": 614,
+          "citation_index": 3,
+          "chunk_id": 281,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 238,
+          "page_end": 238,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "自适应排序",
+            "𝑂(𝑛",
+            "自适应"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C05",
+          "source_id": 615,
+          "citation_index": 5,
+          "chunk_id": 252,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 211,
+          "page_end": 212,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "非稳定排序",
+            "相对位置",
+            "稳定排序"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "C06",
+      "citations": [
+        {
+          "question_id": "C06",
+          "source_id": 616,
+          "citation_index": 3,
+          "chunk_id": 282,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 238,
+          "page_end": 239,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C06",
+          "source_id": 617,
+          "citation_index": 7,
+          "chunk_id": 268,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 226,
+          "page_end": 227,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "辅助数组",
+            "非原地",
+            "原地排序",
+            "稳定排序",
+            "相等元素的次序",
+            "链表"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C06",
+          "source_id": 618,
+          "citation_index": 8,
+          "chunk_id": 267,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 226,
+          "page_end": 226,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C06",
+          "source_id": 619,
+          "citation_index": 1,
+          "chunk_id": 262,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 222,
+          "page_end": 222,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "𝑂(𝑛log",
+            "平均时间复杂度"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "C07",
+      "citations": [
+        {
+          "question_id": "C07",
+          "source_id": 620,
+          "citation_index": 1,
+          "chunk_id": 185,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 150,
+          "page_end": 151,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "𝑂(𝑛)",
+            "𝑂(𝑛)",
+            "𝑂(𝑛)"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C07",
+          "source_id": 621,
+          "citation_index": 6,
+          "chunk_id": 186,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 151,
+          "page_end": 152,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "𝑂(𝑛)",
+            "𝑂(𝑛)",
+            "退化",
+            "𝑂(𝑛)"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C07",
+          "source_id": 622,
+          "citation_index": 7,
+          "chunk_id": 197,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 160,
+          "page_end": 161,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "C08",
+      "citations": [
+        {
+          "question_id": "C08",
+          "source_id": 623,
+          "citation_index": 3,
+          "chunk_id": 143,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 116,
+          "page_end": 117,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "桶"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C08",
+          "source_id": 624,
+          "citation_index": 6,
+          "chunk_id": 162,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 128,
+          "page_end": 128,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C08",
+          "source_id": 625,
+          "citation_index": 1,
+          "chunk_id": 147,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 119,
+          "page_end": 119,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "链表",
+            "开放寻址",
+            "AVL树",
+            "红黑树",
+            "𝑂(log"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C08",
+          "source_id": 626,
+          "citation_index": 4,
+          "chunk_id": 153,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 122,
+          "page_end": 123,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "线性探测",
+            "平方探测",
+            "TOMBSTONE"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C08",
+          "source_id": 627,
+          "citation_index": 7,
+          "chunk_id": 149,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 120,
+          "page_end": 121,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "桶",
+            "线性探测",
+            "懒删除",
+            "TOMBSTONE"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C08",
+          "source_id": 628,
+          "citation_index": 5,
+          "chunk_id": 164,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 129,
+          "page_end": 130,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "链式地址",
+            "链表",
+            "开放寻址",
+            "不能直接删除",
+            "红黑树"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "C09",
+      "citations": [
+        {
+          "question_id": "C09",
+          "source_id": 629,
+          "citation_index": 1,
+          "chunk_id": 217,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 180,
+          "page_end": 181,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "邻接矩阵"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C09",
+          "source_id": 630,
+          "citation_index": 2,
+          "chunk_id": 225,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 186,
+          "page_end": 187,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "邻接矩阵",
+            "𝑂(1)",
+            "𝑂(𝑛",
+            "邻接表"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C09",
+          "source_id": 631,
+          "citation_index": 3,
+          "chunk_id": 231,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 192,
+          "page_end": 193,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C09",
+          "source_id": 632,
+          "citation_index": 4,
+          "chunk_id": 218,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 181,
+          "page_end": 182,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C09",
+          "source_id": 633,
+          "citation_index": 8,
+          "chunk_id": 221,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 183,
+          "page_end": 184,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "邻接矩阵"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C09",
+          "source_id": 634,
+          "citation_index": 7,
+          "chunk_id": 222,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 184,
+          "page_end": 185,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "𝑂(1)",
+            "𝑂(𝑛",
+            "邻接表"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "C10",
+      "citations": [
+        {
+          "question_id": "C10",
+          "source_id": 635,
+          "citation_index": 5,
+          "chunk_id": 374,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 320,
+          "page_end": 322,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C10",
+          "source_id": 636,
+          "citation_index": 7,
+          "chunk_id": 342,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 291,
+          "page_end": 292,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "最优子结构",
+            "重叠子问题",
+            "无后效性",
+            "最优子结构"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C10",
+          "source_id": 637,
+          "citation_index": 8,
+          "chunk_id": 390,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 336,
+          "page_end": 338,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "局部最优",
+            "每个决策阶段"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C10",
+          "source_id": 638,
+          "citation_index": 2,
+          "chunk_id": 378,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 324,
+          "page_end": 324,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C10",
+          "source_id": 639,
+          "citation_index": 4,
+          "chunk_id": 341,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 291,
+          "page_end": 291,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C10",
+          "source_id": 640,
+          "citation_index": 6,
+          "chunk_id": 372,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 319,
+          "page_end": 319,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "最优子结构",
+            "重叠子问题",
+            "无后效性",
+            "最优子结构"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C10",
+          "source_id": 641,
+          "citation_index": 3,
+          "chunk_id": 377,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 323,
+          "page_end": 324,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "C10",
+          "source_id": 642,
+          "citation_index": 1,
+          "chunk_id": 376,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 323,
+          "page_end": 323,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "X01",
+      "citations": [
+        {
+          "question_id": "X01",
+          "source_id": 643,
+          "citation_index": 1,
+          "chunk_id": 52,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 43,
+          "page_end": 44,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "线性对数阶",
+            "𝑂(𝑛log"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X01",
+          "source_id": 644,
+          "citation_index": 3,
+          "chunk_id": 258,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 218,
+          "page_end": 219,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X01",
+          "source_id": 645,
+          "citation_index": 2,
+          "chunk_id": 51,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 42,
+          "page_end": 43,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "X02",
+      "citations": [
+        {
+          "question_id": "X02",
+          "source_id": 646,
+          "citation_index": 1,
+          "chunk_id": 433,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "X03",
+      "citations": [
+        {
+          "question_id": "X03",
+          "source_id": 647,
+          "citation_index": 2,
+          "chunk_id": 171,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 137,
+          "page_end": 138,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "𝑂(𝑛)"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X03",
+          "source_id": 648,
+          "citation_index": 3,
+          "chunk_id": 178,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 143,
+          "page_end": 144,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X03",
+          "source_id": 649,
+          "citation_index": 6,
+          "chunk_id": 179,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 144,
+          "page_end": 145,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "左子树",
+            "根节点",
+            "右子树",
+            "根节点"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X03",
+          "source_id": 650,
+          "citation_index": 1,
+          "chunk_id": 185,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 150,
+          "page_end": 151,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "根节点",
+            "左子节点",
+            "根节点",
+            "右子节点",
+            "升序",
+            "有序"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X03",
+          "source_id": 651,
+          "citation_index": 5,
+          "chunk_id": 184,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 149,
+          "page_end": 150,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "左子树",
+            "右子树"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "X04",
+      "citations": [
+        {
+          "question_id": "X04",
+          "source_id": 652,
+          "citation_index": 1,
+          "chunk_id": 40,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 32,
+          "page_end": 33,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "分解为更小子问题",
+            "子问题",
+            "递归"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X04",
+          "source_id": 653,
+          "citation_index": 6,
+          "chunk_id": 285,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 240,
+          "page_end": 242,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "排序"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X04",
+          "source_id": 654,
+          "citation_index": 5,
+          "chunk_id": 39,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 31,
+          "page_end": 32,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "递归"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X04",
+          "source_id": 655,
+          "citation_index": 2,
+          "chunk_id": 299,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 255,
+          "page_end": 256,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "子问题",
+            "递归"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X04",
+          "source_id": 656,
+          "citation_index": 7,
+          "chunk_id": 289,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 245,
+          "page_end": 245,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "搜索"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X04",
+          "source_id": 657,
+          "citation_index": 3,
+          "chunk_id": 288,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 244,
+          "page_end": 245,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "递归",
+            "排序"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X04",
+          "source_id": 658,
+          "citation_index": 4,
+          "chunk_id": 286,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 242,
+          "page_end": 243,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "子问题",
+            "递归",
+            "排序"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "X05",
+      "citations": [
+        {
+          "question_id": "X05",
+          "source_id": 659,
+          "citation_index": 2,
+          "chunk_id": 92,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 75,
+          "page_end": 76,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "数组",
+            "数组"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X05",
+          "source_id": 660,
+          "citation_index": 8,
+          "chunk_id": 289,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 245,
+          "page_end": 245,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "𝑂(1)"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X05",
+          "source_id": 661,
+          "citation_index": 5,
+          "chunk_id": 236,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 197,
+          "page_end": 198,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "二分查找"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X05",
+          "source_id": 662,
+          "citation_index": 7,
+          "chunk_id": 250,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 208,
+          "page_end": 210,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "有序"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X05",
+          "source_id": 663,
+          "citation_index": 1,
+          "chunk_id": 213,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 176,
+          "page_end": 177,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "𝑂(1)",
+            "数组",
+            "完全二叉树",
+            "数组",
+            "堆"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X05",
+          "source_id": 664,
+          "citation_index": 3,
+          "chunk_id": 178,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 143,
+          "page_end": 144,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X05",
+          "source_id": 665,
+          "citation_index": 6,
+          "chunk_id": 93,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 76,
+          "page_end": 76,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "数组",
+            "二分查找",
+            "数组",
+            "索引"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "X06",
+      "citations": [
+        {
+          "question_id": "X06",
+          "source_id": 666,
+          "citation_index": 3,
+          "chunk_id": 245,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 204,
+          "page_end": 205,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "两层循环"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X06",
+          "source_id": 667,
+          "citation_index": 2,
+          "chunk_id": 246,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 205,
+          "page_end": 206,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "target-nums[i]",
+            "哈希表"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X06",
+          "source_id": 668,
+          "citation_index": 7,
+          "chunk_id": 162,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 128,
+          "page_end": 128,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "哈希表",
+            "𝑂(1)"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X06",
+          "source_id": 669,
+          "citation_index": 1,
+          "chunk_id": 163,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 128,
+          "page_end": 129,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "哈希表"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X06",
+          "source_id": 670,
+          "citation_index": 4,
+          "chunk_id": 155,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 123,
+          "page_end": 124,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "哈希表"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X06",
+          "source_id": 671,
+          "citation_index": 6,
+          "chunk_id": 154,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 123,
+          "page_end": 123,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "哈希表"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "X07",
+      "citations": [
+        {
+          "question_id": "X07",
+          "source_id": 672,
+          "citation_index": 4,
+          "chunk_id": 205,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 167,
+          "page_end": 168,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "元素入堆"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X07",
+          "source_id": 673,
+          "citation_index": 8,
+          "chunk_id": 201,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 164,
+          "page_end": 165,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X07",
+          "source_id": 674,
+          "citation_index": 7,
+          "chunk_id": 212,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 175,
+          "page_end": 176,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X07",
+          "source_id": 675,
+          "citation_index": 6,
+          "chunk_id": 206,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 168,
+          "page_end": 170,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "堆顶元素出堆"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X07",
+          "source_id": 676,
+          "citation_index": 1,
+          "chunk_id": 213,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 176,
+          "page_end": 177,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "堆顶元素出堆",
+            "𝑂(log",
+            "建堆",
+            "𝑂(𝑛)",
+            "𝑂(1)"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X07",
+          "source_id": 677,
+          "citation_index": 3,
+          "chunk_id": 208,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 170,
+          "page_end": 171,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "𝑂(log",
+            "建堆",
+            "𝑂(𝑛)"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X07",
+          "source_id": 678,
+          "citation_index": 5,
+          "chunk_id": 210,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 172,
+          "page_end": 173,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X07",
+          "source_id": 679,
+          "citation_index": 2,
+          "chunk_id": 207,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 170,
+          "page_end": 170,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "X08",
+      "citations": [
+        {
+          "question_id": "X08",
+          "source_id": 680,
+          "citation_index": 5,
+          "chunk_id": 251,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 209,
+          "page_end": 211,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X08",
+          "source_id": 681,
+          "citation_index": 4,
+          "chunk_id": 283,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 239,
+          "page_end": 240,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "稳定性",
+            "多级排序",
+            "姓名",
+            "身高",
+            "稳定"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X08",
+          "source_id": 682,
+          "citation_index": 6,
+          "chunk_id": 280,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 237,
+          "page_end": 238,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X08",
+          "source_id": 683,
+          "citation_index": 1,
+          "chunk_id": 281,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 238,
+          "page_end": 238,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "计数排序"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X08",
+          "source_id": 684,
+          "citation_index": 2,
+          "chunk_id": 277,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 235,
+          "page_end": 236,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "X09",
+      "citations": [
+        {
+          "question_id": "X09",
+          "source_id": 685,
+          "citation_index": 2,
+          "chunk_id": 350,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 299,
+          "page_end": 300,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X09",
+          "source_id": 686,
+          "citation_index": 1,
+          "chunk_id": 351,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 300,
+          "page_end": 300,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "不放入",
+            "放入物品",
+            "状态转移方程",
+            "背包容量减少",
+            "状态变化为"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X09",
+          "source_id": 687,
+          "citation_index": 4,
+          "chunk_id": 357,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 305,
+          "page_end": 306,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "max("
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X09",
+          "source_id": 688,
+          "citation_index": 6,
+          "chunk_id": 356,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 304,
+          "page_end": 305,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X09",
+          "source_id": 689,
+          "citation_index": 3,
+          "chunk_id": 372,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 319,
+          "page_end": 319,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "重叠子问题",
+            "最优子结构",
+            "无后效性"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X09",
+          "source_id": 690,
+          "citation_index": 5,
+          "chunk_id": 355,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 302,
+          "page_end": 304,
+          "in_gold": false,
+          "point_keywords_in_snippet": [],
+          "support_level": "no_annotated_support",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "X10",
+      "citations": [
+        {
+          "question_id": "X10",
+          "source_id": 691,
+          "citation_index": 1,
+          "chunk_id": 433,
+          "source_filename": "数据结构期末复习范围_演示用.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X10",
+          "source_id": 692,
+          "citation_index": 2,
+          "chunk_id": 267,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 226,
+          "page_end": 226,
+          "in_gold": true,
+          "point_keywords_in_snippet": [],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X10",
+          "source_id": 693,
+          "citation_index": 3,
+          "chunk_id": 268,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 226,
+          "page_end": 227,
+          "in_gold": true,
+          "point_keywords_in_snippet": [
+            "辅助数组",
+            "非原地",
+            "𝑂(𝑛)",
+            "稳定排序",
+            "相等元素的次序"
+          ],
+          "support_level": "gold_annotated_page",
+          "citation_marker_in_answer": true
+        },
+        {
+          "question_id": "X10",
+          "source_id": 694,
+          "citation_index": 6,
+          "chunk_id": 282,
+          "source_filename": "data_structures_hello_algo.pdf",
+          "page_start": 238,
+          "page_end": 239,
+          "in_gold": false,
+          "point_keywords_in_snippet": [
+            "𝑂(𝑛)"
+          ],
+          "support_level": "point_keyword_overlap",
+          "citation_marker_in_answer": true
+        }
+      ]
+    },
+    {
+      "question_id": "N01",
+      "citations": []
+    },
+    {
+      "question_id": "N02",
+      "citations": []
+    },
+    {
+      "question_id": "N03",
+      "citations": []
+    },
+    {
+      "question_id": "N04",
+      "citations": []
+    },
+    {
+      "question_id": "N05",
+      "citations": []
+    },
+    {
+      "question_id": "N06",
+      "citations": []
+    },
+    {
+      "question_id": "N07",
+      "citations": []
+    },
+    {
+      "question_id": "N08",
+      "citations": []
+    },
+    {
+      "question_id": "N09",
+      "citations": []
+    },
+    {
+      "question_id": "N10",
+      "citations": []
+    }
+  ],
+  "totals": {
+    "gold_annotated_page": 57,
+    "point_keyword_overlap": 86,
+    "no_annotated_support": 49
+  },
+  "citation_marker_missing": [],
+  "note": "自动分层只是 review flags；引用原文可定位性由 gate5_citation_spotcheck.py 逐条对照原 PDF 得出，语义支持度仅由分层抽查得出"
+}

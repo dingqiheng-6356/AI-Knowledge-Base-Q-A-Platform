@@ -1,0 +1,3 @@
+$ PYTHONPATH=backend python -m app.cli create-student --username gate2_demo|gate2_other --password=<DEMO_STUDENT_PASSWORD>
+gate2_demo exit= 0 {   "ok": true,   "username": "gate2_demo" } 
+gate2_other exit= 0 {   "ok": true,   "username": "gate2_other" } 

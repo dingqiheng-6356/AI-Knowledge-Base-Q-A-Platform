@@ -1,0 +1,17 @@
+{
+  "out": "D:\\AI Knowledge Base Q&A Platform\\logs\\gate5_frozen_config.json",
+  "prompt_version": "grounded-v3",
+  "top_k": 5,
+  "embedding_model": "text-embedding-v4",
+  "embedding_dim": 1024,
+  "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+  "generation_model": "qwen3.8-flash",
+  "ready_current_versions": 4,
+  "vector_dims_in_use": [
+    {
+      "dim": 1024,
+      "n": 433
+    }
+  ],
+  "chunk_course_mismatches": 0
+}

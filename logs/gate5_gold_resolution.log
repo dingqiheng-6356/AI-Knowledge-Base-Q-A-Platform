@@ -1,0 +1,18 @@
+frozen corpus: 402 chunks, space_id=b8d03f672e93e11108ae67d4d193f64b
+{
+  "total": 50,
+  "counts": {
+    "基础概念": 20,
+    "概念比较": 10,
+    "跨章节/跨文档": 10,
+    "资料中无答案": 10
+  },
+  "answerable": 40,
+  "no_answer": 10,
+  "no_answer_subtypes": {
+    "考试范围/老师要求类": 5,
+    "相关概念存在但细节缺失": 5
+  },
+  "gold_chunk_union": 63,
+  "passed": true
+}

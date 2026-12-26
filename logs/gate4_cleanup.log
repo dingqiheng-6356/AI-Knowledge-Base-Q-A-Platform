@@ -1,0 +1,106 @@
+$ create-course DS2026_TEST --open
+{
+  "ok": true,
+  "course_code": "DS2026_TEST",
+  "is_open": true
+}
+$ move-document (duplicate excerpt + test TXT)
+{
+  "ok": true,
+  "from_course": "DS2026",
+  "to_course": "DS2026_TEST",
+  "moved": [
+    {
+      "document_id": 5,
+      "name": "data_structures_ch1",
+      "versions": [
+        {
+          "id": 2,
+          "version_no": 1,
+          "status": "ready",
+          "is_current": true,
+          "source_filename": "data_structures_ch1.pdf"
+        }
+      ]
+    },
+    {
+      "document_id": 6,
+      "name": "course_qa_citation_notes",
+      "versions": [
+        {
+          "id": 6,
+          "version_no": 1,
+          "status": "ready",
+          "is_current": true,
+          "source_filename": "course_qa_citation_notes.txt"
+        }
+      ]
+    }
+  ],
+  "deleted_versions": 0,
+  "deleted_chunks": 0,
+  "note": "document ownership moved; bytes/chunks/citation snapshots untouched"
+}
+$ status --course DS2026
+{
+  "ok": true,
+  "versions": [
+    {
+      "id": 1,
+      "name": "data_structures_hello_algo",
+      "version_no": 1,
+      "status": "ready",
+      "is_current": true,
+      "error_code": null,
+      "error_message": null,
+      "attempt_count": 1,
+      "total_attempts": 1,
+      "heartbeat_at": "2026-12-24T02:24:41.624170+00:00",
+      "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+      "embedding_dim": 1024,
+      "storage_path": "D:\\AI Knowledge Base Q&A Platform\\data\\storage\\1\\2\\v1\\7a1bb221fe4e.pdf",
+      "chunks": 399,
+      "vectorized": 399
+    }
+  ]
+}
+$ status --course DS2026_TEST
+{
+  "ok": true,
+  "versions": [
+    {
+      "id": 2,
+      "name": "data_structures_ch1",
+      "version_no": 1,
+      "status": "ready",
+      "is_current": true,
+      "error_code": null,
+      "error_message": null,
+      "attempt_count": 1,
+      "total_attempts": 1,
+      "heartbeat_at": "2026-12-24T02:33:02.010253+00:00",
+      "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+      "embedding_dim": 1024,
+      "storage_path": "D:\\AI Knowledge Base Q&A Platform\\data\\storage\\1\\5\\v1\\398e6627e570.pdf",
+      "chunks": 27,
+      "vectorized": 27
+    },
+    {
+      "id": 6,
+      "name": "course_qa_citation_notes",
+      "version_no": 1,
+      "status": "ready",
+      "is_current": true,
+      "error_code": null,
+      "error_message": null,
+      "attempt_count": 1,
+      "total_attempts": 1,
+      "heartbeat_at": "2026-12-24T08:08:27.507604+00:00",
+      "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+      "embedding_dim": 1024,
+      "storage_path": "\\data\\storage\\1\\6\\v1\\5c5a169b5173.txt",
+      "chunks": 2,
+      "vectorized": 2
+    }
+  ]
+}

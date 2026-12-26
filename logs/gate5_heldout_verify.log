@@ -1,0 +1,10 @@
+{
+  "corpus_chunks_total": 431,
+  "corpus_chunks_by_course": {
+    "DS2026": 402,
+    "DS2026_TEST": 29
+  },
+  "heldout_questions": 10,
+  "problems": [],
+  "result": "ALL_PASS"
+}

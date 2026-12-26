@@ -1,0 +1,44 @@
+$ PYTHONPATH=backend python -m app.cli chat-probe   # real .env, no shell overrides
+{
+  "ok": true,
+  "code": "OK",
+  "provider": "openai_compatible",
+  "configured_model": "qwen3.8-flash",
+  "observed_model": "qwen3.8-flash",
+  "model_identity_verified": true,
+  "base_url_id": "aliyun-bailian-beijing",
+  "latency_ms": 1446.82,
+  "probe_answer": "可用",
+  "usage": {
+    "prompt_tokens": 66,
+    "completion_tokens": 32,
+    "total_tokens": 98,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 66
+    },
+    "completion_tokens_details": {
+      "text_tokens": 3,
+      "reasoning_tokens": 28
+    }
+  },
+  "config": {
+    "provider": "openai_compatible",
+    "model": "text-embedding-v4",
+    "model_version": "text-embedding-v4",
+    "dim": 1024,
+    "base_url_id": "aliyun-bailian-beijing",
+    "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+    "chunker_version": "para-char-v1",
+    "chunk_size": 800,
+    "chunk_overlap": 120,
+    "model_identity_verification": "independent",
+    "generation_provider": "openai_compatible",
+    "generation_model": "qwen3.8-flash",
+    "generation_model_version": "qwen3.8-flash",
+    "generation_base_url_id": "aliyun-bailian-beijing",
+    "prompt_version": "grounded-v1",
+    "top_k": 5
+  }
+}
+exit=0

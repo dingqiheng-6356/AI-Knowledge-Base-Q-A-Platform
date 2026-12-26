@@ -1,0 +1,2 @@
+{"n": 1, "id": "B01", "status": "completed", "http_ms": 4790.48, "sources": 1, "top5": 5, "reason": "answered_with_valid_citations"}
+DONE records=1 -> logs\gate5_topk8_probe.json

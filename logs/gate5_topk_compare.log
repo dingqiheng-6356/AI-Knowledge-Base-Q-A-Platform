@@ -1,0 +1,24 @@
+Hit@5 (40 可回答)                                   5->35  8->35  delta=0
+页码级 Hit@5（页面区间重叠）                                5->35  8->35  delta=0
+Hit@full_k（实际候选）                                 5->35  8->39  delta=4
+参考要点关键词覆盖率 逐题均值                                  5->0.8979  8->0.9292  delta=0.0313
+参考要点关键词覆盖率 微平均                                   5->0.902  8->0.9346  delta=0.0326
+参考要点命中数                                          5->138  8->143  delta=5
+要点全覆盖题数                                          5->29  8->31  delta=2
+第二模型要点评审 fully_correct                           5->25  8->29  delta=4
+第二模型要点评审 partially_correct                       5->15  8->11  delta=-4
+引用原文可定位性条数                                       5->140  8->192  delta=52
+引用语义抽查 supported                                 5->22  8->23  delta=1
+引用语义抽查 partial                                   5->2  8->1  delta=-1
+引用语义抽查 unsupported                               5->0  8->0  delta=0
+无答案正确拒答（in-sample）                               5->10  8->10  delta=0
+retrieval_miss                                   5->5  8->5  delta=0
+incomplete_key_points                            5->11  8->9  delta=-2
+citation_without_annotated_support (review flag) 5->20  8->24  delta=4
+--- latency mean/p95 (ms) ---
+embedding_ms         mean 227.55->242.11 p95 294.57->338.61
+retrieval_ms         mean 53.19->53.38 p95 58.05->57.93
+generation_ms        mean 12634.86->17833.89 p95 36056.95->45573.77
+backend_total_ms     mean 12959.93->18173.51 p95 36381.64->45897.58
+http_total_ms        mean 12993.57->18229.51 p95 36406.41->45972.35
+changed questions: ['B16', 'C01', 'C06', 'X04', 'X07']

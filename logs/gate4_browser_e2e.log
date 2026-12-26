@@ -1,0 +1,105 @@
+{"step":"assertion","label":"未登录跳登录页，含账号/密码输入","passed":true}
+{"step":"screenshot","file":"logs/gate3_ui_screenshots/01_login.png","sha256":"926148ad594792b4a52c1f5de8eb636dc4f921bd6fc8cac76795b7c01a9ccf4d","url":"http://127.0.0.1:5173/login","viewport":{"width":1440,"height":900}}
+{"step":"login","url":"http://127.0.0.1:5173/courses","account":"gate3_ui_qa","password_in_evidence":false}
+{"step":"isolated_test_course","code":"DS2026_TEST","course_id":3}
+{"step":"assertion","label":"课程页展示可访问课程 DS2026","passed":true}
+{"step":"assertion","label":"课程页有资料清单与解析限制说明","passed":true}
+{"step":"assertion","label":"资料清单来自真实 /courses/{id}/documents","passed":true}
+{"step":"screenshot","file":"logs/gate3_ui_screenshots/02_courses.png","sha256":"feef73b004bd11c800a0e55c4402a60782962301815f92b49920439f370bef53","url":"http://127.0.0.1:5173/courses","viewport":{"width":1440,"height":900}}
+{"step":"qa_history_before","conversations":40}
+{"step":"new_conversation","conversation_id":77,"sidebar_items":38}
+{"step":"assertion","label":"新建对话返回真实 id 并出现在历史栏","passed":true}
+{"step":"screenshot","file":"logs/gate3_ui_screenshots/03_chat_history.png","sha256":"5f33a3b603969d1bbfb3e272ec7e4d8db3194dd1c5f842c3bf993f0b85223127","url":"http://127.0.0.1:5173/chat/1/77","viewport":{"width":1440,"height":900}}
+{"step":"assertion","label":"空白问题禁止提交","passed":true}
+{"step":"assertion","label":"超长问题中文提示并禁止提交","passed":true}
+{"step":"markdown_render_check","strong":1,"em":1,"p":4,"ol":1,"table":1,"quote":1,"codeBlock":1,"copy":1,"cites":1,"citesInCode":0,"dangerousNodes":0,"sourceId":"97"}
+{"step":"assertion","label":"markdown-it + DOMPurify 支持粗体/斜体/列表/表格/引用/代码块与复制按钮","passed":true}
+{"step":"assertion","label":"只有正文 [n] 变成带真实 source_id 的按钮，代码内 [n] 与危险节点不受理","passed":true}
+{"step":"assertion","label":"提交中禁止重复点击","passed":true}
+{"step":"assertion","label":"生成中是轻量跳动点动画","passed":true}
+{"step":"screenshot","file":"logs/gate3_ui_screenshots/05_generating.png","sha256":"186ae346450fe7f2c418f13fee7ca24e6fb0c6ee55565053942fac01a919914a","url":"http://127.0.0.1:5173/chat/1/77","viewport":{"width":1440,"height":900}}
+{"step":"q1_answer","status":"已回答","answer":"根据本次课程资料整理：\n\n中序遍历是二叉树遍历中的一种，属于深度优先遍历（depth-first traversal），也称深度优先搜索（DFS）[1]。\n中序遍历的访问优先级是：先遍历左子树，再访问根节点，最后遍历右子树，即“左子树 → 根节点 → 右子树”[1][5]。\n从代码实现看，中序遍历通常基于递归完成：如果当前节点为空则返回；否则先递归遍历左子树，再访问当前节点值，最后递归遍历右子树[5]。\n深度优先遍历可以理解为绕着整棵二叉树外围“走”一圈，每个节点会遇到三个位置，分别对应前序遍历、中序遍历和后序遍历[1]。\n中序遍历的序列结构可以划分为三部分：左子树、根节点、右子树，即“[左子树 | 根节点 | 右子树]”[3]。\n在二叉搜索树中，中序遍历会优先遍历下一个最小节点，因此二叉搜索树的中序遍历序列是升序的[4]。\n利用这一性质，在二叉搜索树中获取有序数据只需要 O(n) 时间，","paragraphs":1,"cites":8,"citesInCode":0,"rawBold":false,"rawFence":false}
+{"step":"assertion","label":"问题一真实 completed 且正文有可点击引用","passed":true}
+{"step":"assertion","label":"回答按 Markdown 段落排版，不再显示 ** 与 ``` 原文","passed":true}
+{"step":"assertion","label":"代码中的 [n] 未变成引用按钮","passed":true}
+{"step":"screenshot","file":"logs/gate3_ui_screenshots/06_markdown_answer.png","sha256":"4125844808525db4ce04cd3b10ef9b7dc6c0ebc673398423fdb24ed8d2643bd5","url":"http://127.0.0.1:5173/chat/1/77","viewport":{"width":1440,"height":900}}
+{"step":"source_drawer","http_status":200,"source_id":269,"filename":"data_structures_hello_algo.pdf","version":1,"page_start":137,"pdf_available":true,"pdf_page":137,"snippet_chars":808,"overlay":1,"drawer_width":420}
+{"step":"assertion","label":"GET /sources/{id} 返回真实来源详情","passed":true}
+{"step":"assertion","label":"来源详情是右侧抽屉 + 遮罩，不挤压正文","passed":true}
+{"step":"assertion","label":"抽屉显示文件名、版本、页码与原文片段","passed":true}
+{"step":"assertion","label":"PDF 来源给出真实物理页","passed":true}
+{"step":"assertion","label":"PDF 预览默认收起","passed":true}
+{"step":"assertion","label":"PDF 预览可展开","passed":true}
+{"step":"assertion","label":"PDF 预览可收起","passed":true}
+{"step":"screenshot","file":"logs/gate3_ui_screenshots/07_source_drawer_pdf.png","sha256":"d1adf6742f5e1c5b627f582da12673dd22ab042974b0fd27ec57819bad4d16ca","url":"http://127.0.0.1:5173/chat/1/77","viewport":{"width":1440,"height":900}}
+{"step":"pdf_open","url":"http://127.0.0.1:5173/api/sources/269/file#page=137","http_status":200,"content_type":"application/pdf","bytes":16176086,"is_pdf":true}
+{"step":"assertion","label":"PDF 链接定位到引用对应的物理页","passed":true}
+{"step":"assertion","label":"受控 PDF 文件真实返回 PDF 字节","passed":true}
+{"step":"screenshot","file":"logs/gate3_ui_screenshots/08_pdf_page.png","sha256":"d032ae12a25a00917a6f9ea32424a50476d3498c6ffcc77f47efe622e2df93b5","viewport":"popup"}
+{"step":"assertion","label":"点击遮罩可关闭来源抽屉","passed":true}
+{"step":"followup_attempt","conversation_id":77,"question":"举一个三节点的例子","status":"已回答","answer":"根据本次课程资料整理：中序遍历的访问优先级是“左子树 → 根节点 → 右子树”[1]；资料也说明二叉树的中序遍历遵循“左 → 根 → 右”的顺序[4]。\n\n辅助理解示例，不是课件原文：\n\ntext\n复制\n 2\n / \\\n 1 3\n\n\n对这棵三节点二叉树做中序遍历：\n\n先遍历左子树，访问节点 1\n再访问根节点 2\n最后遍历右子树，访问节点 3\n\n所以中序遍历结果为：\n\ntext\n复制\n1, 2, 3\n","codeBlocks":2,"pres":2,"copyButtons":2,"listItems":3,"rawFence":false,"citesInCode":0}
+{"step":"q2_followup","status":"已回答","db_status":"completed","db_sources":2,"turns":2,"attempts":1,"code_block_attempts":[{"question":"举一个三节点的例子","status":"已回答","codeBlocks":2}]}
+{"step":"assertion","label":"追问真实返回 completed，同一对话内形成多轮真实 turn 且 sources 非空","passed":true}
+{"step":"assertion","label":"真实追问回答的代码围栏渲染为等宽代码块 + 复制按钮，不再是 ``` 原文","passed":true}
+{"step":"assertion","label":"代码块复制按钮给出反馈","passed":true}
+{"step":"screenshot","file":"logs/gate3_ui_screenshots/09_followup_codeblock.png","sha256":"a2cc5bfeb8bfe369c8d1d600997425c102850c09d1db57c9811c752110c3ab1b","url":"http://127.0.0.1:5173/chat/1/77","viewport":{"width":1440,"height":900}}
+{"step":"assertion","label":"被选中的反馈 pill 滚动到视口内","passed":true}
+{"step":"assertion","label":"选中后显示「已记录」提示","passed":true}
+{"step":"feedback_submit","type":"helpful","label":"✓ 已记录：你的反馈「有帮助」","selected_in_view":true}
+{"step":"assertion","label":"反馈提交后后端历史接口可读回 helpful","passed":true}
+{"step":"screenshot","file":"logs/gate3_ui_screenshots/10_feedback_selected.png","sha256":"3d927e09c02e92f4ae87ec1318fc3b6ab8b47a8f0572a0631b4d0d0240c6824e","url":"http://127.0.0.1:5173/chat/1/77","viewport":{"width":1440,"height":900}}
+{"step":"after_refresh","turns":2,"feedback_selected":1,"saved_text":"✓ 已记录：你的反馈「有帮助」"}
+{"step":"assertion","label":"刷新后全部真实历史对话仍在","passed":true}
+{"step":"assertion","label":"刷新后反馈仍回显","passed":true}
+{"step":"screenshot","file":"logs/gate3_ui_screenshots/11_after_refresh.png","sha256":"48c027765b644a45b207a17bda087fb56bf06db9e45cdef9298dd98e462d01c8","url":"http://127.0.0.1:5173/chat/1/77","viewport":{"width":1440,"height":900}}
+{"step":"after_relogin_feedback","selected":1}
+{"step":"assertion","label":"重新登录后反馈仍回显","passed":true}
+{"step":"screenshot","file":"logs/gate3_ui_screenshots/11b_relogin_feedback.png","sha256":"cc978dedf3e8f493adf94494b5084133a6ad8df477f6e8154e51ed9c207ef28d","viewport":"element"}
+{"step":"txt_source_lookup","conversation_id":78,"sources":[{"source_id":275,"filename":"course_qa_citation_notes.txt"}],"txt_source_id":275}
+{"step":"assertion","label":"真实追问检索到 TXT 来源","passed":true}
+{"step":"txt_source","http_status":200,"source_id":275,"format":"txt","source_available":true,"pdf_available":false,"pdf_page":null,"pdf_url":null,"snippet_chars":589,"pdf_button":0}
+{"step":"assertion","label":"TXT 来源原文片段正常返回","passed":true}
+{"step":"assertion","label":"TXT 来源 pdf_available=false / pdf_page=null / pdf_url=null","passed":true}
+{"step":"assertion","label":"TXT 来源抽屉不显示 PDF 按钮","passed":true}
+{"step":"screenshot","file":"logs/gate3_ui_screenshots/12_txt_source.png","sha256":"d2c4881a85d0044e41753a1848cabae2f805959f48172fb4ad2f4f30a1a4c0ab","url":"http://127.0.0.1:5173/chat/3/78","viewport":{"width":1440,"height":900}}
+{"step":"error_mapping","cases":[{"status":401,"text":"登录已过期，请重新登录（X）","ok":true},{"status":404,"text":"未找到该资源，可能已被移除或不属于当前账号（X）","ok":true},{"status":409,"text":"这一轮回答仍在处理中或发生冲突，请稍后重试（X）","ok":true},{"status":422,"text":"请求格式不正确，请检查输入内容（X）","ok":true},{"status":502,"text":"生成/检索服务暂时不可用，可以重试（X）","ok":true},{"status":503,"text":"服务依赖或配置暂不可用，请稍后重试（X）","ok":true}]}
+{"step":"assertion","label":"401/404/409/422/502/503 均有中文提示映射","passed":true}
+{"step":"injected_503_error","text":"服务依赖或配置暂不可用，请稍后重试（CONFIG_ERROR）\n用同一请求重试","kept_question":true,"note":"仅注入一次 UI 错误以验证错误分支；重试使用真实后端"}
+{"step":"assertion","label":"503 给出中文提示","passed":true}
+{"step":"assertion","label":"失败后问题保留在输入框","passed":true}
+{"step":"screenshot","file":"logs/gate3_ui_screenshots/12b_failed_keeps_question.png","sha256":"5fa4a900c130d1d644183f9d1ec7a44dcd746afc5f579a490f66e2e989f80394","url":"http://127.0.0.1:5173/chat/1/79","viewport":{"width":1440,"height":900}}
+{"step":"same_rid_retry","client_request_ids":["web-d941c9a0-5b68-4f4b-889c-90ea908bcb3c","web-d941c9a0-5b68-4f4b-889c-90ea908bcb3c"],"status_after_retry":"已回答"}
+{"step":"assertion","label":"重试复用同一 client_request_id","passed":true}
+{"step":"assertion","label":"重试调用真实后端并得到终态回答","passed":true}
+{"step":"screenshot","file":"logs/gate3_ui_screenshots/12c_retry_result.png","sha256":"2cbc45f077b8210532c30a4ecb06e844bdd1c97a29ed0d069247fc0191762e86","url":"http://127.0.0.1:5173/chat/1/79","viewport":{"width":1440,"height":900}}
+{"step":"scope_answer","conversation_id":80,"status":"已回答","answer_excerpt":"根据本次课程资料整理：\n\n本次需掌握的排序算法包括：冒泡排序、插入排序、快速排序 [1]。\n归并排序属于拓展阅读，不列入本次必考范围 [1]。\n对需要掌握的算法，要求理解算法思想、能够写出手工执行过程，并能分析时间与空间复杂度 [1]。\n该资料还说明：未列出的内容不属于本次必考范围，回答时不得追加清单以外的算法，也不得把归并排序说成必考 [1]。\n该复习范围清单标注为课程知识库问答平台的项目演示资料，不是任课教师发布的真实考试范围 [1]。","page3_source_id":280}
+{"step":"assertion","label":"加入演示复习范围后，浏览器里真实问题由课程资料回答","passed":true}
+{"step":"assertion","label":"回答引用了演示 PDF 第 3 页","passed":true}
+{"step":"scope_pdf_page3","http_status":200,"citation_index":1,"pdf_page":3,"pdf_url":"/sources/280/file#page=3","pdf_button":"在新标签打开 PDF 第 3 页","popup_url":"http://127.0.0.1:5173/api/sources/280/file#page=3","file_http_status":200,"pdf_magic":true}
+{"step":"assertion","label":"来源抽屉返回 pdf_page=3","passed":true}
+{"step":"assertion","label":"点击引用按钮在新标签打开演示 PDF 第 3 页","passed":true}
+{"step":"assertion","label":"打开的 PDF 是同源可读的真实文件","passed":true}
+{"step":"screenshot","file":"logs/gate3_ui_screenshots/12d_demo_scope_page3.png","sha256":"334e722905dc48d4939bddda2c7b01c75c7232da52f2baf6ce60286f4a63e2e2","url":"http://127.0.0.1:5173/chat/1/80","viewport":{"width":1440,"height":900}}
+{"step":"not_found_error","text":"未找到该资源，可能已被移除或不属于当前账号（NOT_FOUND）"}
+{"step":"assertion","label":"404 给出中文提示","passed":true}
+{"step":"screenshot","file":"logs/gate3_ui_screenshots/13_404_chinese_error.png","sha256":"1e3ff01e5b560e53f22f0be7c0140ffb1c027f723b34a53fa5f7a7bc7a34a24a","url":"http://127.0.0.1:5173/chat/1/999999","viewport":{"width":1440,"height":900}}
+{"step":"narrow_layout","bodyMinWidth":"0px","innerWidth":390,"docScrollWidth":390,"messagesWidth":375,"sidebarLeft":-248}
+{"step":"assertion","label":"窄屏无 min-width:900px 且正文自适应无横向溢出","passed":true}
+{"step":"assertion","label":"窄屏历史栏默认抽屉化（隐藏）","passed":true}
+{"step":"assertion","label":"窄屏可展开历史抽屉","passed":true}
+{"step":"screenshot","file":"logs/gate3_ui_screenshots/15_narrow.png","sha256":"2af3295ea10fb12bf1c55a47e060aaa26064aef199123e7a1a1c95279e54859e","url":"http://127.0.0.1:5173/chat/1/77","viewport":{"width":390,"height":844}}
+{"step":"sidebar_collapse","before":248,"collapsed":0}
+{"step":"assertion","label":"宽屏历史栏 248px 且可折叠","passed":true}
+{"step":"screenshot","file":"logs/gate3_ui_screenshots/16_collapsed_sidebar.png","sha256":"91d3cab0dd78092fa9930af084838140940a67c4962c33a24a48a2aaef9d0c18","url":"http://127.0.0.1:5173/chat/1/77","viewport":{"width":1440,"height":900}}
+{"step":"logout_and_expired_session","url":"http://127.0.0.1:5173/login?redirect=/courses","expired_notice":1}
+{"step":"assertion","label":"登出/会话过期后跳转登录页并给出中文提示","passed":true}
+{"step":"screenshot","file":"logs/gate3_ui_screenshots/14_logout_login.png","sha256":"dc465f976a03fa38261dfc447990ad7943b4975c7c24c21dea423d74a4163701","url":"http://127.0.0.1:5173/login?redirect=/courses","viewport":{"width":1440,"height":900}}
+{"step":"real_401_jump","url":"http://127.0.0.1:5173/login?redirect=/chat/1/77","trigger":"GET /conversations after cookie cleared"}
+{"step":"assertion","label":"真实 401 自动跳回登录页","passed":true}
+{"step":"demo_account_clean","login":200,"count":3,"titles":["TXT 资料能跳转到 PDF 的某一页吗？","这门课期末考试的题型、分值分布和补考安排是什么？","中序遍历是什么？"]}
+{"step":"assertion","label":"演示账号保持 3 条不重复的干净历史，未被 E2E 污染","passed":true}
+{"step":"backend_docs","http_status":200,"paths":12}
+{"step":"screenshot_hashes","total":19,"distinct":19,"feedback_triplet":[{"file":"09_followup_codeblock.png","sha256":"a2cc5bfeb8bfe369c8d1d600997425c102850c09d1db57c9811c752110c3ab1b"},{"file":"10_feedback_selected.png","sha256":"3d927e09c02e92f4ae87ec1318fc3b6ab8b47a8f0572a0631b4d0d0240c6824e"},{"file":"11_after_refresh.png","sha256":"48c027765b644a45b207a17bda087fb56bf06db9e45cdef9298dd98e462d01c8"}]}
+{"step":"assertion","label":"追问/反馈选中/刷新后三张截图哈希互不相同","passed":true}
+{"step":"assertion","label":"所有真实截图哈希均不重复","passed":true}
+RESULT failure=NO steps=104 assertions=57

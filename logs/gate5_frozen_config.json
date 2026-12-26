@@ -1,0 +1,107 @@
+{
+  "frozen_at": "2026-12-24T18:16:50+08:00",
+  "purpose": "第 5 关第一轮基线评估的冻结配置；评估期间不得修改检索/prompt/chunk 配置",
+  "config": {
+    "provider": "openai_compatible",
+    "model": "text-embedding-v4",
+    "model_version": "text-embedding-v4",
+    "dim": 1024,
+    "base_url_id": "aliyun-bailian-beijing",
+    "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+    "chunker_version": "para-char-v1",
+    "chunk_size": 800,
+    "chunk_overlap": 120,
+    "model_identity_verification": "independent",
+    "generation_provider": "openai_compatible",
+    "generation_model": "qwen3.8-flash",
+    "generation_model_version": "qwen3.8-flash",
+    "generation_base_url_id": "aliyun-bailian-beijing",
+    "prompt_version": "grounded-v3",
+    "top_k": 5
+  },
+  "runtime": {
+    "generation_max_tokens": 800,
+    "generation_temperature": 0.0,
+    "generation_max_retries": 2,
+    "generation_timeout_seconds": 90,
+    "recent_messages": 6,
+    "chunk_size": 800,
+    "chunk_overlap": 120
+  },
+  "source_sha256": {
+    "backend/app/rag/prompt.py": "7f1c358503fb96f6c694a0fb91774568",
+    "backend/app/rag/retriever.py": "5a99d817279914d8bf9e32ed8d6bc387",
+    "backend/app/rag/chunker.py": "ebafc4454194f7c1e9750f621978422c",
+    "backend/app/rag/chat.py": "83a8209fd4c0d2a9e9aa8047b4fd416b",
+    "backend/app/rag/citations.py": "19d234c32c7bd58434d21e0cb1e1f0fd",
+    "backend/app/config.py": "0315878d756bb51df7fcb959fe30c5f5",
+    "backend/app/constants.py": "66bd9d89072b20db0a8df98426328d40",
+    "backend/app/providers/openai_compatible.py": "ab9128d5f4cc4a7964900bff46748b59"
+  },
+  "alembic_version": "0002_import_idempotency_key",
+  "corpus": [
+    {
+      "course_code": "DS2026",
+      "document_name": "data_structures_hello_algo",
+      "version_id": 1,
+      "version_no": 1,
+      "status": "ready",
+      "is_current": true,
+      "source_filename": "data_structures_hello_algo.pdf",
+      "content_sha256": "7a1bb221fe4e968b7fef16bbde24b20db07b339f0d6552ab5109cdc3a23bb5bb",
+      "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+      "embedding_dim": 1024,
+      "chunks": 399,
+      "vectorized": 399
+    },
+    {
+      "course_code": "DS2026_TEST",
+      "document_name": "data_structures_ch1",
+      "version_id": 2,
+      "version_no": 1,
+      "status": "ready",
+      "is_current": true,
+      "source_filename": "data_structures_ch1.pdf",
+      "content_sha256": "398e6627e570436ed24be3789990ccd96e5e2952e01c146664c73a250ef1091a",
+      "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+      "embedding_dim": 1024,
+      "chunks": 27,
+      "vectorized": 27
+    },
+    {
+      "course_code": "DS2026_TEST",
+      "document_name": "course_qa_citation_notes",
+      "version_id": 6,
+      "version_no": 1,
+      "status": "ready",
+      "is_current": true,
+      "source_filename": "course_qa_citation_notes.txt",
+      "content_sha256": "5c5a169b517377c43f7744de211409caae83cb30bf3c8220ce34a7ba54c0006d",
+      "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+      "embedding_dim": 1024,
+      "chunks": 2,
+      "vectorized": 2
+    },
+    {
+      "course_code": "DS2026",
+      "document_name": "数据结构期末复习范围_演示用",
+      "version_id": 8,
+      "version_no": 2,
+      "status": "ready",
+      "is_current": true,
+      "source_filename": "数据结构期末复习范围_演示用.pdf",
+      "content_sha256": "f0c79784345ea81ecadd37229d07e2c80a7bc22aa1bc373ed056073f018d5104",
+      "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+      "embedding_dim": 1024,
+      "chunks": 3,
+      "vectorized": 3
+    }
+  ],
+  "vector_dims_in_use": [
+    {
+      "dim": 1024,
+      "n": 433
+    }
+  ],
+  "chunk_course_mismatches": 0
+}

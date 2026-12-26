@@ -1,0 +1,65 @@
+{"step":"open_unauthenticated","url":"http://127.0.0.1:5173/login?redirect=/courses","title":"课程知识库问答 · 学生端"}
+{"step":"assertion","label":"未登录跳转到登录页，含账号/密码输入","passed":true}
+{"step":"screenshot","file":"logs/gate3_screenshots/01_login.png","url":"http://127.0.0.1:5173/login?redirect=/courses"}
+{"step":"login_and_courses","url":"http://127.0.0.1:5173/courses","course_cards":1}
+{"step":"assertion","label":"课程页展示可访问课程 DS2026","passed":true}
+{"step":"assertion","label":"课程页展示资料清单与解析限制说明","passed":true}
+{"step":"assertion","label":"资料清单含真实已导入文件名","passed":true}
+{"step":"screenshot","file":"logs/gate3_screenshots/02_courses.png","url":"http://127.0.0.1:5173/courses"}
+{"step":"assertion","label":"历史对话列表来自真实 /conversations","passed":true}
+{"step":"screenshot","file":"logs/gate3_screenshots/03_chat_history.png","url":"http://127.0.0.1:5173/chat/1"}
+{"step":"new_conversation","url":"http://127.0.0.1:5173/chat/1/28","conversation_id":28}
+{"step":"assertion","label":"新建对话返回真实 conversation_id","passed":true}
+{"step":"assertion","label":"空白问题禁止提交","passed":true}
+{"step":"assertion","label":"超长问题给出中文提示并禁止提交","passed":true}
+{"step":"screenshot","file":"logs/gate3_screenshots/04_input_validation.png","url":"http://127.0.0.1:5173/chat/1/28"}
+{"step":"assertion","label":"提交中禁止重复点击","passed":true}
+{"step":"generating","text":"知识库助手\n生成中\n正在检索资料并生成回答… 已等待 0 秒"}
+{"step":"screenshot","file":"logs/gate3_screenshots/05_generating.png","url":"http://127.0.0.1:5173/chat/1/28"}
+{"step":"q1_answer","status":"已回答","citations":5,"answer":"中序遍历属于二叉树的深度优先遍历（DFS），体现“先走到尽头，再回溯继续”的遍历方式 [1]。\n\n在代码实现中，中序遍历的访问优先级是：**左子树 → 根节点 → 右子树** [1][5]。\n\n从遍历序列的结构看，中序遍历可以划分为：**[左子树 | 根节点 | 右子树]**，例如片段中的树对应 **[9 | 3 | 1 2 7]** [3]。\n\n如果是在二叉搜索树中进行中序遍历，由于二叉搜索树满足“左子节点 < 根节点 < 右子节点”，中序遍历会优先访问下一个最小节点，因此得到的遍历序列是升序的 [4]。"}
+{"step":"assertion","label":"问题一真实返回 completed（已回答）","passed":true}
+{"step":"assertion","label":"回答正文中出现可点击的 [n] 引用","passed":true}
+{"step":"screenshot","file":"logs/gate3_screenshots/06_answer_q1.png","url":"http://127.0.0.1:5173/chat/1/28"}
+{"step":"source_panel","http_status":200,"source_id":104,"filename":"data_structures_hello_algo.pdf","version":1,"page_start":137,"pdf_available":true,"pdf_page":137,"snippet_chars":808}
+{"step":"assertion","label":"GET /sources/{id} 返回来源详情","passed":true}
+{"step":"assertion","label":"来源面板显示文件名、版本、页码与原文片段","passed":true}
+{"step":"assertion","label":"PDF 来源给出真实物理页与可打开标记","passed":true}
+{"step":"screenshot","file":"logs/gate3_screenshots/07_source_panel_pdf.png","url":"http://127.0.0.1:5173/chat/1/28"}
+{"step":"pdf_open","url":"http://127.0.0.1:5173/api/sources/104/file#page=137","http_status":200,"content_type":"application/pdf","bytes":16176086,"is_pdf":true}
+{"step":"assertion","label":"PDF 链接定位到引用对应的物理页","passed":true}
+{"step":"assertion","label":"受控 PDF 文件真实返回 PDF 字节","passed":true}
+{"step":"screenshot","file":"logs/gate3_screenshots/08_pdf_page.png","url":"http://127.0.0.1:5173/api/sources/104/file#page=137"}
+{"step":"q2_followup","status":"已回答","answer":"依据片段，中序遍历的访问优先级是“左子树 → 根节点 → 右子树”[1]；在二叉搜索树中，由于满足“左子节点 < 根节点 < 右子节点”，中序遍历会优先遍历下一个最小节点，因此中序遍历序列是升序的[2][4]。\n\n辅助理解示例，不是课件原文：\n\n构造一个包含三个节点的二叉树：\n\n```text\n 2\n / \\\n 1 3\n```\n\n按照中序遍历规则“左子树 → 根节点 → 右子树”访问：\n\n1. 先访问左子节点 `1`\n2. 再访问根节点 `2`\n3. 最后访问右子节点 `3`\n\n所以中序遍历结果为：\n\n```text\n1, 2, 3\n```","db_status":"completed","db_sources":3,"turns":2}
+{"step":"assertion","label":"追问真实返回 completed，不是资料不足","passed":true}
+{"step":"assertion","label":"追问落库 sources 非空","passed":true}
+{"step":"assertion","label":"同一对话内形成两轮真实 turn","passed":true}
+{"step":"screenshot","file":"logs/gate3_screenshots/09_followup_answer.png","url":"http://127.0.0.1:5173/chat/1/28"}
+{"step":"feedback_submit","type":"helpful","url":"http://127.0.0.1:5173/chat/1/28"}
+{"step":"assertion","label":"反馈提交后后端历史接口可读回 helpful","passed":true}
+{"step":"screenshot","file":"logs/gate3_screenshots/10_feedback_selected.png","url":"http://127.0.0.1:5173/chat/1/28"}
+{"step":"after_refresh","turns":2,"feedback_selected":1,"source_panel_open":0}
+{"step":"assertion","label":"刷新后两轮历史对话仍在","passed":true}
+{"step":"assertion","label":"刷新后反馈仍回显","passed":true}
+{"step":"screenshot","file":"logs/gate3_screenshots/11_after_refresh.png","url":"http://127.0.0.1:5173/chat/1/28"}
+{"step":"txt_source","http_status":200,"source_id":64,"format":"txt","source_available":true,"pdf_available":false,"pdf_page":null,"pdf_url":null,"snippet_chars":589,"pdf_button":0}
+{"step":"assertion","label":"TXT 来源原文片段正常返回","passed":true}
+{"step":"assertion","label":"TXT 来源 pdf_available=false / pdf_page=null / pdf_url=null","passed":true}
+{"step":"assertion","label":"TXT 来源面板不显示 PDF 按钮","passed":true}
+{"step":"screenshot","file":"logs/gate3_screenshots/12_txt_source.png","url":"http://127.0.0.1:5173/chat/1/20"}
+{"0":{"status":401,"text":"登录已过期，请重新登录（X）","ok":true},"1":{"status":404,"text":"未找到该资源，可能已被移除或不属于当前账号（X）","ok":true},"2":{"status":409,"text":"这一轮回答仍在处理中或发生冲突，请稍后重试（X）","ok":true},"3":{"status":422,"text":"请求格式不正确，请检查输入内容（X）","ok":true},"4":{"status":502,"text":"生成/检索服务暂时不可用，可以重试（X）","ok":true},"5":{"status":503,"text":"服务依赖或配置暂不可用，请稍后重试（X）","ok":true},"step":"error_mapping"}
+{"step":"assertion","label":"401/404/409/422/502/503 均有中文提示映射","passed":true}
+{"step":"injected_503_error","text":"服务依赖或配置暂不可用，请稍后重试（CONFIG_ERROR）\n用同一请求重试","kept_question":true,"note":"仅注入一次 UI 错误以验证错误分支；重试使用真实后端"}
+{"step":"assertion","label":"503 给出中文提示","passed":true}
+{"step":"assertion","label":"失败后问题保留在输入框","passed":true}
+{"step":"screenshot","file":"logs/gate3_screenshots/12b_failed_keeps_question.png","url":"http://127.0.0.1:5173/chat/1/29"}
+{"step":"same_rid_retry","client_request_ids":["web-7e0ce89e-ffd1-4084-acf2-52cd2062ab61","web-7e0ce89e-ffd1-4084-acf2-52cd2062ab61"],"status_after_retry":"资料不足"}
+{"step":"assertion","label":"重试复用同一 client_request_id","passed":true}
+{"step":"assertion","label":"重试调用真实后端并得到终态回答","passed":true}
+{"step":"not_found_error","text":"未找到该资源，可能已被移除或不属于当前账号（NOT_FOUND）"}
+{"step":"assertion","label":"404 给出中文提示","passed":true}
+{"step":"screenshot","file":"logs/gate3_screenshots/13_404_chinese_error.png","url":"http://127.0.0.1:5173/chat/1/999999"}
+{"step":"logout_and_expired_session","url":"http://127.0.0.1:5173/login?redirect=/courses"}
+{"step":"assertion","label":"登出/会话过期后跳转登录页","passed":true}
+{"step":"screenshot","file":"logs/gate3_screenshots/14_logout_login.png","url":"http://127.0.0.1:5173/login?redirect=/courses"}
+{"step":"backend_docs","http_status":200,"paths":12}
+RESULT failure=NO steps=64 assertions=32

@@ -1,0 +1,23 @@
+$ cli sync-chunk-course
+{
+  "ok": true,
+  "updated_chunks": 29,
+  "before": [
+    {
+      "document_id": 5,
+      "document_name": "data_structures_ch1",
+      "document_course_id": 3,
+      "chunk_course_id": 1,
+      "chunks": 27
+    },
+    {
+      "document_id": 6,
+      "document_name": "course_qa_citation_notes",
+      "document_course_id": 3,
+      "chunk_course_id": 1,
+      "chunks": 2
+    }
+  ],
+  "after": [],
+  "note": "only the redundant chunks.course_id was written; retrieval still uses the parent chain"
+}

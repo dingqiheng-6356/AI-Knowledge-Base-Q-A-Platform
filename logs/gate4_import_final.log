@@ -1,0 +1,134 @@
+$ cli import (final 3-page demo PDF)
+{
+  "ok": true,
+  "import": {
+    "version_id": 8,
+    "document_id": 7,
+    "version_no": 2,
+    "created": true,
+    "storage_path": "\\data\\storage\\1\\7\\v2\\f0c79784345e.pdf",
+    "content_sha256": "f0c79784345ea81ecadd37229d07e2c80a7bc22aa1bc373ed056073f018d5104",
+    "space_id": "b8d03f672e93e11108ae67d4d193f64b"
+  },
+  "config": {
+    "provider": "openai_compatible",
+    "model": "text-embedding-v4",
+    "model_version": "text-embedding-v4",
+    "dim": 1024,
+    "base_url_id": "aliyun-bailian-beijing",
+    "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+    "chunker_version": "para-char-v1",
+    "chunk_size": 800,
+    "chunk_overlap": 120,
+    "model_identity_verification": "independent",
+    "generation_provider": "openai_compatible",
+    "generation_model": "qwen3.8-flash",
+    "generation_model_version": "qwen3.8-flash",
+    "generation_base_url_id": "aliyun-bailian-beijing",
+    "prompt_version": "grounded-v3",
+    "top_k": 5
+  }
+}
+$ cli worker (once)
+{
+  "ok": true,
+  "task": {
+    "version_id": 8,
+    "status": "ready",
+    "code": "OK",
+    "message": "version switched to current",
+    "details": {
+      "version_id": 8,
+      "batches": [
+        {
+          "size": 3,
+          "measured_dim": 1024,
+          "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+          "observed_model": "text-embedding-v4",
+          "model_identity_verified": true,
+          "latency_ms": 6738.52
+        }
+      ],
+      "snapshot": {
+        "version_id": 8,
+        "document_id": 7,
+        "version_no": 2,
+        "storage_path": "\\data\\storage\\1\\7\\v2\\f0c79784345e.pdf",
+        "chunker_version": "para-char-v1",
+        "chunk_size": 800,
+        "chunk_overlap": 120,
+        "embedding_provider": "openai_compatible",
+        "embedding_model": "text-embedding-v4",
+        "embedding_model_version": "text-embedding-v4",
+        "embedding_dim": 1024,
+        "embedding_base_url_id": "aliyun-bailian-beijing",
+        "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b"
+      },
+      "chunk_count": 3,
+      "source_filename": "f0c79784345e.pdf",
+      "verification": {
+        "chunks": 3,
+        "measured_dim": 1024,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b"
+      }
+    }
+  },
+  "mode": "once"
+}
+$ cli status --course DS2026
+{
+  "ok": true,
+  "versions": [
+    {
+      "id": 1,
+      "name": "data_structures_hello_algo",
+      "version_no": 1,
+      "status": "ready",
+      "is_current": true,
+      "error_code": null,
+      "error_message": null,
+      "attempt_count": 1,
+      "total_attempts": 1,
+      "heartbeat_at": "2026-12-24T02:24:41.624170+00:00",
+      "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+      "embedding_dim": 1024,
+      "storage_path": "D:\\AI Knowledge Base Q&A Platform\\data\\storage\\1\\2\\v1\\7a1bb221fe4e.pdf",
+      "chunks": 399,
+      "vectorized": 399
+    },
+    {
+      "id": 7,
+      "name": "数据结构期末复习范围_演示用",
+      "version_no": 1,
+      "status": "replaced",
+      "is_current": false,
+      "error_code": null,
+      "error_message": null,
+      "attempt_count": 1,
+      "total_attempts": 1,
+      "heartbeat_at": "2026-12-24T09:30:10.529210+00:00",
+      "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+      "embedding_dim": 1024,
+      "storage_path": "\\data\\storage\\1\\7\\v1\\08dd465d68ac.pdf",
+      "chunks": 2,
+      "vectorized": 2
+    },
+    {
+      "id": 8,
+      "name": "数据结构期末复习范围_演示用",
+      "version_no": 2,
+      "status": "ready",
+      "is_current": true,
+      "error_code": null,
+      "error_message": null,
+      "attempt_count": 1,
+      "total_attempts": 1,
+      "heartbeat_at": "2026-12-24T09:43:03.985421+00:00",
+      "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+      "embedding_dim": 1024,
+      "storage_path": "\\data\\storage\\1\\7\\v2\\f0c79784345e.pdf",
+      "chunks": 3,
+      "vectorized": 3
+    }
+  ]
+}

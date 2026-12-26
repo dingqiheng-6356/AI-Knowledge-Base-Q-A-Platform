@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "review_date": "2026-12-26",
+    "reviewer": "WorkBuddy（维护者侧 AI 助手辅助逐条核对真实回答、真实 chunk 原文与原 PDF 页面文本后记录；非人类评审、非第三方人类评审，也不是被测生成模型自评）",
+    "round": "TOP_K=8 单变量实验轮（logs/gate5_topk8_results.json）",
+    "sources": [
+      "logs/gate5_topk8_semantic_dump.txt（24 条分层抽样引用的回答原文、chunk 原文与 PDF 页文本样本）",
+      "logs/gate5_topk8_semantic_sample.json（抽样清单与分层标签）",
+      "logs/gate5_pdf_citation_check_topk8.json（192 条引用逐条对照原 PDF 物理页）",
+      "data/ingest/*.pdf（PyMuPDF 抽取的原 PDF 文字）"
+    ],
+    "method": "与第 1 轮同口径的分层抽样：no_annotated_support 14 条 + gold_annotated_page 5 条 + point_keyword_overlap 5 条，共 24 条；逐条核对回答中该编号对应的说法、被引用 chunk 原文与原 PDF 页文本，判断 supported / partial / unsupported。",
+    "limits": "本轮 192 条引用中只有这 24 条做了逐条语义判断，其余 168 条未做；192/192 的是『引用原文可定位性』（pdf_text_confirmed），不等于语义支持。引用原文可定位性由脚本逐条比对得出，语义抽查由维护者侧 AI 助手完成，不冒充第三方人类评审。"
+  },
+  "citation_spot_check": {
+    "sample_size": 24,
+    "pdf_text_confirmed": 24,
+    "verdicts": {"supported": 23, "partial": 1, "unsupported": 0},
+    "items": [
+      {"key": "B03[8]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 61（2.5 小结）含『我们可以通过实际测试来评估算法效率，但难以消除测试环境的影响，且会耗费大量计算资源』，直接支持回答末句 [2][8] 的小结式归纳；原 PDF 51-52 页文本一致。"},
+      {"key": "B04[3]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 43（2.3.1）含『时间复杂度分析统计的不是算法运行时间，而是算法运行时间随着数据量变大时的增长趋势』，直接支持回答 [3]；原 PDF 34-35 页一致。"},
+      {"key": "B04[2]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 62（2.5 小结）含『复杂度分析可以消除实际测试的弊端，分析结果适用于所有运行平台，并且能够揭示算法在不同数据规模下的效率』，支持回答 [2]。"},
+      {"key": "B05[8]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 53 含『最差时间复杂度对应函数渐近上界，使用大 O 记号表示』，支持回答 [8] 对大 O 与最差时间复杂度的补充说法。"},
+      {"key": "B07[7]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 32 含『复杂度分析能够体现算法运行所需的时间和空间资源与输入数据规模之间的关系』及『增长趋势』，可推出回答 [7] 中关于空间资源与规模关系/增长趋势的说法；属广义表述，仍属支持。"},
+      {"key": "B07[2]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 62 完整小结含『通常情况下，输入空间不纳入空间复杂度计算』『栈帧空间通常仅在递归函数中影响空间复杂度』，直接支持回答 [2] 两处说法。"},
+      {"key": "B09[6]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 110（4.5 Q&A）含『数组元素则必须是相同类型的，这样才能通过计算偏移量来获取对应元素位置』与『元素内存地址 = 数组内存地址 + 元素长度 × 元素索引』，直接支持回答 [6]。"},
+      {"key": "B09[2]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 108（4.4.3）含『总体而言，数组具有更高的缓存命中率，因此它在操作效率上通常优于链表』，直接支持回答 [2][8] 的缓存命中率说法。"},
+      {"key": "B09[8]", "level": "no_annotated_support", "verdict": "partial", "note": "chunk 107 是 4.4.3 缓存效率的背景与『数组比链表的数据访问模式更具可预测性』『空间局部性』等机制，与回答 [8] 的缓存命中率结论相关，但『数组具有更高的缓存命中率』的总结句在相邻 chunk 108（即 [2]）；单独看 [8] 为部分支持。"},
+      {"key": "B10[1]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 95 含『在链表中插入节点…只需改变两个节点引用（指针）即可，时间复杂度为 O(1)』与『删除节点也非常方便，只需改变一个节点的引用』，直接支持回答 [1]。"},
+      {"key": "B10[3]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 108 含『总体而言，数组具有更高的缓存命中率，因此它在操作效率上通常优于链表』『实际应用中选择哪种数据结构，应根据具体需求来决定』，支持回答 [3][4][7] 处表述。"},
+      {"key": "B13[3]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 164（6.4 Q&A）含『开放寻址法都有不能直接删除元素的缺陷，需要通过标记删除。标记为已删除的空间可以再次使用』，直接支持回答 [3] 对应说法。"},
+      {"key": "B14[4]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 162（6.4 小结）含『两个不同的 key 可能在经过哈希函数后得到相同的数组索引…哈希冲突』『哈希表容量越大，哈希冲突的概率就越低…扩容』『链式地址…』『开放寻址通过多次探测来处理哈希冲突』，支持回答多处 [4]。"},
+      {"key": "B16[2]", "level": "no_annotated_support", "verdict": "supported", "note": "chunk 170 含层序遍历『时间复杂度为 O(n)』『空间复杂度为 O(n)』，直接支持回答 [2] 引用的层序遍历复杂度；回答同时明确说明这不是二叉树前/中/后序遍历的直接结论，未越界。"},
+      {"key": "B01[2]", "level": "gold_annotated_page", "verdict": "supported", "note": "chunk 27 即标注 1.2.1 算法定义页，回答的定义与三条特性逐句对应原文；PDF 19-20 页一致。"},
+      {"key": "B02[1]", "level": "gold_annotated_page", "verdict": "supported", "note": "chunk 28 即标注 1.2.2 数据结构定义页，回答的定义、三条设计目标与『权衡』逐句对应；PDF 20-21 页一致。"},
+      {"key": "B03[1]", "level": "gold_annotated_page", "verdict": "supported", "note": "chunk 32 含『效率评估方法主要分为两种：实际测试、理论估算』与实际测试两方面局限，回答 [1] 完整对应。"},
+      {"key": "B04[1]", "level": "gold_annotated_page", "verdict": "supported", "note": "chunk 32 含渐近复杂度分析定义与『时间和空间资源』『增长趋势』三点，回答 [1] 对应。"},
+      {"key": "B05[1]", "level": "gold_annotated_page", "verdict": "supported", "note": "chunk 45 含大 O 记号/渐近上界数学定义、『总体分为两步：首先统计操作数量，然后判断渐近上界』与计数简化技巧，回答 [1] 对应。"},
+      {"key": "B03[2]", "level": "point_keyword_overlap", "verdict": "supported", "note": "chunk 62 小结含『难以消除测试环境的影响，且会耗费大量计算资源』，支持回答 [2] 的归纳。"},
+      {"key": "B04[6]", "level": "point_keyword_overlap", "verdict": "supported", "note": "chunk 33 含『复杂度分析关注的不是运行时间或占用空间的具体值，而是时间或空间增长的快慢』与『无需实际运行代码』『独立于测试环境，分析结果适用于所有运行平台』『可以体现不同数据量下的算法效率』，支持回答多处 [6]。"},
+      {"key": "B04[8]", "level": "point_keyword_overlap", "verdict": "supported", "note": "chunk 64（2.5 Q&A）含『其反映的是增长趋势，而不是占用空间的绝对大小』与『这时增长趋势已经占主导了』，支持回答 [8] 两处说法。"},
+      {"key": "B04[7]", "level": "point_keyword_overlap", "verdict": "supported", "note": "chunk 45 含『时间复杂度分析本质上是计算操作数量 T(n) 的渐近上界』『当 n 趋向于无穷大时…相同的增长级别』『忽略 T(n) 中的常数…与 n 无关』，支持回答 [7]。"},
+      {"key": "B04[4]", "level": "point_keyword_overlap", "verdict": "supported", "note": "chunk 44 含『计算操作运行时间统计简化为计算操作数量统计』与『只要输入数据大小 n 足够大，复杂度为常数阶的算法一定优于线性阶的算法』，支持回答 [4]。"}
+    ],
+    "conclusion": "24 条分层抽样引用的原文均能在所标 PDF 物理页找到；23 条直接支持对应说法，1 条（B09[8]）为『结论句在相邻 chunk』的部分支持，0 条发现伪造引用或与原文矛盾。自动标记 no_annotated_support 只是『不在标注 gold/要点关键词内』的 review flag，不等于错误引用率；本轮 49 条这类引用主要来自教材小结、Q&A 与相关章节的补充证据。其余 168 条引用未做逐条语义核验。"
+  }
+}

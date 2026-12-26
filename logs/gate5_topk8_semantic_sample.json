@@ -1,0 +1,290 @@
+[
+  {
+    "key": "B03[8]",
+    "level": "no_annotated_support",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 61,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      51,
+      52
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B04[3]",
+    "level": "no_annotated_support",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 43,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      34,
+      35
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B04[2]",
+    "level": "no_annotated_support",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 62,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      52,
+      53
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B05[8]",
+    "level": "no_annotated_support",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 53,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      44,
+      45
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B07[7]",
+    "level": "no_annotated_support",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 32,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      25,
+      25
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B07[2]",
+    "level": "no_annotated_support",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 62,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      52,
+      53
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B09[6]",
+    "level": "no_annotated_support",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 110,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      88,
+      88
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B09[2]",
+    "level": "no_annotated_support",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 108,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      87,
+      87
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B09[8]",
+    "level": "no_annotated_support",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 107,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      86,
+      87
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B10[1]",
+    "level": "no_annotated_support",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 95,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      77,
+      78
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B10[3]",
+    "level": "no_annotated_support",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 108,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      87,
+      87
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B13[3]",
+    "level": "no_annotated_support",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 164,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      129,
+      130
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B14[4]",
+    "level": "no_annotated_support",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 162,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      128,
+      128
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B16[2]",
+    "level": "no_annotated_support",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 170,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      136,
+      137
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B01[2]",
+    "level": "gold_annotated_page",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 27,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      19,
+      20
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B02[1]",
+    "level": "gold_annotated_page",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 28,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      20,
+      21
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B03[1]",
+    "level": "gold_annotated_page",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 32,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      25,
+      25
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B04[1]",
+    "level": "gold_annotated_page",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 32,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      25,
+      25
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B05[1]",
+    "level": "gold_annotated_page",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 45,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      36,
+      37
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B03[2]",
+    "level": "point_keyword_overlap",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 62,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      52,
+      53
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B04[6]",
+    "level": "point_keyword_overlap",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 33,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      25,
+      26
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B04[8]",
+    "level": "point_keyword_overlap",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 64,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      53,
+      55
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B04[7]",
+    "level": "point_keyword_overlap",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 45,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      36,
+      37
+    ],
+    "shingle_overlap": 1.0
+  },
+  {
+    "key": "B04[4]",
+    "level": "point_keyword_overlap",
+    "pdf_check": "pdf_text_confirmed",
+    "chunk_id": 44,
+    "source_filename": "data_structures_hello_algo.pdf",
+    "pages": [
+      35,
+      36
+    ],
+    "shingle_overlap": 1.0
+  }
+]

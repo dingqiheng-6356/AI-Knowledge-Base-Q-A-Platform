@@ -1,0 +1,72 @@
+{
+  "basis": "两轮真实 /chat 落库 messages.retrieval_snapshot.generation_usage；无估算、无插补",
+  "rounds": {
+    "topk5": {
+      "records": 50,
+      "missing_usage_ids": [],
+      "prompt_tokens": {
+        "n": 50,
+        "mean": 3197.2,
+        "median": 3152.0,
+        "p95": 3536,
+        "sum": 159860
+      },
+      "completion_tokens": {
+        "n": 50,
+        "mean": 1240.72,
+        "median": 892.5,
+        "p95": 3254,
+        "sum": 62036
+      },
+      "total_tokens": {
+        "n": 50,
+        "mean": 4437.92,
+        "median": 4098.0,
+        "p95": 6519,
+        "sum": 221896
+      }
+    },
+    "topk8": {
+      "records": 50,
+      "missing_usage_ids": [],
+      "prompt_tokens": {
+        "n": 50,
+        "mean": 4635.46,
+        "median": 4584.0,
+        "p95": 5224,
+        "sum": 231773
+      },
+      "completion_tokens": {
+        "n": 50,
+        "mean": 1436.94,
+        "median": 1268.0,
+        "p95": 3858,
+        "sum": 71847
+      },
+      "total_tokens": {
+        "n": 50,
+        "mean": 6072.4,
+        "median": 5906.5,
+        "p95": 8655,
+        "sum": 303620
+      }
+    }
+  },
+  "delta": {
+    "prompt_tokens": {
+      "mean": 1438.26,
+      "sum": 71913,
+      "mean_pct": 44.98
+    },
+    "completion_tokens": {
+      "mean": 196.22,
+      "sum": 9811,
+      "mean_pct": 15.82
+    },
+    "total_tokens": {
+      "mean": 1634.48,
+      "sum": 81724,
+      "mean_pct": 36.83
+    }
+  }
+}

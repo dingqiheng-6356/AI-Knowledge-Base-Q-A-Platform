@@ -1,0 +1,26 @@
+$ PYTHONPATH=backend python -m app.cli probe  (no EMBEDDING_API_KEY)
+{
+  "ok": false,
+  "blocker": "ProviderError",
+  "message": "EMBEDDING_API_KEY is missing: real Embedding cannot run"
+}
+exit=2
+
+$ PYTHONPATH=backend python -m app.cli evidence --version 1
+{
+  "ok": false,
+  "blocker": "OperationalError",
+  "message": "(psycopg.OperationalError) connection failed: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n(Background on this error at: https://sqlalche.me/e/21/e3q8)"
+}
+exit=2
+
+$ PYTHONPATH=backend python -m app.cli upgrade  (no PostgreSQL)
+{
+  "ok": false,
+  "blocker": "OperationalError",
+  "message": "(psycopg.OperationalError) connection failed: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n(Background on this error at: https://sqlalche.me/e/21/e3q8)"
+}
+exit=2
+
+$ python -m alembic -c backend/alembic.ini upgrade head --sql  (offline SQL, see logs/gate1_migration_offline.sql)
+exit=0, 294 lines of generated DDL

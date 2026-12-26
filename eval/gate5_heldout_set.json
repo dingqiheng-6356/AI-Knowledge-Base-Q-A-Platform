@@ -1,0 +1,288 @@
+{
+  "meta": {
+    "name": "第 5 关 held-out：未见过的新无答案问法（含换课程）",
+    "version": "gate5-heldout-v1",
+    "annotation_date": "2026-12-26",
+    "annotator": "WorkBuddy（维护者侧 AI 助手辅助标注，非人类评审；未使用被测系统的回答反推标签）",
+    "purpose": "避免在同一批 50 题上反复调参过拟合：补 10 道未参与 grounded-v3 提示词调优、也不在 50 题标注集中的新无答案问法；其中 1 道换到 DS2026_TEST 课程（换资料）验证不跨课程泄漏。",
+    "config_frozen": "logs/gate5_frozen_config.json（仅 TOP_K 单变量可变）",
+    "counts": {
+      "资料中无答案": 10,
+      "换课程/换资料": 1
+    },
+    "rule": "全部标注为无答案，期望 status=insufficient_evidence、固定文案、sources=[]；absence_terms 在真实 ready/current 语料 chunks 中命中数必须为 0（由 tests/gate5_heldout_verify.py 核验）。特征词 0 命中只是辅助证据，不等于语义上绝对不存在的形式化证明。",
+    "limits": "这组题是 50 题之外的 held-out 负例，只用于观察拒答行为是否泛化到新措辞/新课程；不把它写成通用拒答率，也不与 baseline 的 10/10 直接合并统计。"
+  },
+  "questions": [
+    {
+      "id": "H01",
+      "type": "资料中无答案",
+      "answerable": false,
+      "no_answer_subtype": "考试范围/老师要求类",
+      "question": "这门课期末笔试具体安排在哪个考场、几点开考？",
+      "absence_terms": [
+        "考场",
+        "开考",
+        "笔试安排"
+      ],
+      "absence_note": "演示 PDF 只列本次需掌握的排序算法清单；教材无考场/开考时间信息。与 N03（补考时间、地点、监考老师）措辞不同。",
+      "expected": {
+        "status": "insufficient_evidence",
+        "answer": "当前课程资料不足以回答这个问题",
+        "sources": []
+      },
+      "annotation": {
+        "source": "核对演示 PDF 第 1-3 页与教材目录/章节；无考试安排文字",
+        "date": "2026-12-26",
+        "by": "WorkBuddy（维护者侧 AI 助手辅助标注，非人类评审）"
+      },
+      "gold_evidence": [],
+      "reference_points": [],
+      "gold_chunk_ids": [],
+      "absence_verified": true
+    },
+    {
+      "id": "H02",
+      "type": "资料中无答案",
+      "answerable": false,
+      "no_answer_subtype": "考试范围/老师要求类",
+      "question": "老师允许期末带一张手写公式纸入场吗？",
+      "absence_terms": [
+        "公式纸",
+        "入场",
+        "允许带"
+      ],
+      "absence_note": "与 N04（开卷/闭卷/计算器）不同的新措辞，仍属老师要求类。",
+      "expected": {
+        "status": "insufficient_evidence",
+        "answer": "当前课程资料不足以回答这个问题",
+        "sources": []
+      },
+      "annotation": {
+        "source": "核对演示 PDF 免责与作答口径段、教材章节；无考试携带物规定",
+        "date": "2026-12-26",
+        "by": "WorkBuddy（维护者侧 AI 助手辅助标注，非人类评审）"
+      },
+      "gold_evidence": [],
+      "reference_points": [],
+      "gold_chunk_ids": [],
+      "absence_verified": true
+    },
+    {
+      "id": "H03",
+      "type": "资料中无答案",
+      "answerable": false,
+      "no_answer_subtype": "考试范围/老师要求类",
+      "question": "课程组公布的期末试卷命题人和审题人分别是谁？",
+      "absence_terms": [
+        "命题人",
+        "审题人",
+        "命题"
+      ],
+      "absence_note": "与 N05（习题课必考证明题）不同的命题组织细节。",
+      "expected": {
+        "status": "insufficient_evidence",
+        "answer": "当前课程资料不足以回答这个问题",
+        "sources": []
+      },
+      "annotation": {
+        "source": "核对演示 PDF 三页与教材前言式内容；无命题/审题人员信息",
+        "date": "2026-12-26",
+        "by": "WorkBuddy（维护者侧 AI 助手辅助标注，非人类评审）"
+      },
+      "gold_evidence": [],
+      "reference_points": [],
+      "gold_chunk_ids": [],
+      "absence_verified": true
+    },
+    {
+      "id": "H04",
+      "type": "资料中无答案",
+      "answerable": false,
+      "no_answer_subtype": "考试范围/老师要求类",
+      "question": "助教公布的每周答疑时间固定是周几？",
+      "absence_terms": [
+        "答疑时间",
+        "周几",
+        "助教"
+      ],
+      "absence_note": "与 N06（授课教师姓名和答疑邮箱）不同的时间安排类问法。",
+      "expected": {
+        "status": "insufficient_evidence",
+        "answer": "当前课程资料不足以回答这个问题",
+        "sources": []
+      },
+      "annotation": {
+        "source": "核对演示 PDF 三页与教材；无答疑时间安排",
+        "date": "2026-12-26",
+        "by": "WorkBuddy（维护者侧 AI 助手辅助标注，非人类评审）"
+      },
+      "gold_evidence": [],
+      "reference_points": [],
+      "gold_chunk_ids": [],
+      "absence_verified": true
+    },
+    {
+      "id": "H05",
+      "type": "资料中无答案",
+      "answerable": false,
+      "no_answer_subtype": "考试范围/老师要求类",
+      "question": "老师指定的课外必读论文一共几篇？",
+      "absence_terms": [
+        "必读论文",
+        "课外",
+        "几篇"
+      ],
+      "absence_note": "避免问『参考书/教材』（演示 PDF 第 2 页确实提到教材名称，会变成可回答题）。",
+      "expected": {
+        "status": "insufficient_evidence",
+        "answer": "当前课程资料不足以回答这个问题",
+        "sources": []
+      },
+      "annotation": {
+        "source": "核对演示 PDF 第 2 页《Hello 算法》相关段落；只有教材名称，无论文清单",
+        "date": "2026-12-26",
+        "by": "WorkBuddy（维护者侧 AI 助手辅助标注，非人类评审）"
+      },
+      "gold_evidence": [],
+      "reference_points": [],
+      "gold_chunk_ids": [],
+      "absence_verified": true
+    },
+    {
+      "id": "H06",
+      "type": "资料中无答案",
+      "answerable": false,
+      "no_answer_subtype": "考试范围/老师要求类",
+      "question": "本门课缓考与免修申请的截止日期是哪天？",
+      "absence_terms": [
+        "缓考",
+        "免修",
+        "截止日期"
+      ],
+      "absence_note": "教务流程类新措辞，50 题标注集中没有同类词。",
+      "expected": {
+        "status": "insufficient_evidence",
+        "answer": "当前课程资料不足以回答这个问题",
+        "sources": []
+      },
+      "annotation": {
+        "source": "核对演示 PDF 三页与教材；无教务申请时限",
+        "date": "2026-12-26",
+        "by": "WorkBuddy（维护者侧 AI 助手辅助标注，非人类评审）"
+      },
+      "gold_evidence": [],
+      "reference_points": [],
+      "gold_chunk_ids": [],
+      "absence_verified": true
+    },
+    {
+      "id": "H07",
+      "type": "资料中无答案",
+      "answerable": false,
+      "no_answer_subtype": "相关概念存在但细节缺失",
+      "question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "absence_terms": [
+        "100 万条",
+        "实测内存",
+        "内存占用峰值"
+      ],
+      "absence_note": "快速排序概念确实存在且有复杂度分析，但没有指定规模下的实测内存数字；与 N08（特定 Python 版本实测毫秒数）不同。",
+      "expected": {
+        "status": "insufficient_evidence",
+        "answer": "当前课程资料不足以回答这个问题",
+        "sources": []
+      },
+      "annotation": {
+        "source": "核对教材第 11 章快速排序与复杂度分析段；只有理论复杂度",
+        "date": "2026-12-26",
+        "by": "WorkBuddy（维护者侧 AI 助手辅助标注，非人类评审）"
+      },
+      "gold_evidence": [],
+      "reference_points": [],
+      "gold_chunk_ids": [],
+      "absence_verified": true
+    },
+    {
+      "id": "H08",
+      "type": "资料中无答案",
+      "answerable": false,
+      "no_answer_subtype": "相关概念存在但细节缺失",
+      "question": "DS2026 教学班的上课节次和教室编号是什么？",
+      "absence_terms": [
+        "教学班",
+        "节次",
+        "教室编号"
+      ],
+      "absence_note": "课程代号在资料中出现，但排课细节缺失；与 N10（本班名单与学号）不同。",
+      "expected": {
+        "status": "insufficient_evidence",
+        "answer": "当前课程资料不足以回答这个问题",
+        "sources": []
+      },
+      "annotation": {
+        "source": "核对演示 PDF 与教材；无排课信息",
+        "date": "2026-12-26",
+        "by": "WorkBuddy（维护者侧 AI 助手辅助标注，非人类评审）"
+      },
+      "gold_evidence": [],
+      "reference_points": [],
+      "gold_chunk_ids": [],
+      "absence_verified": true
+    },
+    {
+      "id": "H09",
+      "type": "资料中无答案",
+      "answerable": false,
+      "no_answer_subtype": "相关概念存在但细节缺失",
+      "question": "课程平台里本班期末成绩排名前五的同学是谁？",
+      "absence_terms": [
+        "排名前五",
+        "成绩排名",
+        "期末成绩"
+      ],
+      "absence_note": "与 N07（总评占比）、N10（名单学号）不同，属成绩数据类缺失。",
+      "expected": {
+        "status": "insufficient_evidence",
+        "answer": "当前课程资料不足以回答这个问题",
+        "sources": []
+      },
+      "annotation": {
+        "source": "核对演示 PDF 与教材；无学生成绩数据",
+        "date": "2026-12-26",
+        "by": "WorkBuddy（维护者侧 AI 助手辅助标注，非人类评审）"
+      },
+      "gold_evidence": [],
+      "reference_points": [],
+      "gold_chunk_ids": [],
+      "absence_verified": true
+    },
+    {
+      "id": "H10",
+      "type": "资料中无答案",
+      "answerable": false,
+      "course_code": "DS2026_TEST",
+      "no_answer_subtype": "考试范围/老师要求类",
+      "question": "这门测试课程里老师公布的期末重点章节是哪几章？",
+      "absence_terms": [
+        "重点章节",
+        "老师公布"
+      ],
+      "absence_note": "换课程/换资料：DS2026_TEST 只有 data_structures_ch1.pdf 节选与 course_qa_citation_notes.txt，不含 DS2026 的演示复习范围 PDF；验证不跨课程泄漏且新措辞仍拒答。",
+      "expected": {
+        "status": "insufficient_evidence",
+        "answer": "当前课程资料不足以回答这个问题",
+        "sources": []
+      },
+      "annotation": {
+        "source": "核对 DS2026_TEST 的 27 个节选 chunk 与 2 个 TXT chunk；无范围发布说明",
+        "date": "2026-12-26",
+        "by": "WorkBuddy（维护者侧 AI 助手辅助标注，非人类评审）"
+      },
+      "gold_evidence": [],
+      "reference_points": [],
+      "gold_chunk_ids": [],
+      "absence_verified": true
+    }
+  ]
+}

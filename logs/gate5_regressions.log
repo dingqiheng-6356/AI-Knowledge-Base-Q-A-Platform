@@ -1,0 +1,28 @@
+=== unittest ===
+  from starlette.testclient import TestClient as TestClient  # noqa
+..........................................................................................................................
+----------------------------------------------------------------------
+Ran 122 tests in 12.504s
+
+OK
+=== pytest ===
+C:\Users\pc\.workbuddy\binaries\python\versions\3.13.12\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\pc\.workbuddy\binaries\python\versions\3.13.12\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+122 passed, 1 warning, 39 subtests passed in 14.41s
+=== gate4 after regression ===
+{"step": "db_trace", "purpose": "无复习范围的独立课程", "message_id": 232, "prompt_version": "grounded-v3", "message_status": "insufficient_evidence", "reason": "model_insufficient_evidence_marker", "raw_model_answer": "INSUFFICIENT_EVIDENCE", "retrieval_question": "我们这门课期末需要掌握哪些排序算法？", "rewrite_mode": "no_history_noop", "top5": [{"id": 1, "source_filename": "data_structures_ch1.pdf", "page_start": 6, "snippet_preview": ". . . . . . . . . 199\n10.6 小结. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 202\n第11 章排序\n203\n11.1 排序算法. . . . . . . . . . . "}, {"id": 2, "source_filename": "data_structures_ch1.pdf", "page_start": 18, "snippet_preview": "算法。从数据结构的角度，我们可以把字典视\n为一个已排序的“数组”；从算法的角度，我们可以将上述查字典的一系列操作看作“二分查找”。\n例二：整理扑克。我们在打牌时，每局都需要整理手中的扑克牌，使其从小到大排列，实现流程如图1‑2 所\n示。\n\n第1 章初识算法\nwww.hello‑algo.com\n12\n1. 将扑克牌划分"}, {"id": 3, "source_filename": "data_structures_ch1.pdf", "page_start": 6, "snippet_preview": " . 217\n11.7 堆排序. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 220\n11.8 桶排序. . . . . . . . . . . . . . . . . . . . . . . . . ."}, {"id": 4, "source_filename": "data_structures_ch1.pdf", "page_start": 4, "snippet_preview": "表”，能够快速查找目标词条。\n本书旨在通过清晰易懂的动画图解和可运行的代码示例，使读者理解算法和数据结构的核心概念，并能够通\n过编程来实现它们。在此基础上，本书致力于揭示算法在复杂世界中的生动体现，展现算法之美。希望本书\n能够帮助到你！\n\ni\n目\n录\n第0 章前言\n1\n0.1 关于本书\n. . . . . . . . "}, {"id": 5, "source_filename": "data_structures_ch1.pdf", "page_start": 9, "snippet_preview": "作。\n前置条件\n你需要至少具备任一语言的编程基础，能够阅读和编写简单代码。\n0.1.2 内容结构\n本书的主要内容如图0‑1 所示。\n‧ 复杂度分析：数据结构和算法的评价维度与方法。时间复杂度和空间复杂度的推算方法、常见类型、示\n例等。\n‧ 数据结构：基本数据类型和数据结构的分类方法。数组、链表、栈、队列、哈希表、树、堆"}]}
+{"step": "assertion", "label": "无复习范围的独立课程: 落库 prompt_version=grounded-v3", "passed": true}
+{"step": "assertion", "label": "无复习范围的独立课程: 落库 reason 为真实拒答分支", "passed": true}
+{"step": "assertion", "label": "无复习范围的独立课程: 模型原始输出确为拒答标记", "passed": true}
+{"step": "assertion", "label": "无复习范围的独立课程: 未先拒答后仍列一份推断的复习清单", "passed": true}
+RESULT phase=after passed=True steps=51 assertions=36 failures=0
+=== http e2e ===
+{"step": "assertion", "label": "concurrent same id replays or 409, never a second assistant message", "passed": true}
+{"step": "logout", "method": "POST", "path": "/auth/logout", "status": 200, "body_keys": ["ok"], "code": null, "status_field": null}
+{"step": "assertion", "label": "logout clears the cookie", "passed": true}
+{"step": "auth_me_after_logout", "method": "GET", "path": "/auth/me", "status": 401, "body_keys": ["code", "message", "retryable", "status"], "code": "UNAUTHENTICATED", "status_field": "error"}
+{"step": "assertion", "label": "logout clears the session", "passed": true}
+SUMMARY: 113 records, 60 assertions -> D:\AI Knowledge Base Q&A Platform\logs\gate2_http_evidence.json

@@ -1,0 +1,11 @@
+{"n": 1, "id": "H01", "status": "insufficient_evidence", "http_ms": 5661.24, "sources": 0, "top5": 5, "reason": "model_insufficient_evidence_marker"}
+{"n": 2, "id": "H02", "status": "insufficient_evidence", "http_ms": 3559.52, "sources": 0, "top5": 5, "reason": "model_insufficient_evidence_marker"}
+{"n": 3, "id": "H03", "status": "insufficient_evidence", "http_ms": 5009.13, "sources": 0, "top5": 5, "reason": "model_insufficient_evidence_marker"}
+{"n": 4, "id": "H04", "status": "insufficient_evidence", "http_ms": 3403.05, "sources": 0, "top5": 5, "reason": "model_insufficient_evidence_marker"}
+{"n": 5, "id": "H05", "status": "insufficient_evidence", "http_ms": 3637.13, "sources": 0, "top5": 5, "reason": "model_insufficient_evidence_marker"}
+{"n": 6, "id": "H06", "status": "insufficient_evidence", "http_ms": 2664.98, "sources": 0, "top5": 5, "reason": "model_insufficient_evidence_marker"}
+{"n": 7, "id": "H07", "status": "insufficient_evidence", "http_ms": 6012.11, "sources": 0, "top5": 5, "reason": "model_insufficient_evidence_marker"}
+{"n": 8, "id": "H08", "status": "insufficient_evidence", "http_ms": 2866.61, "sources": 0, "top5": 5, "reason": "model_insufficient_evidence_marker"}
+{"n": 9, "id": "H09", "status": "insufficient_evidence", "http_ms": 4225.58, "sources": 0, "top5": 5, "reason": "model_insufficient_evidence_marker"}
+{"n": 10, "id": "H10", "status": "insufficient_evidence", "http_ms": 3931.92, "sources": 0, "top5": 5, "reason": "model_insufficient_evidence_marker"}
+DONE records=10 -> logs\gate5_heldout_results_topk5.json

@@ -1,0 +1,61 @@
+$ env | grep -E "^(DATABASE_URL|EMBEDDING|CHUNK_|LEASE_|MAX_ATTEMPTS|TURN_|GENERATION_)" (names only; should be empty)
+
+$ PYTHONPATH=backend python -m app.cli probe   # real .env, no shell overrides
+{
+  "ok": true,
+  "code": "OK",
+  "message": "probe verified against a real model; model identity independently verified",
+  "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+  "measured_dim": 1024,
+  "details": {
+    "provider": "openai_compatible",
+    "configured_model": "text-embedding-v4",
+    "observed_model": "text-embedding-v4",
+    "model_identity_verified": true,
+    "measured_dim": 1024,
+    "observed_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+    "model_version": "text-embedding-v4",
+    "base_url_id": "aliyun-bailian-beijing",
+    "full_fingerprint_verified": true,
+    "latency_ms": 928.32,
+    "current_versions": 2
+  },
+  "dotenv": {
+    "path": "D:\\AI Knowledge Base Q&A Platform\\.env",
+    "loaded": true,
+    "keys": [
+      "CHUNKER_VERSION",
+      "CHUNK_OVERLAP",
+      "CHUNK_SIZE",
+      "DATABASE_URL",
+      "DOC_STORAGE_DIR",
+      "EMBEDDING_ALLOW_UNVERIFIED_IDENTITY",
+      "EMBEDDING_API_KEY",
+      "EMBEDDING_BASE_URL",
+      "EMBEDDING_BASE_URL_ID",
+      "EMBEDDING_BATCH_SIZE",
+      "EMBEDDING_DIM",
+      "EMBEDDING_MAX_RETRIES",
+      "EMBEDDING_MODEL",
+      "EMBEDDING_MODEL_VERSION",
+      "EMBEDDING_NORMALIZE_MODE",
+      "EMBEDDING_POOLING_MODE",
+      "EMBEDDING_PROVIDER",
+      "EMBEDDING_TIMEOUT_SECONDS",
+      "GENERATION_TIMEOUT_SECONDS",
+      "INGEST_DIR",
+      "LEASE_RENEW_INTERVAL_SECONDS",
+      "LEASE_TTL_SECONDS",
+      "MAX_ATTEMPTS",
+      "POSTGRES_DB",
+      "POSTGRES_PASSWORD",
+      "POSTGRES_USER",
+      "TOP_K",
+      "TURN_LEASE_RENEW_INTERVAL_SECONDS",
+      "TURN_LEASE_TTL_SECONDS"
+    ],
+    "already_set": [],
+    "skipped_lines": 1
+  }
+}
+exit=0

@@ -1,0 +1,194 @@
+$ PYTHONPATH=backend python -m app.cli ask --course DS2026 --question "中序遍历是什么？" --conversation-id 2 --client-request-id gate2-q1-final   # same conversation + same request id => replay
+{
+  "ok": true,
+  "status": "completed",
+  "answer": "中序遍历是二叉树深度优先遍历（DFS）的一种，属于前序、中序、后序遍历中的“中序”，体现“先走到尽头，再回溯继续”的遍历方式 [1]。\n\n它的访问顺序是：先遍历左子树，再访问根节点，最后遍历右子树，即“左子树 -> 根节点 -> 右子树” [1] [5]。\n\n从遍历序列结构来看，中序遍历可以划分为：[左子树 | 根节点 | 右子树]，例如某棵树对应的中序遍历序列为 [9 | 3 | 1 2 7] [3]。\n\n如果是在二叉搜索树中进行中序遍历，会优先遍历下一个最小节点，因此二叉搜索树的中序遍历序列是升序的 [4]。",
+  "sources": [
+    {
+      "id": 1,
+      "source_id": 5,
+      "chunk_id": 171,
+      "document_id": 2,
+      "version": 1,
+      "page_start": 137,
+      "page_end": 138,
+      "source_filename": "data_structures_hello_algo.pdf"
+    },
+    {
+      "id": 3,
+      "source_id": 7,
+      "chunk_id": 292,
+      "document_id": 2,
+      "version": 1,
+      "page_start": 247,
+      "page_end": 248,
+      "source_filename": "data_structures_hello_algo.pdf"
+    },
+    {
+      "id": 4,
+      "source_id": 8,
+      "chunk_id": 185,
+      "document_id": 2,
+      "version": 1,
+      "page_start": 150,
+      "page_end": 151,
+      "source_filename": "data_structures_hello_algo.pdf"
+    },
+    {
+      "id": 5,
+      "source_id": 6,
+      "chunk_id": 172,
+      "document_id": 2,
+      "version": 1,
+      "page_start": 138,
+      "page_end": 139,
+      "source_filename": "data_structures_hello_algo.pdf"
+    }
+  ],
+  "message_id": 4,
+  "conversation_id": 2,
+  "turn_id": 2,
+  "replayed": true,
+  "diagnostics": {
+    "note": "terminal turn replayed; no model calls"
+  }
+}
+exit=0
+
+$ PYTHONPATH=backend python -m app.cli chat-evidence --message 4   # DB readback of the saved answer
+{
+  "ok": true,
+  "message": {
+    "id": 4,
+    "content": "中序遍历是二叉树深度优先遍历（DFS）的一种，属于前序、中序、后序遍历中的“中序”，体现“先走到尽头，再回溯继续”的遍历方式 [1]。\n\n它的访问顺序是：先遍历左子树，再访问根节点，最后遍历右子树，即“左子树 -> 根节点 -> 右子树” [1] [5]。\n\n从遍历序列结构来看，中序遍历可以划分为：[左子树 | 根节点 | 右子树]，例如某棵树对应的中序遍历序列为 [9 | 3 | 1 2 7] [3]。\n\n如果是在二叉搜索树中进行中序遍历，会优先遍历下一个最小节点，因此二叉搜索树的中序遍历序列是升序的 [4]。",
+    "status": "completed",
+    "generation_provider": "openai_compatible",
+    "generation_model": "qwen3.8-flash",
+    "prompt_version": "grounded-v1",
+    "retrieval_snapshot": {
+      "top_k": 5,
+      "candidates": [
+        {
+          "id": 1,
+          "version": 1,
+          "chunk_id": 171,
+          "distance": 0.34040407,
+          "page_end": 138,
+          "page_start": 137,
+          "document_id": 2,
+          "snippet_preview": "问一次，使用𝑂(𝑛) 时间，其中𝑛为节点数量。\n‧ 空间复杂度为𝑂(𝑛) ：在最差情况下，即满二叉树时，遍历到最底层之前，队列中最多同时存在\n(𝑛+ 1)/2 个节点，占用𝑂(𝑛) 空间。\n7.2.2 前序、中序、后序遍历\n相应地，前序、中序和后序遍历都属于深度优先遍历（depth‑first traversal），也",
+          "source_filename": "data_structures_hello_algo.pdf",
+          "document_version_id": 1
+        },
+        {
+          "id": 2,
+          "version": 1,
+          "chunk_id": 170,
+          "distance": 0.35148068,
+          "page_end": 137,
+          "page_start": 136,
+          "document_id": 2,
+          "snippet_preview": "按照从左到右的\n顺序访问节点。\n层序遍历本质上属于广度优先遍历（breadth‑first traversal），也称广度优先搜索（breadth‑first search, BFS），\n它体现了一种“一圈一圈向外扩展”的逐层遍历方式。\n\n第7 章树\nwww.hello‑algo.com\n130\n图7‑9 二叉树的层序",
+          "source_filename": "data_structures_hello_algo.pdf",
+          "document_version_id": 1
+        },
+        {
+          "id": 3,
+          "version": 1,
+          "chunk_id": 292,
+          "distance": 0.35261949,
+          "page_end": 248,
+          "page_start": 247,
+          "document_id": 2,
+          "snippet_preview": "\n中序遍历和前序遍历中与左子树对应的部分。右子树同理。\n‧ 子问题的解可以合并：一旦得到了左子树和右子树（子问题的解），我们就可以将它们链接到根节点上，\n得到原问题的解。\n2. 如何划分子树\n根据以上分析，这道题可以使用分治来求解，但如何通过前序遍历preorder 和中序遍历inorder 来划分左\n子树和右子树呢？",
+          "source_filename": "data_structures_hello_algo.pdf",
+          "document_version_id": 1
+        },
+        {
+          "id": 4,
+          "version": 1,
+          "chunk_id": 185,
+          "distance": 0.36820702,
+          "page_end": 151,
+          "page_start": 150,
+          "document_id": 2,
+          "snippet_preview": "，而二叉搜索树满足“左子节点< 根\n节点< 右子节点”的大小关系。\n这意味着在二叉搜索树中进行中序遍历时，总是会优先遍历下一个最小节点，从而得出一个重要性质：二叉\n搜索树的中序遍历序列是升序的。\n利用中序遍历升序的性质，我们在二叉搜索树中获取有序数据仅需𝑂(𝑛) 时间，无须进行额外的排序操作，\n非常高效。\n\n第7 章树",
+          "source_filename": "data_structures_hello_algo.pdf",
+          "document_version_id": 1
+        },
+        {
+          "id": 5,
+          "version": 1,
+          "chunk_id": 172,
+          "distance": 0.37478411,
+          "page_end": 139,
+          "page_start": 138,
+          "document_id": 2,
+          "snippet_preview": "-> 右子树\nin_order(root=root.left)\nres.append(root.val)\nin_order(root=root.right)\ndef post_order(root: TreeNode | None):\n\"\"\" 后序遍历\"\"\"\nif root is None:\nreturn\n# 访问优先",
+          "source_filename": "data_structures_hello_algo.pdf",
+          "document_version_id": 1
+        }
+      ],
+      "course_scope": "is_current AND status='ready'",
+      "embedding_model": "text-embedding-v4",
+      "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b"
+    },
+    "latency_ms": {
+      "total_ms": 8670.93,
+      "embedding_ms": 676.08,
+      "retrieval_ms": 12.07,
+      "generation_ms": 7973.3,
+      "query_vector_dim": 1024
+    },
+    "turn_id": 2,
+    "question": "中序遍历是什么？",
+    "turn_status": "completed",
+    "sources": [
+      {
+        "id": 5,
+        "citation_index": 1,
+        "chunk_id": 171,
+        "document_version_id": 1,
+        "version_no": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 137,
+        "page_end": 138,
+        "snippet": "问一次，使用𝑂(𝑛) 时间，其中𝑛为节点数量。\n‧ 空间复杂度为𝑂(𝑛) ：在最差情况下，即满二叉树时，遍历到最底层之前，队列中最多同时存在\n(𝑛+ 1)/2 个节点，占用𝑂(𝑛) 空间。\n7.2.2 前序、中序、后序遍历\n相应地，前序、中序和后序遍历都属于深度优先遍历（depth‑first traversal），也称深度优先搜索（depth‑first\nsearch, DFS），它体现了一种“先走到尽头，再回溯继续”的遍历方式。\n图7‑10 展示了对二叉树进行深度优先遍历的工作原理。深度优先遍历就像是绕着整棵二叉树的外围“走”一\n圈，在每个节点都会遇到三个位置，分别对应前序遍历、中序遍历和后序遍历。\n\n第7 章树\nwww.hello‑algo.com\n131\n图7‑10 二叉搜索树的前序、中序、后序遍历\n1. 代码实现\n深度优先搜索通常基于递归实现：\n# ^^= File: binary_tree_dfs.py ^^=\ndef pre_order(root: TreeNode | None):\n\"\"\" 前序遍历\"\"\"\nif root is None:\nreturn\n# 访问优先级：根节点-> 左子树-> 右子树\nres.append(root.val)\npre_order(root=root.left)\npre_order(root=root.right)\ndef in_order(root: TreeNode | None):\n\"\"\" 中序遍历\"\"\"\nif root is None:\nreturn\n# 访问优先级：左子树-> 根节点-> 右子树\nin_order(root=root.left)\nres.append(root.val)\nin_order(root=root.right)\ndef post_order(root: TreeNode | None):\n\"\""
+      },
+      {
+        "id": 7,
+        "citation_index": 3,
+        "chunk_id": 292,
+        "document_version_id": 1,
+        "version_no": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 247,
+        "page_end": 248,
+        "snippet": "\n中序遍历和前序遍历中与左子树对应的部分。右子树同理。\n‧ 子问题的解可以合并：一旦得到了左子树和右子树（子问题的解），我们就可以将它们链接到根节点上，\n得到原问题的解。\n2. 如何划分子树\n根据以上分析，这道题可以使用分治来求解，但如何通过前序遍历preorder 和中序遍历inorder 来划分左\n子树和右子树呢？\n根据定义，preorder 和inorder 都可以划分为三个部分。\n‧ 前序遍历：[ 根节点| 左子树| 右子树] ，例如图12‑5 的树对应[ 3 | 9 | 2 1 7 ] 。\n\n第12 章分治\nwww.hello‑algo.com\n241\n‧ 中序遍历：[ 左子树| 根节点｜右子树] ，例如图12‑5 的树对应[ 9 | 3 | 1 2 7 ] 。\n以上图数据为例，我们可以通过图12‑6 所示的步骤得到划分结果。\n1. 前序遍历的首元素3 是根节点的值。\n2. 查找根节点3 在inorder 中的索引，利用该索引可将inorder 划分为[ 9 | 3 ｜1 2 7 ] 。\n3. 根据inorder 的划分结果，易得左子树和右子树的节点数量分别为1 和3 ，从而可将preorder 划分\n为[ 3 | 9 | 2 1 7 ] 。\n图12‑6 在前序遍历和中序遍历中划分子树\n3. 基于变量描述子树区间\n根据以上划分方法，我们已经得到根节点、左子树、右子树在preorder 和inorder 中的索引区间。而为了\n描述这些索引区间，我们需要借助几个指针变量。\n‧ 将当前树的根节点在preorder 中的索引记为𝑖。\n‧ 将当前树的根节点在inorder 中的索引记为𝑚。\n‧ 将当前树在inorder 中的索引区间记为[𝑙, 𝑟] 。\n如表12‑1 所示，通过以上变量即可表示根节点在preorder 中的索引，以及子树在inorder 中的索引区\n间。\n表"
+      },
+      {
+        "id": 8,
+        "citation_index": 4,
+        "chunk_id": 185,
+        "document_version_id": 1,
+        "version_no": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 150,
+        "page_end": 151,
+        "snippet": "，而二叉搜索树满足“左子节点< 根\n节点< 右子节点”的大小关系。\n这意味着在二叉搜索树中进行中序遍历时，总是会优先遍历下一个最小节点，从而得出一个重要性质：二叉\n搜索树的中序遍历序列是升序的。\n利用中序遍历升序的性质，我们在二叉搜索树中获取有序数据仅需𝑂(𝑛) 时间，无须进行额外的排序操作，\n非常高效。\n\n第7 章树\nwww.hello‑algo.com\n144\n图7‑22 二叉搜索树的中序遍历序列\n7.4.2 二叉搜索树的效率\n给定一组数据，我们考虑使用数组或二叉搜索树存储。观察表7‑2 ，二叉搜索树的各项操作的时间复杂度都\n是对数阶，具有稳定且高效的性能。只有在高频添加、低频查找删除数据的场景下，数组比二叉搜索树的效\n率更高。\n表7‑2 数组与搜索树的效率对比\n无序数组\n二叉搜索树\n查找元素\n𝑂(𝑛)\n𝑂(log 𝑛)\n插入元素\n𝑂(1)\n𝑂(log 𝑛)\n删除元素\n𝑂(𝑛)\n𝑂(log 𝑛)\n在理想情况下，二叉搜索树是“平衡”的，这样就可以在log 𝑛轮循环内查找任意节点。\n然而，如果我们在二叉搜索树中不断地插入和删除节点，可能导致二叉树退化为图7‑23 所示的链表，这时各\n种操作的时间复杂度也会退化为𝑂(𝑛) 。\n图7‑23 二叉搜索树退化\n7.4.3 二叉搜索树常见应用\n‧ 用作系统中的多级索引，实现高效的查找、插入、删除操作。\n‧ 作为某些搜索算法的底层数据结构。\n‧ 用于存储数据流，以保持其有序状态。\n\n"
+      },
+      {
+        "id": 6,
+        "citation_index": 5,
+        "chunk_id": 172,
+        "document_version_id": 1,
+        "version_no": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 138,
+        "page_end": 139,
+        "snippet": "-> 右子树\nin_order(root=root.left)\nres.append(root.val)\nin_order(root=root.right)\ndef post_order(root: TreeNode | None):\n\"\"\" 后序遍历\"\"\"\nif root is None:\nreturn\n# 访问优先级：左子树-> 右子树-> 根节点\npost_order(root=root.left)\npost_order(root=root.right)\nres.append(root.val)\n\n第7 章树\nwww.hello‑algo.com\n132\nTip\n深度优先搜索也可以基于迭代实现，有兴趣的读者可以自行研究。\n图7‑11 展示了前序遍历二叉树的递归过程，其可分为“递”和“归”两个逆向的部分。\n1.“递”表示开启新方法，程序在此过程中访问下一个节点。\n2.“归”表示函数返回，代表当前节点已经访问完毕。\n\n"
+      }
+    ]
+  }
+}
+exit=0

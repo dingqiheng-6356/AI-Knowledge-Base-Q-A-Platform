@@ -1,0 +1,381 @@
+$ PYTHONPATH=backend python -m app.cli evidence --version 1   # real .env, no shell overrides
+{
+  "ok": true,
+  "code": "OK",
+  "chunk": {
+    "chunk_id": 1,
+    "chunk_index": 0,
+    "page_start": 2,
+    "page_end": 3,
+    "content_sha256": "60975621510aa8626fc918e1560820612b78dc53e407831efe34f396eceb00fe",
+    "content_preview": "Hello 算法\nPython 语言版\n作者：靳宇栋（@krahets）\n代码审阅：靳宇栋（@krahets）\nRelease 1.3.0\n2026‑01‑01\n\n序\n两年前，我在力扣上分享了“剑指Offer”系列题解，受到了许多读者的鼓励",
+    "measured_dim": 1024,
+    "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b"
+  },
+  "chunking": {
+    "chunker_version": "para-char-v1",
+    "chunk_size": 800,
+    "chunk_overlap": 120
+  },
+  "version": {
+    "version_id": 1,
+    "version_no": 1,
+    "status": "ready",
+    "is_current": true,
+    "embedding_dim": 1024,
+    "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+    "provider": "openai_compatible",
+    "model": "text-embedding-v4",
+    "model_version": "text-embedding-v4",
+    "source_filename": "data_structures_hello_algo.pdf",
+    "storage_path": "D:\\AI Knowledge Base Q&A Platform\\data\\storage\\1\\2\\v1\\7a1bb221fe4e.pdf"
+  },
+  "processing_report": {
+    "batches": [
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 7316.18,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 7445.11,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 7570.75,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 7980.23,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 8604.37,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 7533.12,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 7733.38,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 6985.22,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 1938.16,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 7868.68,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 7681.69,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 7716.25,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 7416.4,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 4792.87,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 7581.01,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 7350.64,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 5487.38,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 2722.5,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 7433.33,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 5169.06,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 7643.57,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 17232.35,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 3077.95,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 3745.38,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 3440.18,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 3672.42,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 3251.29,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 3489.29,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 9981.54,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 6404.3,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 3470.09,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 4204.29,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 3951.67,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 5069.39,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 3332.12,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 3530.62,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 1600.47,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 5888.01,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 10,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 3229.43,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      },
+      {
+        "size": 9,
+        "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+        "latency_ms": 3434.79,
+        "measured_dim": 1024,
+        "observed_model": "text-embedding-v4",
+        "model_identity_verified": true
+      }
+    ],
+    "snapshot": {
+      "chunk_size": 800,
+      "version_id": 1,
+      "version_no": 1,
+      "document_id": 2,
+      "storage_path": "D:\\AI Knowledge Base Q&A Platform\\data\\storage\\1\\2\\v1\\7a1bb221fe4e.pdf",
+      "chunk_overlap": 120,
+      "embedding_dim": 1024,
+      "chunker_version": "para-char-v1",
+      "embedding_model": "text-embedding-v4",
+      "embedding_provider": "openai_compatible",
+      "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+      "embedding_base_url_id": "aliyun-bailian-beijing",
+      "embedding_model_version": "text-embedding-v4"
+    },
+    "version_id": 1,
+    "chunk_count": 399,
+    "verification": {
+      "chunks": 399,
+      "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+      "measured_dim": 1024
+    },
+    "source_filename": "7a1bb221fe4e.pdf"
+  }
+}
+exit=0

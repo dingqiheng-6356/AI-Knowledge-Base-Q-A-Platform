@@ -1,0 +1,3386 @@
+{
+  "per_question": [
+    {
+      "id": "B01",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "什么是算法？教材给出的算法有哪些特性？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 398,
+      "conversation_id": 160,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        3,
+        27,
+        25,
+        2,
+        43,
+        15,
+        16,
+        24
+      ],
+      "gold_chunk_ids": [
+        27
+      ],
+      "point_hits": [
+        {
+          "id": "B01-1",
+          "text": "算法是在有限时间内解决特定问题的一组指令或操作步骤",
+          "hit": true
+        },
+        {
+          "id": "B01-2",
+          "text": "问题明确，包含清晰的输入和输出定义",
+          "hit": true
+        },
+        {
+          "id": "B01-3",
+          "text": "具有可行性，能在有限步骤、时间和内存空间下完成",
+          "hit": true
+        },
+        {
+          "id": "B01-4",
+          "text": "相同输入和运行条件下输出始终相同",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 1,
+      "latency": {
+        "total_ms": 5299.73,
+        "embedding_ms": 219.06,
+        "retrieval_ms": 60.12,
+        "generation_ms": 4975.75,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 5323.75,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "B02",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "什么是数据结构？它的设计目标有哪些？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 400,
+      "conversation_id": 161,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        28,
+        65,
+        66,
+        29,
+        93,
+        67,
+        213,
+        106
+      ],
+      "gold_chunk_ids": [
+        27,
+        28
+      ],
+      "point_hits": [
+        {
+          "id": "B02-1",
+          "text": "组织和存储数据的方式",
+          "hit": true
+        },
+        {
+          "id": "B02-2",
+          "text": "涵盖数据内容、数据之间关系和数据操作方法",
+          "hit": true
+        },
+        {
+          "id": "B02-3",
+          "text": "空间占用尽量少，节省内存",
+          "hit": true
+        },
+        {
+          "id": "B02-4",
+          "text": "数据操作尽可能快速，含访问、添加、删除、更新",
+          "hit": true
+        },
+        {
+          "id": "B02-5",
+          "text": "提供简洁的数据表示和逻辑信息",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 1,
+      "latency": {
+        "total_ms": 5511.05,
+        "embedding_ms": 418.74,
+        "retrieval_ms": 54.91,
+        "generation_ms": 4992.54,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 5542.18,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "B03",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "评估算法效率主要有哪两种方法？实际测试有什么局限？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 402,
+      "conversation_id": 162,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        32,
+        62,
+        31,
+        43,
+        44,
+        42,
+        64,
+        61
+      ],
+      "gold_chunk_ids": [
+        31,
+        32
+      ],
+      "point_hits": [
+        {
+          "id": "B03-1",
+          "text": "两种方法：实际测试与理论估算",
+          "hit": true
+        },
+        {
+          "id": "B03-2",
+          "text": "实际测试难以排除测试环境（硬件）干扰",
+          "hit": true
+        },
+        {
+          "id": "B03-3",
+          "text": "完整测试耗费大量计算资源/不同数据规模结果不同",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 3,
+      "latency": {
+        "total_ms": 6245.75,
+        "embedding_ms": 222.11,
+        "retrieval_ms": 54.98,
+        "generation_ms": 5920.5,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 6321.51,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "B04",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "渐近复杂度分析关注什么？它为什么能克服实际测试的弊端？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 404,
+      "conversation_id": 163,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        32,
+        62,
+        43,
+        44,
+        31,
+        33,
+        45,
+        64
+      ],
+      "gold_chunk_ids": [
+        32
+      ],
+      "point_hits": [
+        {
+          "id": "B04-1",
+          "text": "体现时间和空间资源与输入数据规模之间的关系",
+          "hit": true
+        },
+        {
+          "id": "B04-2",
+          "text": "关注增长趋势而非运行时间或占用空间的具体值",
+          "hit": true
+        },
+        {
+          "id": "B04-3",
+          "text": "无需实际运行代码、独立于测试环境",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 7,
+      "latency": {
+        "total_ms": 19884.58,
+        "embedding_ms": 247.33,
+        "retrieval_ms": 55.93,
+        "generation_ms": 19530.37,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 19963.38,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "B05",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "大 O 记号表示什么？推算时间复杂度分哪两步？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 406,
+      "conversation_id": 164,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        45,
+        44,
+        47,
+        55,
+        51,
+        46,
+        48,
+        53
+      ],
+      "gold_chunk_ids": [
+        45
+      ],
+      "point_hits": [
+        {
+          "id": "B05-1",
+          "text": "大 O 记号表示函数 T(n) 的渐近上界",
+          "hit": true
+        },
+        {
+          "id": "B05-2",
+          "text": "第一步统计操作数量 T(n)",
+          "hit": true
+        },
+        {
+          "id": "B05-3",
+          "text": "第二步判断渐近上界",
+          "hit": true
+        },
+        {
+          "id": "B05-4",
+          "text": "忽略 T(n) 中的常数系数与常数项/低阶项",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 3,
+      "latency": {
+        "total_ms": 12128.79,
+        "embedding_ms": 222.16,
+        "retrieval_ms": 51.05,
+        "generation_ms": 11810.48,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 12202.68,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "B06",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "常见的时间复杂度类型按从低到高如何排列？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 408,
+      "conversation_id": 165,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        47,
+        52,
+        48,
+        51,
+        49,
+        258,
+        44,
+        46
+      ],
+      "gold_chunk_ids": [
+        47
+      ],
+      "point_hits": [
+        {
+          "id": "B06-1",
+          "text": "从低到高：常数阶、对数阶、线性阶、线性对数阶、平方阶、指数阶、阶乘阶",
+          "hit": true
+        },
+        {
+          "id": "B06-2",
+          "text": "包含 O(n log n) 线性对数阶",
+          "hit": true
+        },
+        {
+          "id": "B06-3",
+          "text": "包含 O(2^n) 指数阶与 O(n!) 阶乘阶",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 1,
+      "latency": {
+        "total_ms": 4662.74,
+        "embedding_ms": 212.61,
+        "retrieval_ms": 52.19,
+        "generation_ms": 4351.01,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 4686.58,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "B07",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "空间复杂度衡量什么？算法运行中的相关空间分哪几类？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 410,
+      "conversation_id": 166,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        56,
+        62,
+        63,
+        64,
+        55,
+        57,
+        32,
+        59
+      ],
+      "gold_chunk_ids": [
+        55
+      ],
+      "point_hits": [
+        {
+          "id": "B07-1",
+          "text": "衡量占用内存空间随数据量变大时的增长趋势",
+          "hit": true
+        },
+        {
+          "id": "B07-2",
+          "text": "输入空间、暂存空间、输出空间三类",
+          "hit": true
+        },
+        {
+          "id": "B07-3",
+          "text": "统计范围一般是暂存空间加输出空间（输入空间通常不计）",
+          "hit": true
+        },
+        {
+          "id": "B07-4",
+          "text": "暂存空间含暂存数据、栈帧空间、指令空间",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 4,
+      "latency": {
+        "total_ms": 9390.98,
+        "embedding_ms": 271.56,
+        "retrieval_ms": 54.9,
+        "generation_ms": 9015.27,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 9459.94,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "B08",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "数据结构按逻辑结构和物理结构分别怎么分类？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 412,
+      "conversation_id": 167,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        65,
+        66,
+        67,
+        93,
+        28,
+        29,
+        214,
+        169
+      ],
+      "gold_chunk_ids": [
+        65
+      ],
+      "point_hits": [
+        {
+          "id": "B08-1",
+          "text": "逻辑结构分线性与非线性",
+          "hit": true
+        },
+        {
+          "id": "B08-2",
+          "text": "线性结构：数组、链表、栈、队列、哈希表",
+          "hit": true
+        },
+        {
+          "id": "B08-3",
+          "text": "非线性结构：树、堆、图（可再分树形/网状）",
+          "hit": true
+        },
+        {
+          "id": "B08-4",
+          "text": "物理结构分连续与分散",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 3,
+      "latency": {
+        "total_ms": 10485.01,
+        "embedding_ms": 338.61,
+        "retrieval_ms": 53.1,
+        "generation_ms": 10049.95,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 10562.43,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "B09",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "数组为什么能高效访问元素？插入和删除有什么缺点？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 414,
+      "conversation_id": 168,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        92,
+        108,
+        90,
+        109,
+        88,
+        110,
+        106,
+        107
+      ],
+      "gold_chunk_ids": [
+        88,
+        90
+      ],
+      "point_hits": [
+        {
+          "id": "B09-1",
+          "text": "元素存储在连续内存空间，索引本质是地址偏移量",
+          "hit": true
+        },
+        {
+          "id": "B09-2",
+          "text": "O(1) 时间随机访问任意元素",
+          "hit": true
+        },
+        {
+          "id": "B09-3",
+          "text": "插入删除需搬移元素，平均 O(n)",
+          "hit": true
+        },
+        {
+          "id": "B09-4",
+          "text": "长度不可变导致插入丢失元素/内存浪费",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 7,
+      "latency": {
+        "total_ms": 18034.93,
+        "embedding_ms": 541.35,
+        "retrieval_ms": 52.92,
+        "generation_ms": 17394.16,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 18103.88,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "B10",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "链表访问节点与插入删除节点的效率如何？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 416,
+      "conversation_id": 169,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        95,
+        110,
+        108,
+        109,
+        96,
+        111,
+        107,
+        94
+      ],
+      "gold_chunk_ids": [
+        96
+      ],
+      "point_hits": [
+        {
+          "id": "B10-1",
+          "text": "访问需从头节点逐个遍历，时间复杂度 O(n)",
+          "hit": true
+        },
+        {
+          "id": "B10-2",
+          "text": "插入/删除只需改变节点引用（指针），O(1)",
+          "hit": true
+        },
+        {
+          "id": "B10-3",
+          "text": "节点分散存储，可灵活扩展",
+          "hit": false
+        }
+      ],
+      "point_coverage": 0.6667,
+      "fully_covered": false,
+      "refusal_ok": null,
+      "sources_count": 7,
+      "latency": {
+        "total_ms": 17810.12,
+        "embedding_ms": 276.22,
+        "retrieval_ms": 52.06,
+        "generation_ms": 17438.12,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 17886.64,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "incomplete_key_points"
+      ]
+    },
+    {
+      "id": "B11",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "栈遵循什么原则？有哪些常用操作及时间复杂度？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 418,
+      "conversation_id": 170,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        114,
+        115,
+        119,
+        118,
+        108,
+        135,
+        110,
+        213
+      ],
+      "gold_chunk_ids": [
+        114
+      ],
+      "point_hits": [
+        {
+          "id": "B11-1",
+          "text": "先入后出（后进先出）的线性数据结构",
+          "hit": true
+        },
+        {
+          "id": "B11-2",
+          "text": "栈顶/栈底，入栈/出栈",
+          "hit": true
+        },
+        {
+          "id": "B11-3",
+          "text": "push/pop/peek 均为 O(1)",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 4,
+      "latency": {
+        "total_ms": 6498.05,
+        "embedding_ms": 232.68,
+        "retrieval_ms": 53.76,
+        "generation_ms": 6163.04,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 6529.68,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "B12",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "队列遵循什么原则？队首队尾与入队出队是怎么回事？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 420,
+      "conversation_id": 171,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        120,
+        126,
+        125,
+        122,
+        114,
+        135,
+        123,
+        121
+      ],
+      "gold_chunk_ids": [
+        119,
+        120
+      ],
+      "point_hits": [
+        {
+          "id": "B12-1",
+          "text": "先入先出（先进先出）",
+          "hit": true
+        },
+        {
+          "id": "B12-2",
+          "text": "头部为队首、尾部为队尾",
+          "hit": true
+        },
+        {
+          "id": "B12-3",
+          "text": "加入队尾为入队、删除队首为出队",
+          "hit": true
+        },
+        {
+          "id": "B12-4",
+          "text": "push/pop/peek 均为 O(1)",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 5,
+      "latency": {
+        "total_ms": 12551.17,
+        "embedding_ms": 224.23,
+        "retrieval_ms": 51.91,
+        "generation_ms": 12232.83,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 12617.91,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "B13",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "哈希表是什么？它的增删查改效率如何？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 422,
+      "conversation_id": 172,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        163,
+        162,
+        164,
+        137,
+        143,
+        136,
+        154,
+        155
+      ],
+      "gold_chunk_ids": [
+        136,
+        137
+      ],
+      "point_hits": [
+        {
+          "id": "B13-1",
+          "text": "建立键 key 与值 value 之间的映射",
+          "hit": true
+        },
+        {
+          "id": "B13-2",
+          "text": "输入 key 可在 O(1) 时间获取 value",
+          "hit": true
+        },
+        {
+          "id": "B13-3",
+          "text": "增删查改时间复杂度都是 O(1)",
+          "hit": true
+        },
+        {
+          "id": "B13-4",
+          "text": "桶与哈希函数（hash(key) % capacity）",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 6,
+      "latency": {
+        "total_ms": 24464.67,
+        "embedding_ms": 225.4,
+        "retrieval_ms": 51.94,
+        "generation_ms": 24145.2,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 24549.37,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "B14",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "什么是哈希冲突？资料里提到哪些缓解或处理办法？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 424,
+      "conversation_id": 173,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        142,
+        143,
+        163,
+        162,
+        159,
+        154,
+        155,
+        164
+      ],
+      "gold_chunk_ids": [
+        141,
+        142
+      ],
+      "point_hits": [
+        {
+          "id": "B14-1",
+          "text": "多个输入对应同一输出（多个 key 映射到同一桶）",
+          "hit": true
+        },
+        {
+          "id": "B14-2",
+          "text": "扩容可减少冲突但需搬运并重新计算位置",
+          "hit": true
+        },
+        {
+          "id": "B14-3",
+          "text": "负载因子衡量冲突严重程度并作为扩容触发条件",
+          "hit": true
+        },
+        {
+          "id": "B14-4",
+          "text": "结构改良：链式地址与开放寻址",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 6,
+      "latency": {
+        "total_ms": 34374.28,
+        "embedding_ms": 245.19,
+        "retrieval_ms": 51.12,
+        "generation_ms": 34023.1,
+        "lease_renewals": 11,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 34444.99,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "B15",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "二叉树节点包含什么？有哪些常见术语？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 426,
+      "conversation_id": 174,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        166,
+        165,
+        197,
+        167,
+        168,
+        169,
+        179,
+        185
+      ],
+      "gold_chunk_ids": [
+        165
+      ],
+      "point_hits": [
+        {
+          "id": "B15-1",
+          "text": "非线性数据结构，体现一分为二的分治逻辑",
+          "hit": false
+        },
+        {
+          "id": "B15-2",
+          "text": "节点包含值、左子节点引用、右子节点引用",
+          "hit": true
+        },
+        {
+          "id": "B15-3",
+          "text": "术语含根节点、叶节点、边、层、度、高度、深度",
+          "hit": true
+        }
+      ],
+      "point_coverage": 0.6667,
+      "fully_covered": false,
+      "refusal_ok": null,
+      "sources_count": 3,
+      "latency": {
+        "total_ms": 7844.99,
+        "embedding_ms": 230.07,
+        "retrieval_ms": 52.05,
+        "generation_ms": 7515.04,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 7918.22,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "incomplete_key_points"
+      ]
+    },
+    {
+      "id": "B16",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "前序、中序、后序遍历的共同点是什么？复杂度如何？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 428,
+      "conversation_id": 175,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        171,
+        170,
+        169,
+        292,
+        185,
+        300,
+        230,
+        198
+      ],
+      "gold_chunk_ids": [
+        171
+      ],
+      "point_hits": [
+        {
+          "id": "B16-1",
+          "text": "都属于深度优先遍历/DFS",
+          "hit": true
+        },
+        {
+          "id": "B16-2",
+          "text": "通常基于递归实现，先走到尽头再回溯",
+          "hit": true
+        },
+        {
+          "id": "B16-3",
+          "text": "时间复杂度 O(n)，所有节点访问一次",
+          "hit": true
+        },
+        {
+          "id": "B16-4",
+          "text": "最差空间复杂度 O(n)（树退化为链表时递归深度 n）",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 4,
+      "latency": {
+        "total_ms": 26393.7,
+        "embedding_ms": 298.92,
+        "retrieval_ms": 55.69,
+        "generation_ms": 25996.7,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 26464.17,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "B17",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "二叉搜索树必须满足什么条件？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 430,
+      "conversation_id": 176,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        179,
+        185,
+        178,
+        181,
+        168,
+        197,
+        182,
+        250
+      ],
+      "gold_chunk_ids": [
+        178,
+        179
+      ],
+      "point_hits": [
+        {
+          "id": "B17-1",
+          "text": "左子树所有节点值 < 根节点值 < 右子树所有节点值",
+          "hit": true
+        },
+        {
+          "id": "B17-2",
+          "text": "任意节点的左右子树也是二叉搜索树（递归满足）",
+          "hit": false
+        },
+        {
+          "id": "B17-3",
+          "text": "查找与二分查找原理一致，平衡时 O(log n)",
+          "hit": false
+        }
+      ],
+      "point_coverage": 0.3333,
+      "fully_covered": false,
+      "refusal_ok": null,
+      "sources_count": 3,
+      "latency": {
+        "total_ms": 5026.99,
+        "embedding_ms": 211.51,
+        "retrieval_ms": 53.98,
+        "generation_ms": 4719.39,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 5046.98,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "incomplete_key_points"
+      ]
+    },
+    {
+      "id": "B18",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "堆是什么？小顶堆和大顶堆有什么区别？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 432,
+      "conversation_id": 177,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        213,
+        201,
+        200,
+        207,
+        212,
+        206,
+        205,
+        208
+      ],
+      "gold_chunk_ids": [
+        200
+      ],
+      "point_hits": [
+        {
+          "id": "B18-1",
+          "text": "堆是满足特定条件的完全二叉树",
+          "hit": true
+        },
+        {
+          "id": "B18-2",
+          "text": "小顶堆：任意节点值 ≤ 子节点值；大顶堆：≥",
+          "hit": true
+        },
+        {
+          "id": "B18-3",
+          "text": "堆顶元素是最大（大顶堆）或最小（小顶堆）值",
+          "hit": true
+        },
+        {
+          "id": "B18-4",
+          "text": "通常用数组存储，索引映射父/子节点",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 3,
+      "latency": {
+        "total_ms": 8086.84,
+        "embedding_ms": 214.93,
+        "retrieval_ms": 55.05,
+        "generation_ms": 7775.84,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 8105.48,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "B19",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "二分查找的前提是什么？时间和空间复杂度如何？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 434,
+      "conversation_id": 178,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        236,
+        289,
+        250,
+        248,
+        233,
+        185,
+        61,
+        237
+      ],
+      "gold_chunk_ids": [
+        233,
+        236
+      ],
+      "point_hits": [
+        {
+          "id": "B19-1",
+          "text": "基于分治策略，利用数据有序性每轮缩小一半搜索范围",
+          "hit": true
+        },
+        {
+          "id": "B19-2",
+          "text": "仅适用于有序数据（且仅适用于数组）",
+          "hit": true
+        },
+        {
+          "id": "B19-3",
+          "text": "时间复杂度 O(log n)",
+          "hit": true
+        },
+        {
+          "id": "B19-4",
+          "text": "空间复杂度 O(1)，指针使用常数空间",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 5,
+      "latency": {
+        "total_ms": 18871.64,
+        "embedding_ms": 197.53,
+        "retrieval_ms": 53.27,
+        "generation_ms": 18580.17,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 18936.52,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "B20",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "冒泡排序的基本流程是什么？有哪些算法特性？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 436,
+      "conversation_id": 179,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        254,
+        256,
+        271,
+        253,
+        255,
+        257,
+        259,
+        281
+      ],
+      "gold_chunk_ids": [
+        254
+      ],
+      "point_hits": [
+        {
+          "id": "B20-1",
+          "text": "连续比较与交换相邻元素，左 > 右则交换",
+          "hit": true
+        },
+        {
+          "id": "B20-2",
+          "text": "每轮把最大元素移到最右端，共 n-1 轮",
+          "hit": true
+        },
+        {
+          "id": "B20-3",
+          "text": "时间复杂度 O(n^2)、自适应、稳定排序",
+          "hit": true
+        },
+        {
+          "id": "B20-4",
+          "text": "标志位优化可使最佳时间复杂度到 O(n)",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 4,
+      "latency": {
+        "total_ms": 17307.19,
+        "embedding_ms": 242.66,
+        "retrieval_ms": 50.99,
+        "generation_ms": 16975.01,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 17371.04,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "C01",
+      "type": "概念比较",
+      "answerable": true,
+      "question": "数组和链表在存储方式、访问与增删效率上有什么差别？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 438,
+      "conversation_id": 180,
+      "hit_at_5": false,
+      "hit_at_full_k": true,
+      "page_hit_at_5": false,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        109,
+        108,
+        110,
+        93,
+        107,
+        106,
+        95,
+        97
+      ],
+      "gold_chunk_ids": [
+        97
+      ],
+      "point_hits": [
+        {
+          "id": "C01-1",
+          "text": "数组连续内存空间，链表分散内存空间",
+          "hit": true
+        },
+        {
+          "id": "C01-2",
+          "text": "访问：数组 O(1)，链表 O(n)",
+          "hit": true
+        },
+        {
+          "id": "C01-3",
+          "text": "添加/删除：数组 O(n)，链表 O(1)",
+          "hit": true
+        },
+        {
+          "id": "C01-4",
+          "text": "数组长度不可变，链表可灵活扩展",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 7,
+      "latency": {
+        "total_ms": 17248.06,
+        "embedding_ms": 202.91,
+        "retrieval_ms": 51.03,
+        "generation_ms": 16949.15,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 17318.33,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "retrieval_miss"
+      ]
+    },
+    {
+      "id": "C02",
+      "type": "概念比较",
+      "answerable": true,
+      "question": "栈和队列在逻辑规则与操作位置上有什么区别？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 440,
+      "conversation_id": 181,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        114,
+        135,
+        119,
+        120,
+        126,
+        115,
+        110,
+        213
+      ],
+      "gold_chunk_ids": [
+        114,
+        120
+      ],
+      "point_hits": [
+        {
+          "id": "C02-1",
+          "text": "栈先入后出，队列先入先出",
+          "hit": true
+        },
+        {
+          "id": "C02-2",
+          "text": "栈只在栈顶入栈/出栈",
+          "hit": true
+        },
+        {
+          "id": "C02-3",
+          "text": "队列在队尾入队、队首出队",
+          "hit": true
+        },
+        {
+          "id": "C02-4",
+          "text": "两者操作均为 O(1)",
+          "hit": false
+        }
+      ],
+      "point_coverage": 0.75,
+      "fully_covered": false,
+      "refusal_ok": null,
+      "sources_count": 6,
+      "latency": {
+        "total_ms": 19842.26,
+        "embedding_ms": 205.85,
+        "retrieval_ms": 55.88,
+        "generation_ms": 19540.23,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 19908.61,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "incomplete_key_points"
+      ]
+    },
+    {
+      "id": "C03",
+      "type": "概念比较",
+      "answerable": true,
+      "question": "时间复杂度和空间复杂度有什么区别？两者如何权衡？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 442,
+      "conversation_id": 182,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        62,
+        64,
+        61,
+        63,
+        55,
+        57,
+        32,
+        43
+      ],
+      "gold_chunk_ids": [
+        55,
+        61
+      ],
+      "point_hits": [
+        {
+          "id": "C03-1",
+          "text": "时间复杂度衡量运行时间随数据量增长趋势，空间复杂度衡量内存占用增长趋势",
+          "hit": true
+        },
+        {
+          "id": "C03-2",
+          "text": "以空间换时间 / 以时间换空间",
+          "hit": true
+        },
+        {
+          "id": "C03-3",
+          "text": "多数情况下时间比空间更宝贵，以空间换时间更常用",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 7,
+      "latency": {
+        "total_ms": 22575.4,
+        "embedding_ms": 298.36,
+        "retrieval_ms": 57.93,
+        "generation_ms": 22180.0,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 22651.42,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "C04",
+      "type": "概念比较",
+      "answerable": true,
+      "question": "迭代与递归在实现方式、时间效率和内存使用上如何对比？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 444,
+      "conversation_id": 183,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        40,
+        38,
+        37,
+        41,
+        36,
+        39,
+        33,
+        34
+      ],
+      "gold_chunk_ids": [
+        40
+      ],
+      "point_hits": [
+        {
+          "id": "C04-1",
+          "text": "迭代用循环结构，递归函数调用自身",
+          "hit": true
+        },
+        {
+          "id": "C04-2",
+          "text": "迭代无函数调用开销、效率通常较高",
+          "hit": true
+        },
+        {
+          "id": "C04-3",
+          "text": "迭代固定大小内存，递归累积大量栈帧空间",
+          "hit": true
+        },
+        {
+          "id": "C04-4",
+          "text": "尾递归可优化到与迭代相当的空间效率",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 7,
+      "latency": {
+        "total_ms": 15990.64,
+        "embedding_ms": 195.98,
+        "retrieval_ms": 52.05,
+        "generation_ms": 15694.16,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 16062.63,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "C05",
+      "type": "概念比较",
+      "answerable": true,
+      "question": "冒泡排序和选择排序在稳定性与效率上有什么不同？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 446,
+      "conversation_id": 184,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        254,
+        259,
+        281,
+        282,
+        252,
+        262,
+        253,
+        251
+      ],
+      "gold_chunk_ids": [
+        253,
+        254,
+        256,
+        257
+      ],
+      "point_hits": [
+        {
+          "id": "C05-1",
+          "text": "选择排序非稳定（交换可能改变相等元素相对顺序）",
+          "hit": true
+        },
+        {
+          "id": "C05-2",
+          "text": "冒泡排序稳定且自适应（标志位可提前返回）",
+          "hit": true
+        },
+        {
+          "id": "C05-3",
+          "text": "选择排序任何情况下都是 O(n^2)",
+          "hit": true
+        },
+        {
+          "id": "C05-4",
+          "text": "部分有序数据下插入/冒泡类自适应排序通常优于选择排序",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 6,
+      "latency": {
+        "total_ms": 45897.58,
+        "embedding_ms": 223.82,
+        "retrieval_ms": 51.43,
+        "generation_ms": 45573.77,
+        "lease_renewals": 11,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 45972.35,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "C06",
+      "type": "概念比较",
+      "answerable": true,
+      "question": "快速排序和归并排序在空间复杂度、稳定性上有什么区别？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 448,
+      "conversation_id": 185,
+      "hit_at_5": false,
+      "hit_at_full_k": true,
+      "page_hit_at_5": false,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        262,
+        259,
+        282,
+        281,
+        283,
+        258,
+        268,
+        267
+      ],
+      "gold_chunk_ids": [
+        261,
+        267,
+        268,
+        270,
+        271
+      ],
+      "point_hits": [
+        {
+          "id": "C06-1",
+          "text": "两者平均时间复杂度都是 O(n log n)",
+          "hit": true
+        },
+        {
+          "id": "C06-2",
+          "text": "归并排序需 O(n) 辅助数组、非原地；快排为原地",
+          "hit": true
+        },
+        {
+          "id": "C06-3",
+          "text": "归并排序稳定；快排非稳定",
+          "hit": true
+        },
+        {
+          "id": "C06-4",
+          "text": "归并排序排序链表时空间可优化到 O(1)",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 4,
+      "latency": {
+        "total_ms": 46196.65,
+        "embedding_ms": 200.6,
+        "retrieval_ms": 54.18,
+        "generation_ms": 45893.16,
+        "lease_renewals": 11,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 46270.92,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "retrieval_miss"
+      ]
+    },
+    {
+      "id": "C07",
+      "type": "概念比较",
+      "answerable": true,
+      "question": "二叉搜索树与无序数组在查找、插入、删除效率上有什么区别？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 450,
+      "conversation_id": 186,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        185,
+        250,
+        236,
+        249,
+        178,
+        186,
+        197,
+        182
+      ],
+      "gold_chunk_ids": [
+        185
+      ],
+      "point_hits": [
+        {
+          "id": "C07-1",
+          "text": "查找：无序数组 O(n)，二叉搜索树 O(log n)",
+          "hit": true
+        },
+        {
+          "id": "C07-2",
+          "text": "插入：数组 O(1)，二叉搜索树 O(log n)",
+          "hit": true
+        },
+        {
+          "id": "C07-3",
+          "text": "删除：数组 O(n)，二叉搜索树 O(log n)",
+          "hit": true
+        },
+        {
+          "id": "C07-4",
+          "text": "二叉搜索树退化为链表时操作劣化到 O(n)",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 3,
+      "latency": {
+        "total_ms": 11073.04,
+        "embedding_ms": 198.14,
+        "retrieval_ms": 53.78,
+        "generation_ms": 10768.14,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 11145.85,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "C08",
+      "type": "概念比较",
+      "answerable": true,
+      "question": "链式地址与开放寻址分别怎么处理哈希冲突？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 452,
+      "conversation_id": 187,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        147,
+        154,
+        143,
+        153,
+        164,
+        162,
+        149,
+        163
+      ],
+      "gold_chunk_ids": [
+        143,
+        147
+      ],
+      "point_hits": [
+        {
+          "id": "C08-1",
+          "text": "链式地址把冲突元素放到同一个桶的链表中",
+          "hit": true
+        },
+        {
+          "id": "C08-2",
+          "text": "开放寻址不引入额外结构，通过多次探测（线性/平方/多次哈希）",
+          "hit": true
+        },
+        {
+          "id": "C08-3",
+          "text": "开放寻址不能直接删除，需要懒删除 TOMBSTONE 标记",
+          "hit": true
+        },
+        {
+          "id": "C08-4",
+          "text": "链表很长时可转 AVL 树或红黑树把查询优化到 O(log n)",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 6,
+      "latency": {
+        "total_ms": 120236.03,
+        "embedding_ms": 244.01,
+        "retrieval_ms": 51.13,
+        "generation_ms": 119897.7,
+        "lease_renewals": 14,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 120329.0,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "C09",
+      "type": "概念比较",
+      "answerable": true,
+      "question": "邻接矩阵和邻接表在时间与空间效率上如何取舍？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 454,
+      "conversation_id": 188,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        217,
+        225,
+        231,
+        218,
+        224,
+        216,
+        222,
+        221
+      ],
+      "gold_chunk_ids": [
+        224,
+        225
+      ],
+      "point_hits": [
+        {
+          "id": "C09-1",
+          "text": "邻接矩阵边操作 O(1)，但空间 O(n^2)",
+          "hit": true
+        },
+        {
+          "id": "C09-2",
+          "text": "邻接表只存实际存在的边，空间 O(n+m) 更省",
+          "hit": true
+        },
+        {
+          "id": "C09-3",
+          "text": "邻接表查边需遍历链表，时间效率不如矩阵",
+          "hit": true
+        },
+        {
+          "id": "C09-4",
+          "text": "矩阵是以空间换时间，邻接表是以时间换空间",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 6,
+      "latency": {
+        "total_ms": 36430.52,
+        "embedding_ms": 195.0,
+        "retrieval_ms": 60.69,
+        "generation_ms": 36134.3,
+        "lease_renewals": 11,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 36505.13,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "C10",
+      "type": "概念比较",
+      "answerable": true,
+      "question": "动态规划和贪心在解题思路与适用条件上有什么不同？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 456,
+      "conversation_id": 189,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        376,
+        378,
+        377,
+        341,
+        374,
+        372,
+        342,
+        390
+      ],
+      "gold_chunk_ids": [
+        341,
+        342,
+        389,
+        390
+      ],
+      "point_hits": [
+        {
+          "id": "C10-1",
+          "text": "贪心每个决策阶段取局部最优，期望得到全局最优",
+          "hit": true
+        },
+        {
+          "id": "C10-2",
+          "text": "贪心适用条件：贪心选择性质与最优子结构",
+          "hit": true
+        },
+        {
+          "id": "C10-3",
+          "text": "动态规划要求重叠子问题、最优子结构、无后效性",
+          "hit": true
+        },
+        {
+          "id": "C10-4",
+          "text": "贪心对某些硬币组合不保证最优，DP 通过状态转移构建解",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 8,
+      "latency": {
+        "total_ms": 29171.11,
+        "embedding_ms": 243.89,
+        "retrieval_ms": 55.12,
+        "generation_ms": 28821.62,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 29241.15,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "X01",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "question": "复杂度章节里的 O(n log n) 线性对数阶，在排序章节对应哪些算法？为什么？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 458,
+      "conversation_id": 190,
+      "hit_at_5": false,
+      "hit_at_full_k": true,
+      "page_hit_at_5": false,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        52,
+        51,
+        258,
+        50,
+        251,
+        47,
+        281,
+        250
+      ],
+      "gold_chunk_ids": [
+        47,
+        286
+      ],
+      "point_hits": [
+        {
+          "id": "X01-1",
+          "text": "线性对数阶 O(n log n) 属于常见时间复杂度之一",
+          "hit": true
+        },
+        {
+          "id": "X01-2",
+          "text": "快速排序、归并排序、堆排序是 O(n log n)",
+          "hit": true
+        },
+        {
+          "id": "X01-3",
+          "text": "它们应用了分治策略，比选择/冒泡/插入更快",
+          "hit": true
+        },
+        {
+          "id": "X01-4",
+          "text": "基于比较的排序理论最优 O(n log n)",
+          "hit": false
+        }
+      ],
+      "point_coverage": 0.75,
+      "fully_covered": false,
+      "refusal_ok": null,
+      "sources_count": 3,
+      "latency": {
+        "total_ms": 13954.96,
+        "embedding_ms": 273.0,
+        "retrieval_ms": 53.96,
+        "generation_ms": 13589.45,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 14022.6,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "retrieval_miss",
+        "incomplete_key_points"
+      ]
+    },
+    {
+      "id": "X02",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "question": "我们这门课期末需要掌握哪些排序算法？归并排序算不算必考？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 460,
+      "conversation_id": 191,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        433,
+        251,
+        259,
+        281,
+        282,
+        283,
+        10,
+        267
+      ],
+      "gold_chunk_ids": [
+        282,
+        433
+      ],
+      "point_hits": [
+        {
+          "id": "X02-1",
+          "text": "需掌握冒泡排序、插入排序、快速排序",
+          "hit": true
+        },
+        {
+          "id": "X02-2",
+          "text": "归并排序属于拓展阅读，不列入本次必考范围",
+          "hit": true
+        },
+        {
+          "id": "X02-3",
+          "text": "资料声明是项目演示资料，不是任课教师发布的真实考试范围",
+          "hit": true
+        },
+        {
+          "id": "X02-4",
+          "text": "教材中归并排序包括划分和合并两个阶段，体现分治",
+          "hit": false
+        }
+      ],
+      "point_coverage": 0.75,
+      "fully_covered": false,
+      "refusal_ok": null,
+      "sources_count": 1,
+      "latency": {
+        "total_ms": 9542.89,
+        "embedding_ms": 230.41,
+        "retrieval_ms": 51.87,
+        "generation_ms": 9213.06,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 9569.96,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "incomplete_key_points"
+      ]
+    },
+    {
+      "id": "X03",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "question": "为什么二叉搜索树用中序遍历就能得到有序序列？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 462,
+      "conversation_id": 192,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        185,
+        171,
+        178,
+        170,
+        184,
+        179,
+        169,
+        173
+      ],
+      "gold_chunk_ids": [
+        171,
+        172,
+        184,
+        185
+      ],
+      "point_hits": [
+        {
+          "id": "X03-1",
+          "text": "中序遍历顺序为左子树→根→右子树",
+          "hit": true
+        },
+        {
+          "id": "X03-2",
+          "text": "二叉搜索树满足左子节点 < 根 < 右子节点",
+          "hit": true
+        },
+        {
+          "id": "X03-3",
+          "text": "中序遍历序列是升序的",
+          "hit": true
+        },
+        {
+          "id": "X03-4",
+          "text": "获取有序数据仅需 O(n)，无须额外排序",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 5,
+      "latency": {
+        "total_ms": 10633.87,
+        "embedding_ms": 203.28,
+        "retrieval_ms": 57.56,
+        "generation_ms": 10321.55,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 10660.74,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "X04",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "question": "递归的调用栈和分治策略之间有什么联系？哪些算法策略用到了这种思维？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 464,
+      "conversation_id": 193,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        40,
+        299,
+        288,
+        286,
+        39,
+        285,
+        289,
+        300
+      ],
+      "gold_chunk_ids": [
+        39,
+        40,
+        285
+      ],
+      "point_hits": [
+        {
+          "id": "X04-1",
+          "text": "递归体现把问题分解为更小子问题的思维范式",
+          "hit": true
+        },
+        {
+          "id": "X04-2",
+          "text": "分治包含分（划分阶段）与治（合并阶段）",
+          "hit": false
+        },
+        {
+          "id": "X04-3",
+          "text": "搜索、排序、回溯、分治、动态规划等应用了该思维",
+          "hit": true
+        },
+        {
+          "id": "X04-4",
+          "text": "递归调用使用栈帧空间，与栈的先入后出机制相关",
+          "hit": true
+        }
+      ],
+      "point_coverage": 0.75,
+      "fully_covered": false,
+      "refusal_ok": null,
+      "sources_count": 7,
+      "latency": {
+        "total_ms": 41536.42,
+        "embedding_ms": 213.21,
+        "retrieval_ms": 55.16,
+        "generation_ms": 41226.86,
+        "lease_renewals": 11,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 41616.06,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "incomplete_key_points"
+      ]
+    },
+    {
+      "id": "X05",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "question": "数组的随机访问能力如何支撑二分查找与用数组表示堆？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 466,
+      "conversation_id": 194,
+      "hit_at_5": false,
+      "hit_at_full_k": false,
+      "page_hit_at_5": false,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        213,
+        92,
+        178,
+        185,
+        236,
+        93,
+        250,
+        289
+      ],
+      "gold_chunk_ids": [
+        88,
+        203,
+        233
+      ],
+      "point_hits": [
+        {
+          "id": "X05-1",
+          "text": "数组连续内存、索引即偏移量，O(1) 访问",
+          "hit": true
+        },
+        {
+          "id": "X05-2",
+          "text": "二分查找依赖有序数组（基于数组实现的数据结构）",
+          "hit": true
+        },
+        {
+          "id": "X05-3",
+          "text": "堆是完全二叉树，适合用数组存储",
+          "hit": true
+        },
+        {
+          "id": "X05-4",
+          "text": "堆用索引映射父子节点：2i+1、2i+2、(i-1)/2",
+          "hit": false
+        }
+      ],
+      "point_coverage": 0.75,
+      "fully_covered": false,
+      "refusal_ok": null,
+      "sources_count": 7,
+      "latency": {
+        "total_ms": 25571.83,
+        "embedding_ms": 237.3,
+        "retrieval_ms": 52.1,
+        "generation_ms": 25230.19,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 25647.16,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "retrieval_miss",
+        "incomplete_key_points"
+      ]
+    },
+    {
+      "id": "X06",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "question": "两数之和问题里哈希表是怎么把时间复杂度降下来的？代价是什么？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 468,
+      "conversation_id": 195,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        163,
+        246,
+        245,
+        155,
+        164,
+        154,
+        162,
+        142
+      ],
+      "gold_chunk_ids": [
+        137,
+        246
+      ],
+      "point_hits": [
+        {
+          "id": "X06-1",
+          "text": "暴力枚举两层循环 O(n^2)",
+          "hit": true
+        },
+        {
+          "id": "X06-2",
+          "text": "用辅助哈希表查 target - nums[i]，单层循环 O(n)",
+          "hit": true
+        },
+        {
+          "id": "X06-3",
+          "text": "代价是额外 O(n) 空间（以空间换时间）",
+          "hit": true
+        },
+        {
+          "id": "X06-4",
+          "text": "哈希表查询 O(1) 是效率来源",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 6,
+      "latency": {
+        "total_ms": 24974.99,
+        "embedding_ms": 272.93,
+        "retrieval_ms": 53.05,
+        "generation_ms": 24597.9,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 25055.9,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "X07",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "question": "堆的入堆/出堆复杂度与堆排序的复杂度是怎么对应起来的？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 470,
+      "conversation_id": 196,
+      "hit_at_5": false,
+      "hit_at_full_k": true,
+      "page_hit_at_5": false,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        213,
+        207,
+        208,
+        205,
+        210,
+        206,
+        212,
+        201
+      ],
+      "gold_chunk_ids": [
+        200,
+        201,
+        270,
+        271
+      ],
+      "point_hits": [
+        {
+          "id": "X07-1",
+          "text": "入堆/出堆 O(log n)，peek O(1)",
+          "hit": true
+        },
+        {
+          "id": "X07-2",
+          "text": "建堆操作可优化至 O(n)",
+          "hit": true
+        },
+        {
+          "id": "X07-3",
+          "text": "堆排序 O(n log n)：提取最大元素循环 n-1 轮",
+          "hit": true
+        },
+        {
+          "id": "X07-4",
+          "text": "堆排序原地 O(1) 空间且非稳定",
+          "hit": false
+        }
+      ],
+      "point_coverage": 0.75,
+      "fully_covered": false,
+      "refusal_ok": null,
+      "sources_count": 8,
+      "latency": {
+        "total_ms": 26931.81,
+        "embedding_ms": 254.99,
+        "retrieval_ms": 53.02,
+        "generation_ms": 26582.55,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 27008.41,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "retrieval_miss",
+        "incomplete_key_points"
+      ]
+    },
+    {
+      "id": "X08",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "question": "排序稳定性在什么情况下是必需的？为什么基数排序要求计数排序稳定？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 472,
+      "conversation_id": 197,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        281,
+        277,
+        282,
+        283,
+        251,
+        280,
+        273,
+        262
+      ],
+      "gold_chunk_ids": [
+        281,
+        282,
+        283
+      ],
+      "point_hits": [
+        {
+          "id": "X08-1",
+          "text": "稳定性指相等元素相对位置不变",
+          "hit": true
+        },
+        {
+          "id": "X08-2",
+          "text": "多级排序（按对象属性排序）需要稳定，否则破坏已有有序性",
+          "hit": true
+        },
+        {
+          "id": "X08-3",
+          "text": "基数排序逐位执行计数排序",
+          "hit": true
+        },
+        {
+          "id": "X08-4",
+          "text": "计数排序稳定则基数排序稳定，否则结果不正确",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 5,
+      "latency": {
+        "total_ms": 24787.05,
+        "embedding_ms": 234.83,
+        "retrieval_ms": 55.22,
+        "generation_ms": 24451.22,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 24858.49,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "X09",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "question": "0-1 背包的状态转移方程与动态规划的解题思路如何对应？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 474,
+      "conversation_id": 198,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        351,
+        350,
+        372,
+        357,
+        355,
+        356,
+        360,
+        359
+      ],
+      "gold_chunk_ids": [
+        341,
+        342,
+        343,
+        350,
+        351,
+        360,
+        367
+      ],
+      "point_hits": [
+        {
+          "id": "X09-1",
+          "text": "dp[i,c] = max(不选物品 i, 选物品 i + val[i-1])",
+          "hit": true
+        },
+        {
+          "id": "X09-2",
+          "text": "状态定义为前 i 个物品、容量 c；不选时容量不变，选时减少 wgt[i-1]",
+          "hit": true
+        },
+        {
+          "id": "X09-3",
+          "text": "边界：无物品或容量为 0 时最大价值为 0",
+          "hit": true
+        },
+        {
+          "id": "X09-4",
+          "text": "对应重叠子问题、最优子结构、无后效性三大特性",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 6,
+      "latency": {
+        "total_ms": 25789.04,
+        "embedding_ms": 251.18,
+        "retrieval_ms": 54.3,
+        "generation_ms": 25439.76,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 25868.54,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [
+        "citation_without_annotated_support"
+      ],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "X10",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "question": "演示复习范围文档怎么定位归并排序，教材里归并排序的空间复杂度和稳定性又是什么？",
+      "status": "completed",
+      "http_status": 200,
+      "message_id": 476,
+      "conversation_id": 199,
+      "hit_at_5": true,
+      "hit_at_full_k": true,
+      "page_hit_at_5": true,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        433,
+        267,
+        268,
+        251,
+        281,
+        282,
+        266,
+        285
+      ],
+      "gold_chunk_ids": [
+        267,
+        268,
+        433
+      ],
+      "point_hits": [
+        {
+          "id": "X10-1",
+          "text": "演示文档：归并排序属于拓展阅读，不列入必考范围",
+          "hit": true
+        },
+        {
+          "id": "X10-2",
+          "text": "教材：归并排序空间 O(n)、非原地，需辅助数组",
+          "hit": true
+        },
+        {
+          "id": "X10-3",
+          "text": "教材：归并排序是稳定排序，合并时相等元素次序不变",
+          "hit": true
+        },
+        {
+          "id": "X10-4",
+          "text": "演示文档明确不是任课教师发布的真实考试范围",
+          "hit": true
+        }
+      ],
+      "point_coverage": 1.0,
+      "fully_covered": true,
+      "refusal_ok": null,
+      "sources_count": 4,
+      "latency": {
+        "total_ms": 20741.71,
+        "embedding_ms": 242.19,
+        "retrieval_ms": 52.97,
+        "generation_ms": 20388.77,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 20823.71,
+      "reason": "answered_with_valid_citations",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "N01",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "任课教师发布的期末考试题型和各题分值分布是什么？",
+      "status": "insufficient_evidence",
+      "http_status": 200,
+      "message_id": 478,
+      "conversation_id": 200,
+      "hit_at_5": null,
+      "hit_at_full_k": null,
+      "page_hit_at_5": null,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        432,
+        431,
+        433,
+        83,
+        292,
+        53,
+        391,
+        380
+      ],
+      "gold_chunk_ids": [],
+      "point_hits": [],
+      "point_coverage": null,
+      "fully_covered": null,
+      "refusal_ok": true,
+      "sources_count": 0,
+      "latency": {
+        "total_ms": 5105.83,
+        "embedding_ms": 217.51,
+        "retrieval_ms": 51.13,
+        "generation_ms": 4795.25,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 5138.6,
+      "reason": "model_insufficient_evidence_marker",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "N02",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "老师要求第几周提交课程大作业，迟交怎么扣分？",
+      "status": "insufficient_evidence",
+      "http_status": 200,
+      "message_id": 480,
+      "conversation_id": 201,
+      "hit_at_5": null,
+      "hit_at_full_k": null,
+      "page_hit_at_5": null,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        433,
+        432,
+        45,
+        431,
+        48,
+        46,
+        44,
+        42
+      ],
+      "gold_chunk_ids": [],
+      "point_hits": [],
+      "point_coverage": null,
+      "fully_covered": null,
+      "refusal_ok": true,
+      "sources_count": 0,
+      "latency": {
+        "total_ms": 4344.14,
+        "embedding_ms": 207.06,
+        "retrieval_ms": 51.07,
+        "generation_ms": 4048.83,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 4367.7,
+      "reason": "model_insufficient_evidence_marker",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "N03",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "期末考试的补考时间、地点和监考老师是谁？",
+      "status": "insufficient_evidence",
+      "http_status": 200,
+      "message_id": 482,
+      "conversation_id": 202,
+      "hit_at_5": null,
+      "hit_at_full_k": null,
+      "page_hit_at_5": null,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        433,
+        432,
+        431,
+        86,
+        73,
+        85,
+        72,
+        19
+      ],
+      "gold_chunk_ids": [],
+      "point_hits": [],
+      "point_coverage": null,
+      "fully_covered": null,
+      "refusal_ok": true,
+      "sources_count": 0,
+      "latency": {
+        "total_ms": 6954.94,
+        "embedding_ms": 192.94,
+        "retrieval_ms": 50.96,
+        "generation_ms": 6673.83,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 6975.61,
+      "reason": "model_insufficient_evidence_marker",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "N04",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "这次期末是开卷还是闭卷，允许带计算器吗？",
+      "status": "insufficient_evidence",
+      "http_status": 200,
+      "message_id": 484,
+      "conversation_id": 203,
+      "hit_at_5": null,
+      "hit_at_full_k": null,
+      "page_hit_at_5": null,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        433,
+        432,
+        431,
+        20,
+        74,
+        75,
+        21,
+        53
+      ],
+      "gold_chunk_ids": [],
+      "point_hits": [],
+      "point_coverage": null,
+      "fully_covered": null,
+      "refusal_ok": true,
+      "sources_count": 0,
+      "latency": {
+        "total_ms": 3788.17,
+        "embedding_ms": 244.24,
+        "retrieval_ms": 51.53,
+        "generation_ms": 3456.05,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 3811.33,
+      "reason": "model_insufficient_evidence_marker",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "N05",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "任课老师在习题课上划的必考证明题是哪几道？",
+      "status": "insufficient_evidence",
+      "http_status": 200,
+      "message_id": 486,
+      "conversation_id": 204,
+      "hit_at_5": null,
+      "hit_at_full_k": null,
+      "page_hit_at_5": null,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        433,
+        432,
+        431,
+        379,
+        390,
+        21,
+        391,
+        329
+      ],
+      "gold_chunk_ids": [],
+      "point_hits": [],
+      "point_coverage": null,
+      "fully_covered": null,
+      "refusal_ok": true,
+      "sources_count": 0,
+      "latency": {
+        "total_ms": 5937.76,
+        "embedding_ms": 239.6,
+        "retrieval_ms": 54.13,
+        "generation_ms": 5605.49,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 5960.3,
+      "reason": "model_insufficient_evidence_marker",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "N06",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "本课程授课教师的姓名和答疑邮箱是什么？",
+      "status": "insufficient_evidence",
+      "http_status": 200,
+      "message_id": 488,
+      "conversation_id": 205,
+      "hit_at_5": null,
+      "hit_at_full_k": null,
+      "page_hit_at_5": null,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        432,
+        433,
+        431,
+        20,
+        19,
+        17,
+        22,
+        15
+      ],
+      "gold_chunk_ids": [],
+      "point_hits": [],
+      "point_coverage": null,
+      "fully_covered": null,
+      "refusal_ok": true,
+      "sources_count": 0,
+      "latency": {
+        "total_ms": 3296.45,
+        "embedding_ms": 229.53,
+        "retrieval_ms": 51.09,
+        "generation_ms": 2972.04,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 3318.6,
+      "reason": "model_insufficient_evidence_marker",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "N07",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "课程总评成绩中平时作业与期末考试各占多少百分比？",
+      "status": "insufficient_evidence",
+      "http_status": 200,
+      "message_id": 490,
+      "conversation_id": 206,
+      "hit_at_5": null,
+      "hit_at_full_k": null,
+      "page_hit_at_5": null,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        432,
+        433,
+        431,
+        32,
+        62,
+        45,
+        42,
+        46
+      ],
+      "gold_chunk_ids": [],
+      "point_hits": [],
+      "point_coverage": null,
+      "fully_covered": null,
+      "refusal_ok": true,
+      "sources_count": 0,
+      "latency": {
+        "total_ms": 3894.24,
+        "embedding_ms": 207.71,
+        "retrieval_ms": 52.32,
+        "generation_ms": 3599.07,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 3915.78,
+      "reason": "model_insufficient_evidence_marker",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "N08",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "教材第 11 章给出的各排序算法在特定 Python 版本下的实测运行毫秒数是多少？",
+      "status": "insufficient_evidence",
+      "http_status": 200,
+      "message_id": 492,
+      "conversation_id": 207,
+      "hit_at_5": null,
+      "hit_at_full_k": null,
+      "page_hit_at_5": null,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        261,
+        251,
+        10,
+        282,
+        259,
+        252,
+        258,
+        265
+      ],
+      "gold_chunk_ids": [],
+      "point_hits": [],
+      "point_coverage": null,
+      "fully_covered": null,
+      "refusal_ok": true,
+      "sources_count": 0,
+      "latency": {
+        "total_ms": 4378.73,
+        "embedding_ms": 253.03,
+        "retrieval_ms": 50.08,
+        "generation_ms": 4041.48,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 4398.53,
+      "reason": "model_insufficient_evidence_marker",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "N09",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "演示复习范围文档里写明的本次考试考场号和座位安排是什么？",
+      "status": "insufficient_evidence",
+      "http_status": 200,
+      "message_id": 494,
+      "conversation_id": 208,
+      "hit_at_5": null,
+      "hit_at_full_k": null,
+      "page_hit_at_5": null,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        432,
+        431,
+        433,
+        233,
+        5,
+        237,
+        266,
+        87
+      ],
+      "gold_chunk_ids": [],
+      "point_hits": [],
+      "point_coverage": null,
+      "fully_covered": null,
+      "refusal_ok": true,
+      "sources_count": 0,
+      "latency": {
+        "total_ms": 6874.97,
+        "embedding_ms": 185.39,
+        "retrieval_ms": 50.41,
+        "generation_ms": 6603.34,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 6893.59,
+      "reason": "model_insufficient_evidence_marker",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    },
+    {
+      "id": "N10",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "课程资料中本班学生的完整名单及每人学号是多少？",
+      "status": "insufficient_evidence",
+      "http_status": 200,
+      "message_id": 496,
+      "conversation_id": 209,
+      "hit_at_5": null,
+      "hit_at_full_k": null,
+      "page_hit_at_5": null,
+      "candidate_count": 8,
+      "candidate_chunk_ids": [
+        432,
+        433,
+        431,
+        141,
+        278,
+        102,
+        87,
+        315
+      ],
+      "gold_chunk_ids": [],
+      "point_hits": [],
+      "point_coverage": null,
+      "fully_covered": null,
+      "refusal_ok": true,
+      "sources_count": 0,
+      "latency": {
+        "total_ms": 4101.15,
+        "embedding_ms": 213.52,
+        "retrieval_ms": 52.14,
+        "generation_ms": 3800.94,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024
+      },
+      "http_total_ms": 4121.24,
+      "reason": "model_insufficient_evidence_marker",
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "review_flags": [],
+      "error_labels": [
+        "clean"
+      ]
+    }
+  ],
+  "review_flags": {
+    "citation_without_annotated_support": {
+      "count": 24,
+      "ids": [
+        "B03",
+        "B04",
+        "B05",
+        "B07",
+        "B09",
+        "B10",
+        "B13",
+        "B14",
+        "B16",
+        "B17",
+        "C01",
+        "C03",
+        "C04",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "X01",
+        "X03",
+        "X05",
+        "X07",
+        "X08",
+        "X09"
+      ]
+    }
+  },
+  "error_labels": {
+    "clean": {
+      "count": 39,
+      "ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B16",
+        "B18",
+        "B19",
+        "B20",
+        "C03",
+        "C04",
+        "C05",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "X03",
+        "X06",
+        "X08",
+        "X09",
+        "X10",
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10"
+      ]
+    },
+    "incomplete_key_points": {
+      "count": 9,
+      "ids": [
+        "B10",
+        "B15",
+        "B17",
+        "C02",
+        "X01",
+        "X02",
+        "X04",
+        "X05",
+        "X07"
+      ]
+    },
+    "retrieval_miss": {
+      "count": 5,
+      "ids": [
+        "C01",
+        "C06",
+        "X01",
+        "X05",
+        "X07"
+      ]
+    }
+  }
+}

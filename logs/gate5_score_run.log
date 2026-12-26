@@ -1,0 +1,182 @@
+JUDGE B01 fully_correct 
+JUDGE B02 fully_correct 
+JUDGE B03 fully_correct 
+JUDGE B04 fully_correct 
+JUDGE B05 fully_correct 
+JUDGE B06 fully_correct 
+JUDGE B07 fully_correct 
+JUDGE B08 fully_correct 
+JUDGE B09 fully_correct 
+JUDGE B10 partially_correct 
+JUDGE B11 fully_correct 
+JUDGE B12 partially_correct 
+JUDGE B13 fully_correct 
+JUDGE B14 fully_correct 
+JUDGE B15 partially_correct 
+JUDGE B16 partially_correct 
+JUDGE B17 partially_correct 
+JUDGE B18 partially_correct 
+JUDGE B19 fully_correct 
+JUDGE B20 fully_correct 
+JUDGE C01 partially_correct 
+JUDGE C02 partially_correct 
+JUDGE C03 fully_correct 
+JUDGE C04 fully_correct 
+JUDGE C05 partially_correct 
+JUDGE C06 partially_correct 
+JUDGE C07 fully_correct 
+JUDGE C08 fully_correct 
+JUDGE C09 fully_correct 
+JUDGE C10 fully_correct 
+JUDGE X01 partially_correct 
+JUDGE X02 partially_correct 
+JUDGE X03 fully_correct 
+JUDGE X04 fully_correct 
+JUDGE X05 partially_correct 
+JUDGE X06 fully_correct 
+JUDGE X07 partially_correct 
+JUDGE X08 fully_correct 
+JUDGE X09 partially_correct 
+JUDGE X10 fully_correct 
+{
+  "sample_counts": {
+    "total": 50,
+    "answerable": 40,
+    "no_answer": 10,
+    "by_type": {
+      "基础概念": 20,
+      "概念比较": 10,
+      "跨章节/跨文档": 10,
+      "资料中无答案": 10
+    },
+    "no_answer_subtypes": {
+      "考试范围/老师要求类": 5,
+      "相关概念存在但细节缺失": 5
+    },
+    "citations": 140,
+    "reference_points": 153
+  },
+  "hit_at_5": {
+    "denominator": 40,
+    "hits": 35,
+    "rate": 0.875,
+    "definition": "40 道可回答问题中，真实检索 Top5 的 chunk_id 与标注 gold_chunk_ids 有交集的比例"
+  },
+  "keyed_point_scoring": {
+    "mean_point_coverage": 0.8979,
+    "fully_covered_questions": 29,
+    "fully_covered_rate": 0.725,
+    "total_points": 153,
+    "points_hit": 138,
+    "definition": "维护者预先按原 PDF 标注参考要点，命中 any_of 任一说法即该要点覆盖；只检验要点覆盖，不等同于开放式正确性判断"
+  },
+  "independent_judge": {
+    "model": "qwen3.7-plus",
+    "calls": 40,
+    "ok": 40,
+    "verdicts": {
+      "fully_correct": 25,
+      "partially_correct": 15
+    },
+    "note": "qwen3.7-plus 评审 40 个可回答问题的要点覆盖；与被测生成模型 qwen3.8-flash 不同，但同属一家 API，不视为完全独立第三方"
+  },
+  "no_answer_refusal": {
+    "denominator": 10,
+    "correct": 10,
+    "rate": 1.0,
+    "definition": "status=insufficient_evidence 且固定文案且 sources=[] 三者同时满足"
+  },
+  "citation_support": {
+    "levels": {
+      "gold_annotated_page": 50,
+      "point_keyword_overlap": 54,
+      "no_annotated_support": 36
+    },
+    "total": 140,
+    "definition": "gold_annotated_page=引用落在标注原页；point_keyword_overlap=引用片段含参考要点关键词；no_annotated_support=两者都无（需人工/原 PDF 抽查确认，不直接判定为错误引用）"
+  },
+  "error_types": {
+    "citation_without_annotated_support": {
+      "count": 20,
+      "ids": [
+        "B04",
+        "B07",
+        "B09",
+        "B10",
+        "B13",
+        "B14",
+        "B17",
+        "B18",
+        "C01",
+        "C03",
+        "C04",
+        "C06",
+        "C09",
+        "C10",
+        "X01",
+        "X03",
+        "X05",
+        "X07",
+        "X08",
+        "X09"
+      ]
+    },
+    "clean": {
+      "count": 26,
+      "ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B05",
+        "B06",
+        "B08",
+        "B11",
+        "B12",
+        "B19",
+        "B20",
+        "C05",
+        "C07",
+        "C08",
+        "X04",
+        "X06",
+        "X10",
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10"
+      ]
+    },
+    "incomplete_key_points": {
+      "count": 11,
+      "ids": [
+        "B10",
+        "B15",
+        "B16",
+        "B17",
+        "C01",
+        "C02",
+        "C06",
+        "X01",
+        "X02",
+        "X05",
+        "X07"
+      ]
+    },
+    "retrieval_miss": {
+      "count": 5,
+      "ids": [
+        "C01",
+        "C06",
+        "X01",
+        "X05",
+        "X07"
+      ]
+    }
+  }
+}

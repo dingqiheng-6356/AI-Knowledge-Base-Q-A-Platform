@@ -1,0 +1,178 @@
+$ PYTHONPATH=backend python -m app.cli ask --course DS2026 --question "举一个三节点的例子" --client-request-id gate2-fresh-conv-q1
+{
+  "ok": true,
+  "status": "completed",
+  "answer": "本次片段没有直接给出“三节点”的现成例子；片段中的图示例包含 5 个顶点 [1]，二叉树示例包含 5 个节点 [2][3]。\n\n若这里的“三节点”指图，可依据“图由顶点集合 V 和边集合 E 组成”[1]，构造一个辅助理解示例（不是课件原文）：\n\n- V = {1, 2, 3}\n- E = {(1, 2), (2, 3)}\n\n这表示 3 个顶点/节点，以及连接 1-2、2-3 的 2 条边。若按无向图理解，边表示两顶点之间的双向连接关系 [1]。",
+  "sources": [
+    {
+      "id": 1,
+      "source_id": 23,
+      "chunk_id": 214,
+      "document_id": 2,
+      "version": 1,
+      "page_start": 176,
+      "page_end": 178,
+      "source_filename": "data_structures_hello_algo.pdf"
+    },
+    {
+      "id": 2,
+      "source_id": 24,
+      "chunk_id": 167,
+      "document_id": 2,
+      "version": 1,
+      "page_start": 132,
+      "page_end": 133,
+      "source_filename": "data_structures_hello_algo.pdf"
+    },
+    {
+      "id": 3,
+      "source_id": 25,
+      "chunk_id": 166,
+      "document_id": 2,
+      "version": 1,
+      "page_start": 131,
+      "page_end": 132,
+      "source_filename": "data_structures_hello_algo.pdf"
+    }
+  ],
+  "message_id": 16,
+  "conversation_id": 7,
+  "turn_id": 9,
+  "diagnostics": {
+    "retrieval_top5": [
+      {
+        "id": 1,
+        "chunk_id": 214,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 176,
+        "page_end": 178,
+        "distance": 0.39509388,
+        "snippet_preview": "，堆内存的管理和使用需要更谨慎，使\n用不当可能会导致内存泄漏和野指针等问题。\n\n170\n第9 章图\nAbstract\n在生命旅途中，我们就像是一个个节点，被无数看不见的边相连。\n每一次的相识与相离，都在这张巨大的网络图中留下独特的印记。\n\n第9 章图\nwww.hello‑algo.com\n171\n9.1 图\n图（gra"
+      },
+      {
+        "id": 2,
+        "chunk_id": 167,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 132,
+        "page_end": 133,
+        "distance": 0.42714699,
+        "snippet_preview": "de(val=3)\nn4 = TreeNode(val=4)\nn5 = TreeNode(val=5)\n# 构建节点之间的引用（指针）\nn1.left = n2\nn1.right = n3\nn2.left = n4\nn2.right = n5\n\n第7 章树\nwww.hello‑algo.com\n126\n2. 插入与删除"
+      },
+      {
+        "id": 3,
+        "chunk_id": 166,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 131,
+        "page_end": 132,
+        "distance": 0.4428651,
+        "snippet_preview": "节点4”和“节点5”，左子树是“节点4 及其以下节点形成的树”，\n右子树是“节点5 及其以下节点形成的树”。\n图7‑1 父节点、子节点、子树\n7.1.1 二叉树常见术语\n二叉树的常用术语如图7‑2 所示。\n‧ 根节点（root node）：位于二叉树顶层的节点，没有父节点。\n‧ 叶节点（leaf node）：没有子节点"
+      },
+      {
+        "id": 4,
+        "chunk_id": 182,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 147,
+        "page_end": 148,
+        "distance": 0.4496199,
+        "snippet_preview": "位置在cur 的左子树中\nelse:\ncur = cur.left\n# 插入节点\nnode = TreeNode(num)\nif pre.val < num:\npre.right = node\nelse:\npre.left = node\n\n第7 章树\nwww.hello‑algo.com\n141\n与查找节点相同，插入节"
+      },
+      {
+        "id": 5,
+        "chunk_id": 175,
+        "document_version_id": 1,
+        "document_id": 2,
+        "version": 1,
+        "source_filename": "data_structures_hello_algo.pdf",
+        "page_start": 141,
+        "page_end": 142,
+        "distance": 0.45115858,
+        "snippet_preview": "None ，因\n此我们无法仅凭该序列来推测None 的数量和分布位置。这意味着存在多种二叉树结构都符合该层序遍历序\n列。\n如图7‑13 所示，给定一棵非完美二叉树，上述数组表示方法已经失效。\n图7‑13 层序遍历序列对应多种二叉树可能性\n\n第7 章树\nwww.hello‑algo.com\n135\n为了解决此问题，我们可"
+      }
+    ],
+    "citation_mapping": {
+      "valid": [
+        1,
+        2,
+        3
+      ],
+      "invalid_removed": [],
+      "sources": [
+        {
+          "id": 1,
+          "source_id": 23,
+          "chunk_id": 214,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 176,
+          "page_end": 178,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 24,
+          "chunk_id": 167,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 132,
+          "page_end": 133,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 3,
+          "source_id": 25,
+          "chunk_id": 166,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 131,
+          "page_end": 132,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ]
+    },
+    "raw_model_answer": "本次片段没有直接给出“三节点”的现成例子；片段中的图示例包含 5 个顶点 [1]，二叉树示例包含 5 个节点 [2][3]。\n\n若这里的“三节点”指图，可依据“图由顶点集合 V 和边集合 E 组成”[1]，构造一个辅助理解示例（不是课件原文）：\n\n- V = {1, 2, 3}\n- E = {(1, 2), (2, 3)}\n\n这表示 3 个顶点/节点，以及连接 1-2、2-3 的 2 条边。若按无向图理解，边表示两顶点之间的双向连接关系 [1]。",
+    "generation_provider": "openai_compatible",
+    "generation_model": "qwen3.8-flash",
+    "embedding_model": "text-embedding-v4",
+    "embedding_space_id": "b8d03f672e93e11108ae67d4d193f64b",
+    "embedding_dim": 1024,
+    "prompt_version": "grounded-v1",
+    "top_k": 5,
+    "latency_ms": {
+      "lease_renewals": 11,
+      "embedding_ms": 423.76,
+      "retrieval_ms": 10.0,
+      "query_vector_dim": 1024,
+      "generation_ms": 31041.16,
+      "total_ms": 31513.01
+    },
+    "rewrite_mode": "no_history_noop",
+    "retrieval_question": "举一个三节点的例子",
+    "query_model_observed": "text-embedding-v4",
+    "generation_usage": {
+      "prompt_tokens": 2413,
+      "completion_tokens": 2775,
+      "total_tokens": 5188,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "text_tokens": 2413
+      },
+      "completion_tokens_details": {
+        "text_tokens": 163,
+        "reasoning_tokens": 2611
+      }
+    }
+  }
+}
+exit=0

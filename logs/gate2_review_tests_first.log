@@ -1,0 +1,37 @@
+test_ask_maps_embedding_failure_to_embdding_code (tests.test_gate2_review_fixes.TestErrorClassification.test_ask_maps_embedding_failure_to_embdding_code) ... ok
+test_stage_and_marker_decide_code_not_a_blanket_generation_failed (tests.test_gate2_review_fixes.TestErrorClassification.test_stage_and_marker_decide_code_not_a_blanket_generation_failed) ... ok
+test_default_model_is_frozen_and_override_still_exists (tests.test_gate2_review_fixes.TestFrozenDefaultModel.test_default_model_is_frozen_and_override_still_exists) ... ok
+test_explicit_opt_in_allows_retrieval_and_is_visible_in_config (tests.test_gate2_review_fixes.TestP0A_QueryEmbeddingIdentity.test_explicit_opt_in_allows_retrieval_and_is_visible_in_config) ... ok
+test_unverified_identity_refuses_retrieval_even_with_matching_space_id (tests.test_gate2_review_fixes.TestP0A_QueryEmbeddingIdentity.test_unverified_identity_refuses_retrieval_even_with_matching_space_id) ... ok
+test_verified_identity_is_required_by_worker_contract_too (tests.test_gate2_review_fixes.TestP0A_QueryEmbeddingIdentity.test_verified_identity_is_required_by_worker_contract_too) ... ok
+test_check_raises_and_marks_lost_when_update_affects_zero_rows (tests.test_gate2_review_fixes.TestP0B_TurnLeaseHeartbeat.test_check_raises_and_marks_lost_when_update_affects_zero_rows) ... ok
+test_lost_heartbeat_stops_writes_and_returns_lease_lost (tests.test_gate2_review_fixes.TestP0B_TurnLeaseHeartbeat.test_lost_heartbeat_stops_writes_and_returns_lease_lost) ... ok
+test_provider_retries_are_covered_by_renewals_and_checks (tests.test_gate2_review_fixes.TestP0B_TurnLeaseHeartbeat.test_provider_retries_are_covered_by_renewals_and_checks)
+A real generate() with two network retries + backoff still holds the lease. ... ok
+test_renew_sql_requires_owner_status_and_live_lease (tests.test_gate2_review_fixes.TestP0B_TurnLeaseHeartbeat.test_renew_sql_requires_owner_status_and_live_lease) ... ok
+test_slow_generation_gets_heartbeats_and_still_finalizes (tests.test_gate2_review_fixes.TestP0B_TurnLeaseHeartbeat.test_slow_generation_gets_heartbeats_and_still_finalizes) ... ok
+test_worst_case_exceeds_ttl_so_a_single_lease_is_not_enough (tests.test_gate2_review_fixes.TestP0B_TurnLeaseHeartbeat.test_worst_case_exceeds_ttl_so_a_single_lease_is_not_enough) ... ok
+test_failure_without_ownership_rolls_back_before_touching_assistant (tests.test_gate2_review_fixes.TestP0C_FailOwnership.test_failure_without_ownership_rolls_back_before_touching_assistant) ... ok
+test_no_implicit_student_creation_and_api_uses_student_id (tests.test_gate2_review_fixes.TestP0C_FailOwnership.test_no_implicit_student_creation_and_api_uses_student_id) ... ok
+test_owned_failure_updates_assistant_then_turn_in_one_transaction (tests.test_gate2_review_fixes.TestP0C_FailOwnership.test_owned_failure_updates_assistant_then_turn_in_one_transaction) ... ok
+test_source_order_is_unchanged_between_first_response_and_replay (tests.test_gate2_review_fixes.TestP0C_FailOwnership.test_source_order_is_unchanged_between_first_response_and_replay) ... FAIL
+
+======================================================================
+FAIL: test_source_order_is_unchanged_between_first_response_and_replay (tests.test_gate2_review_fixes.TestP0C_FailOwnership.test_source_order_is_unchanged_between_first_response_and_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AI Knowledge Base Q&A Platform\tests\test_gate2_review_fixes.py", line 434, in test_source_order_is_unchanged_between_first_response_and_replay
+    self.assertEqual(out["sources"], got, "first response and replay must be field-identical")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'id[82 chars]rt': 7, 'page_end': 8, 'source_filename': 'dat[470 chars]df'}] != [{'id[82 chars]rt': 8, 'page_end': 9, 'source_filename': 'ds.[424 chars]df'}]
+
+First differing element 0:
+{'id'[81 chars]rt': 7, 'page_end': 8, 'source_filename': 'dat[13 chars]pdf'}
+{'id'[81 chars]rt': 8, 'page_end': 9, 'source_filename': 'ds.pdf'}
+
+Diff is 1516 characters long. Set self.maxDiff to None to see it. : first response and replay must be field-identical
+
+----------------------------------------------------------------------
+Ran 16 tests in 5.518s
+
+FAILED (failures=1)

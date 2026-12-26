@@ -1,0 +1,15 @@
+{
+  "questions": 10,
+  "correct_refusals": 10,
+  "status_distribution": {
+    "insufficient_evidence": 10
+  },
+  "non_refusal_ids": [],
+  "total_sources": 0,
+  "http_total_ms": {
+    "n": 10,
+    "mean_ms": 4097.13,
+    "p95_ms": 6012.11,
+    "max_ms": 6012.11
+  }
+}

@@ -1,0 +1,11 @@
+$ PYTHONPATH=backend python -m app.cli upgrade   # real .env, no shell overrides
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0001_initial -> 0002_import_idempotency_key, Gate 1 follow-up: align the DB idempotency key with importer.register_import().
+{
+  "ok": true,
+  "command": "alembic upgrade head",
+  "ini": "D:\\AI Knowledge Base Q&A Platform\\backend\\alembic.ini",
+  "script_location": "D:\\AI Knowledge Base Q&A Platform\\backend\\alembic"
+}
+exit=0
