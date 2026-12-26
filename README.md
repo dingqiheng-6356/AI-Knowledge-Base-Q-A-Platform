@@ -8,6 +8,28 @@ V1 的定位是「能把一节课的资料变成可核对的问答」，不是�
 
 ---
 
+## 0. 快速体验（本机）
+
+按 §4.5 启动后端与前端后，直接打开：
+
+| 入口 | 地址 |
+| --- | --- |
+| **学生端页面**（登录 → 课程 → 带引用问答） | **http://127.0.0.1:5173/** |
+| FastAPI 接口文档（Swagger UI） | http://127.0.0.1:8000/docs |
+| 健康检查 | http://127.0.0.1:8000/healthz |
+
+**本机演示账号**（由维护者 CLI 预置，密码来自本机 `.env`，系统没有注册入口）：
+
+| 用途 | 账号 | 密码 |
+| --- | --- | --- |
+| 展示 / 日常体验（保留 3 条干净历史） | `gate2_demo` | `AdOAnNecdBKhN8MbgFCnlAhAz` |
+| 跨学生隔离验证 | `gate2_other` | `AdOAnNecdBKhN8MbgFCnlAhAz` |
+| 独立 QA 账号（浏览器 E2E 专用） | `gate3_ui_qa` | `QakvwDQr5uq2iOwOxJWbDxob55` |
+
+> 这些是**本机演示用学生账号密码**，只用于登录学生端；不含 API Key、JWT 密钥或数据库口令。若仓库要对外公开、或迁移到非本机环境，请删除本表并用 `create-student` 重新设置账号密码（生产环境还应置 `COOKIE_SECURE=true`）。
+
+---
+
 ## 1. 功能清单与真实截图
 
 | 功能 | 说明 |
@@ -149,7 +171,7 @@ cp .env.example .env      # .env 已被 .gitignore 忽略，绝不提交
 | Embedding | `EMBEDDING_API_KEY`、`EMBEDDING_BASE_URL`、`EMBEDDING_BASE_URL_ID`、`EMBEDDING_MODEL`、`EMBEDDING_MODEL_VERSION`、`EMBEDDING_DIM`（**以 `probe` 实测维度为准**） |
 | 生成 | `GENERATION_API_KEY`、`GENERATION_BASE_URL`、`GENERATION_BASE_URL_ID`、`GENERATION_MODEL` / `_MODEL_VERSION` |
 | 认证 | `JWT_SECRET`（随机生成）；`COOKIE_SECURE` 在生产置 `true` |
-| 测试专用（本机 `.env`，不提交） | `DEMO_STUDENT_PASSWORD`（HTTP E2E）、`GATE3_QA_USERNAME` / `GATE3_QA_PASSWORD`（浏览器 E2E 独立 QA 账号） |
+| 测试专用（本机 `.env`，不提交；演示值见 §0） | `DEMO_STUDENT_PASSWORD`（HTTP E2E）、`GATE3_QA_USERNAME` / `GATE3_QA_PASSWORD`（浏览器 E2E 独立 QA 账号） |
 | 冻结配置（**不要改**） | `PROMPT_VERSION=grounded-v3`、`TOP_K=5`、`CHUNK_SIZE=800`、`CHUNK_OVERLAP=120`、`EMBEDDING_DIM=1024` |
 
 `app/dotenv.py` 会在 CLI 与 Alembic 启动时自动向上查找最近的 `.env` 并加载，结果只输出键名不输出值；已有 shell 环境变量优先。
@@ -270,6 +292,7 @@ PYTHONPATH=backend python tests/gate5_topk_token_usage.py           # 真实 tok
 4. **V1 功能边界**：无注册、无学生上传、无教师端、无流式输出、无关键词/混合检索、无重排序、无 OCR、无学情统计；资料仅 PDF/TXT。
 5. **性能与成本**：同步生成，平均 HTTP 总耗时约 13 秒、p95 约 36 秒；`TOP_K` 提高会显著增加上下文与生成成本（见 §6）。
 6. **日志与证据文件较大**：`logs/` 保留了各关真实运行日志、diff、指标 JSON 与截图用于审计，包含业务数据但不包含凭据；`.env`、`web/node_modules/`、`.venv/`、`web/dist/`、`__pycache__/`、`.pytest_cache/` 与 `data/ingest/*`（演示 PDF 除外）、`data/storage/*` 均由 `.gitignore` 排除。
+7. **§0 明文列出本机演示账号密码**：仅为方便本机复现与演示而按交付要求写入 README；它们不是 API Key/JWT 密钥/数据库口令，但若仓库转为公开或换环境使用，应先删除该表并重置这些学生账号密码。
 
 ---
 
