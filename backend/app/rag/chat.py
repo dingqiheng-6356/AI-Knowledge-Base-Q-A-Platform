@@ -23,6 +23,7 @@ Gate 2 second-review fixes:
 from __future__ import annotations
 
 import json
+import sys
 import threading
 import time
 import uuid
@@ -41,10 +42,12 @@ from app.providers.generation import (ERROR_GENERATION_IDENTITY_UNVERIFIED,
                                      ERROR_GENERATION_MODEL_MISMATCH)
 from app.providers.registry import (build_generation_provider, build_provider,
                                    check_current_versions)
+from app.rag.anchor import anchor_for_chunk
 from app.rag.citations import resolve_citations
 from app.rag.prompt import (INSUFFICIENT_MARKER, build_messages,
                             build_rewrite_messages)
 from app.rag.retriever import retrieve, snapshot_dict
+from app.rag.streaming import DeltaSanitizer
 
 FIXED_INSUFFICIENT = "当前课程资料不足以回答这个问题"
 FIXED_CLARIFICATION = "请补充说明你指的具体内容"
@@ -467,16 +470,24 @@ def _finalize(engine: Engine, settings: Settings, identity: TurnIdentity, *,
         by_index = {c.citation_index: c for c in chunks}
         for n in valid:  # first-appearance order from resolve_citations
             c = by_index[n]
+            # Gate 6 A1: evidence anchor = real original span supporting this [n].
+            # Computed from the SAVED answer + chunk text; never a fabricated page.
+            anchor = anchor_for_chunk(conn, answer, c)
             source_id = conn.execute(text("""
                 INSERT INTO message_sources (
                   message_id, citation_index, chunk_id, document_version_id, document_id,
-                  version_no, source_filename, page_start, page_end, snippet)
-                VALUES (:m, :n, :chunk, :dv, :d, :v, :fn, :ps, :pe, :snippet)
+                  version_no, source_filename, page_start, page_end, snippet,
+                  anchor_text, anchor_page, anchor_char_start, anchor_char_end, anchor_status)
+                VALUES (:m, :n, :chunk, :dv, :d, :v, :fn, :ps, :pe, :snippet,
+                        :at, :ap, :acs, :ace, :ast)
                 RETURNING id
             """), {"m": identity.assistant_message_id, "n": n, "chunk": c.chunk_id,
                    "dv": c.document_version_id, "d": c.document_id, "v": c.version_no,
                    "fn": c.source_filename, "ps": c.page_start, "pe": c.page_end,
-                   "snippet": c.content}).scalar_one()
+                   "snippet": c.content,
+                   "at": anchor["anchor_text"], "ap": anchor["anchor_page"],
+                   "acs": anchor["anchor_char_start"], "ace": anchor["anchor_char_end"],
+                   "ast": anchor["anchor_status"]}).scalar_one()
             sources.append({"id": n, "source_id": source_id, "chunk_id": c.chunk_id,
                             "document_id": c.document_id, "version": c.version_no,
                             "page_start": c.page_start, "page_end": c.page_end,
@@ -507,18 +518,36 @@ def _finalize(engine: Engine, settings: Settings, identity: TurnIdentity, *,
     }
 
 
-def ask(engine: Engine, settings: Settings, *, course_code: str | None = None,
-        username: str = "gate2_demo", student_id: int | None = None,
-        course_id: int | None = None,
-        question: str, client_request_id: str | None = None,
-        conversation_id: int | None = None, generation_model: str | None = None) -> dict:
+def _event(name: str, data: dict) -> dict:
+    """One NDJSON stream event (event name + payload, no credentials)."""
+    return {"event": name, "data": data}
+
+
+def ask_stream(engine: Engine, settings: Settings, *, course_code: str | None = None,
+               username: str = "gate2_demo", student_id: int | None = None,
+               course_id: int | None = None,
+               question: str, client_request_id: str | None = None,
+               conversation_id: int | None = None, generation_model: str | None = None,
+               stream: bool = False):
+    """Yield real turn events; ``stream=True`` uses the provider's stream:true.
+
+    Gate 6 A2: with stream=False the generation path is byte-for-byte the
+    original non-streaming ``ask()`` logic, so POST /chat and all frozen test
+    seams stay intact. With stream=True, delta.content is forwarded as it
+    arrives (sanitized), while the FINAL answer, citation validation, DB
+    status and message_sources still come from the same finish()/_finalize()
+    path. A disconnected stream is marked failed (retryable), never completed.
+    """
     question = (question or "").strip()
     if not question:
-        return {"ok": False, "status": "error", "code": "INVALID_ARGUMENT",
-                "message": "question must not be empty", "retryable": False}
+        yield _event("error", {"ok": False, "status": "error", "code": "INVALID_ARGUMENT",
+                               "message": "question must not be empty", "retryable": False})
+        return
     if len(question) > settings.max_question_chars:
-        return {"ok": False, "status": "error", "code": "QUESTION_TOO_LONG",
-                "message": f"question exceeds {settings.max_question_chars} chars", "retryable": False}
+        yield _event("error", {"ok": False, "status": "error", "code": "QUESTION_TOO_LONG",
+                               "message": f"question exceeds {settings.max_question_chars} chars",
+                               "retryable": False})
+        return
     settings.validate_generation_contract()
     settings.validate_turn_lease_contract()
     if generation_model:
@@ -530,19 +559,29 @@ def ask(engine: Engine, settings: Settings, *, course_code: str | None = None,
     if not guard.ok:
         # "other issues": a DB outage must not be reported as an embedding
         # space mismatch; the guard carries its own explicit code.
-        return {"ok": False, "status": "failed", "code": guard.code or ERROR_CONFIG_ERROR,
-                "message": guard.message, "retryable": False, "error_kind": "config"}
+        yield _event("error", {"ok": False, "status": "failed",
+                               "code": guard.code or ERROR_CONFIG_ERROR,
+                               "message": guard.message, "retryable": False,
+                               "error_kind": "config"})
+        return
     try:
         identity = _bootstrap(engine, settings, username=username, course_code=course_code,
                               question=question, client_request_id=client_request_id,
                               conversation_id=conversation_id, student_id=student_id,
                               course_id=course_id)
     except AskError as exc:
-        return {"ok": False, "status": "error", "code": "NOT_FOUND",
-                "message": str(exc), "retryable": False}
+        yield _event("error", {"ok": False, "status": "error", "code": "NOT_FOUND",
+                               "message": str(exc), "retryable": False})
+        return
     if isinstance(identity, dict):
-        return identity  # replay / 409
+        # replay / 409 keep the exact same structured result as before.
+        yield _event("final" if identity.get("ok") else "error", identity)
+        return
 
+    yield _event("meta", {"turn_id": identity.turn_id,
+                          "message_id": identity.assistant_message_id,
+                          "conversation_id": identity.conversation_id,
+                          "status": "processing"})
     started = time.perf_counter()
     latency: dict = {}
     # P1-1: one mutable trace, persisted into messages.retrieval_snapshot on
@@ -560,6 +599,7 @@ def ask(engine: Engine, settings: Settings, *, course_code: str | None = None,
     invalid: tuple[int, ...] = ()
     stage = "setup"
     lease: TurnLease | None = None
+    terminal_written = False
 
     def finish(*, status: str, answer: str, chunks: list, reason: str,
                generation_model: str, generation_provider: str,
@@ -596,11 +636,14 @@ def ask(engine: Engine, settings: Settings, *, course_code: str | None = None,
                           "rewrite_mode": rewrite_mode,
                           "rewrite_provider": settings.generation_provider})
             if rewrite_mode == "ambiguous":
-                return finish(status="needs_clarification", answer=FIXED_CLARIFICATION,
-                              chunks=[], reason="ambiguous_rewrite",
-                              generation_model=settings.generation_model,
-                              generation_provider=settings.generation_provider,
-                              raw_answer="AMBIGUOUS")
+                terminal_written = True
+                yield _event("final", finish(status="needs_clarification",
+                                             answer=FIXED_CLARIFICATION,
+                                             chunks=[], reason="ambiguous_rewrite",
+                                             generation_model=settings.generation_model,
+                                             generation_provider=settings.generation_provider,
+                                             raw_answer="AMBIGUOUS"))
+                return
 
             stage = "embedding"
             lease.check()
@@ -630,60 +673,136 @@ def ask(engine: Engine, settings: Settings, *, course_code: str | None = None,
             latency["retrieval_ms"] = round((time.perf_counter() - t1) * 1000, 2)
             latency["query_vector_dim"] = embedded.measured_dim
             trace["stage"] = "retrieval"
+            allowed = {c.citation_index for c in chunks}
+            yield _event("stage", {"stage": "retrieved", "candidates": len(chunks),
+                                   "allowed_indices": sorted(allowed)})
 
             if not chunks:
-                return finish(status="insufficient_evidence", answer=FIXED_INSUFFICIENT,
-                              chunks=chunks, reason="empty_candidates",
-                              generation_model=settings.generation_model,
-                              generation_provider=settings.generation_provider)
+                terminal_written = True
+                yield _event("final", finish(status="insufficient_evidence",
+                                             answer=FIXED_INSUFFICIENT, chunks=chunks,
+                                             reason="empty_candidates",
+                                             generation_model=settings.generation_model,
+                                             generation_provider=settings.generation_provider))
+                return
 
             stage = "generation"
             lease.check()
-            generation = generation_provider.generate(
-                build_messages(retrieval_question, chunks, original_question=question),
-                settings.prompt_version)
-            lease.check()  # covers the provider's internal retries + backoff
-            latency["generation_ms"] = round(generation.latency_ms, 2)
+            if stream:
+                # Gate 6 A2: real provider stream:true; only delta.content is
+                # forwarded, reasoning_content is ignored by the provider.
+                streamed = generation_provider.generate_stream(
+                    build_messages(retrieval_question, chunks, original_question=question),
+                    settings.prompt_version)
+                sanitizer = DeltaSanitizer(allowed)
+                yield _event("stage", {"stage": "generating"})
+                t_gen = time.perf_counter()
+                forwarded = 0
+                for piece in streamed:
+                    safe = sanitizer.feed(piece)
+                    if safe:
+                        forwarded += 1
+                        if "ttft_ms" not in latency:
+                            latency["ttft_ms"] = round((time.perf_counter() - t_gen) * 1000, 2)
+                        yield _event("delta", {"text": safe})
+                tail = sanitizer.flush()
+                if tail:
+                    forwarded += 1
+                    yield _event("delta", {"text": tail})
+                generation = streamed.result
+                latency["generation_ms"] = round(generation.latency_ms, 2)
+                latency["stream_deltas"] = streamed.delta_count
+                latency["stream_deltas_forwarded"] = forwarded
+                latency["stream_invalid_indices_removed"] = len(sanitizer.invalid_indices)
+                latency["stream_marker_suppressed"] = bool(sanitizer.is_marker)
+                lease.check()  # heartbeat covered the whole stream (P0-B)
+            else:
+                generation = generation_provider.generate(
+                    build_messages(retrieval_question, chunks, original_question=question),
+                    settings.prompt_version)
+                lease.check()  # covers the provider's internal retries + backoff
+                latency["generation_ms"] = round(generation.latency_ms, 2)
             raw_answer = generation.text
             trace.update({"stage": "generation", "raw_model_answer": raw_answer,
                           "generation_model": generation.model,
                           "generation_provider": generation.provider,
                           "generation_usage": generation.usage})
             if INSUFFICIENT_MARKER in generation.text:
-                return finish(status="insufficient_evidence", answer=FIXED_INSUFFICIENT,
-                              chunks=chunks, reason="model_insufficient_evidence_marker",
-                              generation_model=generation.model,
-                              generation_provider=generation.provider,
-                              raw_answer=raw_answer)
+                terminal_written = True
+                yield _event("final", finish(status="insufficient_evidence",
+                                             answer=FIXED_INSUFFICIENT, chunks=chunks,
+                                             reason="model_insufficient_evidence_marker",
+                                             generation_model=generation.model,
+                                             generation_provider=generation.provider,
+                                             raw_answer=raw_answer))
+                return
 
-            resolution = resolve_citations(generation.text, {c.citation_index for c in chunks})
+            resolution = resolve_citations(generation.text, allowed)
             invalid = resolution.invalid_indices
             if not resolution.valid_indices:
-                return finish(status="insufficient_evidence", answer=FIXED_INSUFFICIENT,
-                              chunks=chunks, reason="no_valid_citation_after_cleanup",
-                              generation_model=generation.model,
-                              generation_provider=generation.provider,
-                              raw_answer=raw_answer, invalid=invalid)
+                terminal_written = True
+                yield _event("final", finish(status="insufficient_evidence",
+                                             answer=FIXED_INSUFFICIENT, chunks=chunks,
+                                             reason="no_valid_citation_after_cleanup",
+                                             generation_model=generation.model,
+                                             generation_provider=generation.provider,
+                                             raw_answer=raw_answer, invalid=invalid))
+                return
 
             stage = "finalize"
             lease.check()
-            return finish(status="completed", answer=resolution.clean_text, chunks=chunks,
-                          reason="answered_with_valid_citations",
-                          valid=resolution.valid_indices,
-                          generation_model=generation.model,
-                          generation_provider=generation.provider,
-                          raw_answer=raw_answer, invalid=invalid)
+            terminal_written = True
+            yield _event("final", finish(status="completed", answer=resolution.clean_text,
+                                         chunks=chunks, reason="answered_with_valid_citations",
+                                         valid=resolution.valid_indices,
+                                         generation_model=generation.model,
+                                         generation_provider=generation.provider,
+                                         raw_answer=raw_answer, invalid=invalid))
     except Exception as exc:
         code, kind = classify_error(exc, stage)
         try:
-            return _fail(engine, identity, code, str(exc)[:400], kind=kind,
-                         settings=settings, trace={**trace, "stage": stage},
-                         chunks=chunks, latency=latency)
+            result = _fail(engine, identity, code, str(exc)[:400], kind=kind,
+                           settings=settings, trace={**trace, "stage": stage},
+                           chunks=chunks, latency=latency)
         except LeaseLost:
-            return {"ok": False, "status": "failed", "code": ERROR_LEASE_LOST,
-                    "error_kind": "lease", "message": "turn ownership lost; no writes applied",
-                    "message_id": identity.assistant_message_id, "turn_id": identity.turn_id,
-                    "conversation_id": identity.conversation_id, "retryable": True}
+            result = {"ok": False, "status": "failed", "code": ERROR_LEASE_LOST,
+                      "error_kind": "lease", "message": "turn ownership lost; no writes applied",
+                      "message_id": identity.assistant_message_id, "turn_id": identity.turn_id,
+                      "conversation_id": identity.conversation_id, "retryable": True}
+        terminal_written = True
+        yield _event("error", result)
     finally:
         if lease is not None:
             latency["lease_renewals"] = lease.renewals
+        if not terminal_written:
+            # Client disconnected (GeneratorExit) or the generator was closed
+            # mid-stream: keep the turn failed+retryable, NEVER half-completed.
+            try:
+                _fail(engine, identity, ERROR_GENERATION_FAILED,
+                      "stream interrupted before finalization", kind="provider",
+                      settings=settings, trace={**trace, "stage": stage,
+                                                "reason": "stream_interrupted"},
+                      chunks=chunks, latency=latency)
+                print(f"STREAM_INTERRUPT_FAILED turn={identity.turn_id}", file=sys.stderr)
+            except Exception as exc:
+                # Another retry may already own the turn; never mask the real error.
+                print(f"STREAM_INTERRUPT_NO_WRITE turn={identity.turn_id} "
+                      f"cause={type(exc).__name__}: {str(exc)[:160]}", file=sys.stderr)
+
+
+def ask(engine: Engine, settings: Settings, *, course_code: str | None = None,
+        username: str = "gate2_demo", student_id: int | None = None,
+        course_id: int | None = None,
+        question: str, client_request_id: str | None = None,
+        conversation_id: int | None = None, generation_model: str | None = None) -> dict:
+    """Frozen non-streaming contract: collect the terminal event's real result."""
+    result = None
+    for event in ask_stream(engine, settings, course_code=course_code, username=username,
+                            student_id=student_id, course_id=course_id, question=question,
+                            client_request_id=client_request_id,
+                            conversation_id=conversation_id,
+                            generation_model=generation_model, stream=False):
+        if event["event"] in ("final", "error"):
+            result = event["data"]
+    return result or {"ok": False, "status": "failed", "code": ERROR_INTERNAL_ERROR,
+                      "message": "no terminal event produced", "retryable": False}

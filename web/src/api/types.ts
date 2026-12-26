@@ -96,6 +96,12 @@ export interface SourceDetail {
   pdf_available: boolean
   pdf_page: number | null
   pdf_url: string | null
+  anchor_text: string | null
+  anchor_page: number | null
+  anchor_char_start: number | null
+  anchor_char_end: number | null
+  anchor_status: 'matched' | 'fallback' | null
+  page_hint: string | null
   message: string
   parse_limitations: string
 }

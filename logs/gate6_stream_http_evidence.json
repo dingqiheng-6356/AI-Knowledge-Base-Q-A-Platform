@@ -1,0 +1,80 @@
+{
+  "insufficient_evidence": {
+    "events": {
+      "final": 1,
+      "stage": 2,
+      "meta": 1
+    },
+    "delta_chars": 0,
+    "marker_in_deltas": false,
+    "marker_in_joined": false,
+    "final_status": "insufficient_evidence",
+    "final_answer": "当前课程资料不足以回答这个问题",
+    "final_sources": 0,
+    "final_message_id": 578,
+    "metrics": {
+      "total_ms": 5400.58,
+      "generation_ms": 2877.77,
+      "stream_deltas": 3,
+      "lease_renewals": 9,
+      "stream_marker_suppressed": false
+    },
+    "error": null,
+    "http_ms": 5423.6
+  },
+  "idempotent_replay": {
+    "events": {
+      "final": 1
+    },
+    "delta_chars": 0,
+    "marker_in_deltas": false,
+    "marker_in_joined": false,
+    "final_status": "completed",
+    "final_answer": "根据本次课程资料整理，插入排序（insertion sort）是一种简单的排序算法，其工作原理与手动整理一副牌的过程非常相似 [4]。\n\n它的基本做法是：在未排序区间选择一个基准元素，将该元素与其左侧已排序区间的元素逐一比较大小，并将该元素插入到正确的位置 [4]。\n\n插入排序的整体流程可以概括为：初始状态下，数组的第 1 个元素已完成排序；随后选取第 2 个元素作为 base，将其插入到正确位置后，数组的前 2 个元素已排序；再选取第 3 个元素作为 base，插入到正确位置后，数组的前 3 个元素已排序；以此类推，直到最后一个元素插入正确位置后，所有元素均已排序 [1]。\n\n在单次插入操作中，设基准元素为 base，需要将从目标索引到 base 之间的所有元素向右移动一位，然后将 base 赋值给目标索引 [1]。\n\n插入排序的时间复杂度为 O(n²)，并且是自适应排序：在最差情况下，每次插入操作分别需要循环 n−1、n−2、…、2、1 次，求和得到 (n−1)n/2，因此时间复杂度为 O(n²)；当输入数组完全有序时，插入排序达到最佳时间复杂度 O(n) [1][2]。\n\n插入排序的空间复杂度为 O(1)，属于原地排序：指针 i 和 j 使用常数大小的额外空间 [2]。\n\n插入排序是稳定排序：在插入操作过程中，会将元素插入到相等元素的右侧，不会改变它们的顺序 [2]。\n\n虽然插入排序的时间复杂度为 O(n²)，但由于单元操作相对较少，因此在小数据量的排序任务中非常受欢迎 [3]。在数据量较小时，插入排序通常比基于分治策略、时间复杂度为 O(n log n) 的快速排序更快，因为快速排序往往包含更多单元计算操作 [2]。\n\n实际上，许多编程语言（例如 Java）的内置排序函数采用了插入排序，大致思路是：对于长数组，采用基于分治策略的排序算法，例如快速排序；对于短数组，直接使用插入排序 [2]。",
+    "final_sources": 4,
+    "final_message_id": 576,
+    "metrics": {},
+    "error": null,
+    "http_ms": 26.4
+  },
+  "db_turns_242": [
+    {
+      "id": 304,
+      "status": "completed",
+      "error_code": null,
+      "assistant_message_id": 576
+    },
+    {
+      "id": 305,
+      "status": "insufficient_evidence",
+      "error_code": null,
+      "assistant_message_id": 578
+    }
+  ],
+  "db_messages_242": [
+    {
+      "id": 575,
+      "role": "user",
+      "status": "completed",
+      "head": "什么是插入排序"
+    },
+    {
+      "id": 576,
+      "role": "assistant",
+      "status": "completed",
+      "head": "根据本次课程资料整理，插入排序（insertion sort）是一种简单的排序算法，其工作原理与手动整理一副牌的过程非常"
+    },
+    {
+      "id": 577,
+      "role": "user",
+      "status": "completed",
+      "head": "量子计算在本课程资料里是怎么定义的？"
+    },
+    {
+      "id": 578,
+      "role": "assistant",
+      "status": "insufficient_evidence",
+      "head": "当前课程资料不足以回答这个问题"
+    }
+  ]
+}

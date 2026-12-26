@@ -478,3 +478,60 @@ HTTP E2E 重跑在展示账号 `gate2_demo` 产生的 7 条测试对话已由 `t
 `tests/test_gate5_contract.py` 增至 **23 项**（新增口径键名、页面区间重叠、held-out 标签核验、单变量一致性、对照/token/回退证据断言）。最终回归：unittest **145 OK**、pytest **145 passed + 353 subtests**（见 `logs/gate5_topk_final_tests.log`）、HTTP E2E **113/60**、浏览器 E2E **104/57 + 19 张截图哈希全不同**、`npm run build` exit 0。HTTP E2E 在展示账号产生的 6 条测试对话已清理，`gate2_demo` 仍 3 条干净历史。增量证据 `logs/gate5_topk_diff.patch` / `logs/gate5_topk_diff_stat.txt`、密钥扫描 `logs/gate5_topk_secret_scan.log`。
 
 边界：全部数字来自真实运行与真实落库，未伪造；未把关键词覆盖率当正确率、未把引用原文可定位性当语义支持率 100%、未把 Hit@5 当回答正确率；正确性不是单一模型自评，标注与复核均为维护者侧 AI 助手辅助、非人类评审；未做 UI 改动、未新增教师端、未做公网部署。
+
+---
+
+## 11.9 第 6 关批次 A：引用定位、真实流式回答、历史自动归类（2026-12-26）
+
+**范围**：只做批次 A（A1/A2/A3）。未改检索、`grounded-v3` prompt、chunk 800/120、`TOP_K=5`、`qwen3.8-flash`、50 题题集、冻结配置与评估实验；未重跑 50 题；未删除或伪造引用；未用"拿到完整答案后逐字打字"冒充流式；未在工作区外另起项目；**未进入批次 B**。
+
+### 11.9.1 A1 evidence anchor（真实定位粒度）
+
+`backend/app/rag/anchor.py` 用确定性文本匹配（difflib，不调用 LLM）从**含 [n] 的回答句子**匹配 chunk 中真实原文片段，得到 chunk 内局部字符偏移；`anchor_for_chunk()` 在 `message_sources` 写入的同一事务里，用导入时同一 PDF 解析器重建的**逐字符页码映射**算 `anchor_page`。迁移 `0003_message_sources_anchor.py` 已在真实库执行（`alembic_version=0003_message_sources_anchor`，5 列齐全）。旧消息由 `/sources/{id}` 用保存的答案+片段动态重算并持久化一次，失败则显式 `fallback`：完整片段 + 页码范围提示，不空白、不伪造高亮/页码。
+
+真实案例：消息 572 的 `[4]`（source 739，chunk 256）→ `anchor_page=217`、偏移 538–652，高亮"插入排序（insertion sort）…基准元素…"；`/sources/739` 返回 `pdf_url=/sources/739/file#page=217`；真 Chrome 打开 PDF 显示 **217 / 348**，页面正文即"11.4 插入排序"。同一 chunk 256 讲冒泡的引用（source 752，消息 580）→ 高亮"时间复杂度为𝑂(𝑛²)…冒泡…flag 优化"，不与插入排序段混淆；片段两侧原文均保留。另修一个真实前端 bug：后端偏移是 **Python 码点**索引，JS `String.slice` 是 UTF-16 码元索引，教材 chunk 里的数学斜体 `𝑂`/`𝑛` 是代理对，会使高亮校验失败；`SourcePanel.vue` 改用 `Array.from()` 按码点切分。当前库内 `matched=38`、`fallback=10`、旧行 `NULL=551`（按需动态重算）。
+
+### 11.9.2 A2 真正流式回答
+
+`backend/app/providers/generation.py` 增加 `GenerationStream`（`stream:true`，只转发 `delta.content`，`reasoning_content` 只计数不转发，不做中途重放）；`backend/app/rag/streaming.py` 的 `DeltaSanitizer` 缓冲跨 delta 的 `[` 片段、只放行本轮允许的 [n]、抑制 `INSUFFICIENT_EVIDENCE`；`ask_stream()` 发出 meta/stage/delta/final/error，最终文本、引用校验、`completed` 与 `message_sources` 只在 final 阶段由原 `_finalize()` 写入；原 `POST /chat` 仍走非流式 `ask()`。新增 `POST /chat/stream`（NDJSON，`fetch ReadableStream` + 60ms 节流渲染 + 自动滚动 + TTFT + final 清洗文本重渲染）；断开/失败由同线程 `gen.close()` 写 `failed`+`retryable`，租约心跳与 `client_request_id` 幂等继续有效。
+
+真实 HTTP（`logs/gate6_stream_http_final.json`）：正常问 116 个 delta（全部转发）、`ttft_ms=13359.39`、`total_ms=16723.67`、`lease_renewals=10`、`sources=4`，DB turn 318=`completed`；同 rid 重放得到同一 `message_id=596` 且无 delta；拒答轮 `stream_deltas=3`、`stream_deltas_forwarded=0`、**`stream_marker_suppressed=true`**、`insufficient_evidence`、无来源。中断轮 turn 310 最终为 `failed / GENERATION_FAILED`，不是 stale `pending` 租约（断开后约 0.25s 观察窗口内立即重试会拿到 `turn_in_progress` + `retryable:true`，随后同 rid 可接管；`logs/gate6_stream_stale_retry_evidence.json` 的 turn 307 已验证接管成功）。
+
+真 Chrome（`web/tests/browser_e2e_gate6.mjs`，`logs/gate6_browser_evidence.json`）：`03_stream_mid.png` 是 final 之前抓到的半句"根据本次课程资料整理：插入排序（…生成中·首字 5281 ms"；MutationObserver 记录到 30+ 个不同文本长度且全部发生在 `phase=streaming`；流式期间 `.cite-link` 数恒为 0、无无效大编号、无 marker 闪现；final 后 11 个真实可点击引用；拒答轮标记为"资料不足"且全程无 marker、无伪打字。**TTFT 仍慢（HTTP 13.36s / 浏览器 5.3–10.9s）**，按约束未改模型、未关思考，留作另开实验。
+
+### 11.9.3 A3 历史自动归类
+
+`web/src/utils/topics.ts` 纯前端确定性关键词规则（7 组），无 LLM、无 API、无迁移；`ChatView.vue` 增加"按主题 / 按时间"切换与组内时间倒序，占位标题归"其他"。真 Chrome 验收：插入/冒泡→排序算法，中序/遍历→树与遍历，期末/复习→复习与考试，TXT/PDF→课程资料使用，`新对话`→其他；7 组顺序、计数、组内时间倒序、切换到"今天/更早"再切回均通过。
+
+### 11.9.4 回归、证据与改动清单
+
+| 项 | 结果 |
+| --- | --- |
+| 单元测试 | `pytest -q` **158 passed + 353 subtests**（新增 `tests/test_gate6_batch_a.py` 13 项，含锚点/DeltaSanitizer/事件序列/UTF-16 偏移契约）；`logs/gate6_final_pytest.log` |
+| HTTP E2E（原有） | `tests/http_e2e_gate2.py` **113 记录 / 60 断言 PASS**；`logs/gate6_http_e2e_gate2.log` |
+| HTTP E2E（新增流式） | `tests/gate6_stream_http_verify.py` PASS；`logs/gate6_stream_http_final.json` |
+| 浏览器 E2E（真 Chrome，复审修正后重跑） | **59 断言 PASS，10 张截图哈希全不同**；`logs/gate6_browser_evidence.json`、`logs/gate6_browser_screenshots/` |
+| 前端构建 | `npm run build`（vue-tsc + vite）exit 0 |
+| 密钥扫描（复审修正后） | `logs/gate6_secret_scan.log`：**288 个文本交付文件、0 命中**，`env_in_diff=false`；`git diff`/`--cached`/untracked 三处均无 `.env`，`git check-ignore` 命中 `.gitignore:6:.env`。此前 2 处命中是 README §0 明文演示密码，已按复审要求删除，**不作为可接受命中保留** |
+
+真实浏览器证据：`logs/gate6_browser_evidence.json`（含 10 张截图 SHA-256、59 条断言、A1/A2/A3 逐项数据）、`logs/gate6_browser_e2e.log`、`logs/gate6_browser_screenshots/01..09_*.png`（01/02 主题分组、03 流式中间态、04 流式完成、05 拒答中间态、06 同 chunk 冒泡锚点、06b 冒泡片段局部放大、07 拒答完成、08 消息 572 [4] 锚点、09 PDF 217/348）、`logs/gate6_browser_e2e_run.log`。
+
+改动文件清单（代码/迁移）：
+`backend/app/rag/anchor.py`（新）、`backend/app/rag/streaming.py`（新）、`backend/alembic/versions/0003_message_sources_anchor.py`（新）、`backend/app/providers/generation.py`、`backend/app/rag/chat.py`、`backend/app/api/routes.py`、`web/src/api/client.ts`、`web/src/api/types.ts`、`web/src/components/SourcePanel.vue`、`web/src/views/ChatView.vue`、`web/src/styles.css`、`web/src/utils/topics.ts`（新）；新增测试与验收脚本 `tests/test_gate6_batch_a.py`、`tests/gate6_stream_http_verify.py`、`web/tests/browser_e2e_gate6.mjs`；文档 `PROGRESS.md` 本节。证据与日志均为新增/追加文件，不改动任何冻结评估资产。
+
+边界与未做：批次 B 未进入；未改提示词以支持新题/课外题；未改 RAG 参数或重跑 50 题；未做公网部署；`stream_marker_suppressed` 仅在拒答轮为 true；TTFT 慢的问题按要求另开实验，不在本批同时改模型/思考开关。密钥扫描必须 0 命中，README §0 早期明文密码已删除并轮换凭据，详见 §11.9.5。
+
+### 11.9.5 批次 A 复审修正（凭据阻断项 + 证据质量，2026-12-26）
+
+**复审结论**：A1 引用锚点、A3 历史归类通过；A2 真流式机制通过但等待体验未解决；README 明文密码为阻断项，修好并重扫为 0 命中前不 commit。
+
+1. **删除交付文本中的可登录凭据**：`README.md` §0 表格里 `gate2_demo` / `gate2_other` / `gate3_ui_qa` 的明文密码全部替换为 `<从本机 .env 读取>`，注明对应键名 `DEMO_STUDENT_PASSWORD` / `GATE3_QA_PASSWORD`；§4.2 环境变量表、§7 第 7 条、§0 说明文字同步改为"凭据只在 `.env`、脚本运行时读取、不写日志/证据"。顺带修正 `v1.0.0` 定位里"无流式输出"的过期表述，指向本节 §11.9。**没有把任何命中写成"已知可接受"。**
+2. **轮换已外泄凭据**：README §0 曾在 `11db93d` 提交并由用户明确要求推送到 `origin/main`（`854b2cb`），按复审"重新生成凭据"处理：用真实 Argon2id 路径重置 `gate2_demo`、`gate2_other`（共用 `DEMO_STUDENT_PASSWORD`）与 `gate3_ui_qa` 的密码哈希，更新本机 `.env` 的这两个键（不打印值）。真实 HTTP 验证：三个账号新密码登录 200、旧密码登录 401（`logs/gate6_credential_rotation_evidence.json`，不含密码值）。历史提交 `11db93d`/`854b2cb` 中残留的旧值仍在 Git 历史里但**已失效**；未改写提交历史，若需彻底清除可由维护者决定是否 force-push 重写。
+3. **扫描与 diff**：`python tests/gate4_secret_scan.py` → `logs/gate6_secret_scan.log`：**288 个文本交付文件、0 命中**，`env_in_diff=false`；`git diff`/`--cached`/untracked 三处均无 `.env`，`git check-ignore -v .env` → `.gitignore:6:.env`。另对 README、PROGRESS、浏览器/HTTP/轮换证据逐一检查 `.env` 中每个敏感值，均无出现。
+4. **截图证据复验发现并修掉一个真实 UI bug**：复审指出 `06_bubble_anchor.png` 显示插入排序段而 JSON 的 hit 是冒泡段。实测不是"滚动未完成"，而是 `SourcePanel.vue` 用 `hit.offsetTop` 计算 `box.scrollTop`，而 `<mark>` 的 `offsetParent` 是 `position:fixed` 的 `.source-panel`，导致**多滚了整个抽屉头部高度**：source 752 修复前 `scrollTop=720`（最大值），`hit_top_in_box=-173`，高亮完全在可见窗口之外。改为用 `getBoundingClientRect()` 相对差值计算后，752 为 `snippet_scroll_top=447.33`、`hit_top_in_box=100`、`hit_bottom_in_box=186`、`hit_visible_in_snippet=true`，UI 确实滚到"时间复杂度…冒泡…flag 优化"段；source 739 为 `632.67`、锚点 100–209px，同样完整可见。
+5. **取证时机**：`web/tests/browser_e2e_gate6.mjs` 新增 `settleDrawer()`：等待 `.source-panel` 的 `getAnimations()` 全部 finished + 400ms（覆盖 0.22s slide / 0.18s fade），再轮询 `scrollTop` 连续 3 次不变且 >0 才断言并截图；对 752 额外验证高亮矩形完整落在片段可见窗口内并新增局部截图 `06b_bubble_snippet_crop.png`。`06_bubble_anchor.png` 与 `08_demo_anchor_217.png` 均已重拍，无半透明重影。
+6. **重跑结果**：真 Chrome **59 断言 PASS / 10 张截图哈希全不同**（`logs/gate6_browser_evidence.json`）；`pytest -q` **158 passed + 353 subtests**；原 HTTP E2E **113 记录 / 60 断言**；`tests/gate6_stream_http_verify.py` PASS（172 delta 全转发、同 rid 重放 `message_id=640`、拒答 `stream_marker_suppressed=true`）；`npm run build` exit 0；密钥扫描 0 命中。
+
+**TTFT 未在本轮处理**：按复审要求不改模型、不做 `enable_thinking=false` 实验、不展示内部思维链。重采证据里 HTTP `ttft_ms=4753.64` / `total_ms=8904.72`、浏览器首字 7578ms，与上一轮 13359ms / 5281ms 差异说明**波动很大**，不能据此宣称提速；下一轮单独做"先记录 reasoning_tokens/TTFT、再单变量测非思考模式"的对照实验，质量退化明显则回退。当前仍如实标注 TTFT 慢。
+
+**状态**：修完 1–2（阻断项与证据复验）后等待用户确认再 git commit；**未进入批次 B**，未做 TTFT 实验，未改模型/检索/prompt/chunk/TopK/50 题题集/冻结配置。

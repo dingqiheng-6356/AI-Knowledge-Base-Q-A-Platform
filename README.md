@@ -2,7 +2,7 @@
 
 面向大学课程的 **RAG 学习与教学平台**：学生选择自己可见的课程，就该课程的课件/教材 PDF 与 TXT 提问，系统只用检索到的真实片段生成回答，并以 `[n]` 角标给出可点击的来源 —— 文件名、资料版本、PDF 物理页码与片段原文。资料中没有依据时明确拒答，而不是编造。
 
-V1 的定位是「能把一节课的资料变成可核对的问答」，不是通用聊天机器人：没有注册、没有学生上传、没有教师工作台、没有流式输出。资料由维护者在离线目录导入，向量化后按课程隔离检索；所有问答、引用、反馈都真实落在 PostgreSQL 里，可回放、可审计。
+V1 的定位是「能把一节课的资料变成可核对的问答」，不是通用聊天机器人：没有注册、没有学生上传、没有教师工作台。（逐段流式输出是 `v1.0.0` 之后的第 6 关批次 A 新增能力，见 `PROGRESS.md` §11.9。）资料由维护者在离线目录导入，向量化后按课程隔离检索；所有问答、引用、反馈都真实落在 PostgreSQL 里，可回放、可审计。
 
 **版本**：`v1.0.0`（第 0～5 关验收完成，冻结配置 `grounded-v3` / `TOP_K=5`）。
 
@@ -18,15 +18,15 @@ V1 的定位是「能把一节课的资料变成可核对的问答」，不是�
 | FastAPI 接口文档（Swagger UI） | http://127.0.0.1:8000/docs |
 | 健康检查 | http://127.0.0.1:8000/healthz |
 
-**本机演示账号**（由维护者 CLI 预置，密码来自本机 `.env`，系统没有注册入口）：
+**本机演示账号**（由维护者 CLI 预置，系统没有注册入口）：
 
 | 用途 | 账号 | 密码 |
 | --- | --- | --- |
-| 展示 / 日常体验（保留 3 条干净历史） | `gate2_demo` | `AdOAnNecdBKhN8MbgFCnlAhAz` |
-| 跨学生隔离验证 | `gate2_other` | `AdOAnNecdBKhN8MbgFCnlAhAz` |
-| 独立 QA 账号（浏览器 E2E 专用） | `gate3_ui_qa` | `QakvwDQr5uq2iOwOxJWbDxob55` |
+| 展示 / 日常体验（保留 3 条干净历史） | `gate2_demo` | `<从本机 .env 读取>`（`DEMO_STUDENT_PASSWORD`） |
+| 跨学生隔离验证 | `gate2_other` | `<从本机 .env 读取>`（`DEMO_STUDENT_PASSWORD`） |
+| 独立 QA 账号（浏览器 E2E 专用） | `gate3_ui_qa` | `<从本机 .env 读取>`（`GATE3_QA_PASSWORD`） |
 
-> 这些是**本机演示用学生账号密码**，只用于登录学生端；不含 API Key、JWT 密钥或数据库口令。若仓库要对外公开、或迁移到非本机环境，请删除本表并用 `create-student` 重新设置账号密码（生产环境还应置 `COOKIE_SECURE=true`）。
+> 交付文本**不包含任何可登录凭据**：账号名可公开，密码只保存在本机 `.env`（已被 `.gitignore` 排除），登录与 E2E 脚本均在运行时从 `.env` 读取，不写日志、不进证据文件。首次部署请用 `create-student` 自行设置密码（§4.5）；若账号密码曾随文本外发，应立即用 `create-student` 重置。生产环境还应置 `COOKIE_SECURE=true`。
 
 ---
 
@@ -43,6 +43,8 @@ V1 的定位是「能把一节课的资料变成可核对的问答」，不是�
 | 安全渲染 | `markdown-it(html:false)` → DOMPurify → DOM 增强，仅普通文本节点上的 `[n]` 变成引用按钮 |
 | 幂等与可恢复 | `client_request_id` 幂等；超时/502 后用同一 ID 重试，问题文本保留在输入框 |
 | 维护者离线导入 | CLI 登记文件 → worker 解析/切分/真实 Embedding/原子切换版本；幂等、租约心跳、失败重试 |
+
+以下功能清单以 `v1.0.0` 为准；第 6 关批次 A 追加的引用锚点定位、逐段流式回答与历史主题归类尚未并入本节，详见 `PROGRESS.md` §11.9。
 
 截图均为第 3 关 UI 改版后用真实浏览器（本机 Chrome + playwright-core）对运行中系统拍摄，位于 `logs/gate3_ui_screenshots/`，19 张截图哈希互不相同（证据见 `logs/gate3_ui_evidence.json`）。
 
@@ -171,7 +173,7 @@ cp .env.example .env      # .env 已被 .gitignore 忽略，绝不提交
 | Embedding | `EMBEDDING_API_KEY`、`EMBEDDING_BASE_URL`、`EMBEDDING_BASE_URL_ID`、`EMBEDDING_MODEL`、`EMBEDDING_MODEL_VERSION`、`EMBEDDING_DIM`（**以 `probe` 实测维度为准**） |
 | 生成 | `GENERATION_API_KEY`、`GENERATION_BASE_URL`、`GENERATION_BASE_URL_ID`、`GENERATION_MODEL` / `_MODEL_VERSION` |
 | 认证 | `JWT_SECRET`（随机生成）；`COOKIE_SECURE` 在生产置 `true` |
-| 测试专用（本机 `.env`，不提交；演示值见 §0） | `DEMO_STUDENT_PASSWORD`（HTTP E2E）、`GATE3_QA_USERNAME` / `GATE3_QA_PASSWORD`（浏览器 E2E 独立 QA 账号） |
+| 测试专用（只在本机 `.env`，不提交、不写进任何交付文本） | `DEMO_STUDENT_PASSWORD`（HTTP E2E）、`GATE3_QA_USERNAME` / `GATE3_QA_PASSWORD`（浏览器 E2E 独立 QA 账号）；账号名见 §0，**密码值从本机 `.env` 读取** |
 | 冻结配置（**不要改**） | `PROMPT_VERSION=grounded-v3`、`TOP_K=5`、`CHUNK_SIZE=800`、`CHUNK_OVERLAP=120`、`EMBEDDING_DIM=1024` |
 
 `app/dotenv.py` 会在 CLI 与 Alembic 启动时自动向上查找最近的 `.env` 并加载，结果只输出键名不输出值；已有 shell 环境变量优先。
@@ -289,10 +291,10 @@ PYTHONPATH=backend python tests/gate5_topk_token_usage.py           # 真实 tok
 1. **演示资料是自编的，不是真实考试范围**：`data/ingest/数据结构期末复习范围_演示用.pdf` 为项目自编 3 页案例资料，用于演示「资料明确写出教师/课程发布范围时才能回答」，`grounded-v3` 的 B 类问题约束也以此验证；它**不是任课教师发布的真实考试范围**。
 2. **Docker Compose / nginx / 公网部署未实测**：本机（2026-12-26）无 `docker` / `docker compose` 命令、无 Docker Desktop，`compose config`/`build`/`up` 与 `web/nginx.conf` 的容器代理**均未运行验证**；`docker-compose.yml`、`RUNBOOK_GATE1.md` 只是已编写的部署描述，不能据此声称部署通过。实际验证过的启动方式是本机 Python/Node 进程 + 本机 PostgreSQL/pgvector。
 3. **不夸大评测口径**：不把参考要点关键词覆盖率当正确率，不把引用原文可定位性当语义支持率，不把 Hit@5 当回答正确率；无答案 10/10 是 in-sample，held-out 只有 10 道负例，均不构成泛化保证；标注、复核与第二模型评审都不是独立第三方人类评审。
-4. **V1 功能边界**：无注册、无学生上传、无教师端、无流式输出、无关键词/混合检索、无重排序、无 OCR、无学情统计；资料仅 PDF/TXT。
+4. **V1 功能边界**：无注册、无学生上传、无教师端、无关键词/混合检索、无重排序、无 OCR、无学情统计；资料仅 PDF/TXT。（`v1.0.0` 无流式输出，第 6 关批次 A 已新增，但首字时间仍偏慢，见 `PROGRESS.md` §11.9。）
 5. **性能与成本**：同步生成，平均 HTTP 总耗时约 13 秒、p95 约 36 秒；`TOP_K` 提高会显著增加上下文与生成成本（见 §6）。
 6. **日志与证据文件较大**：`logs/` 保留了各关真实运行日志、diff、指标 JSON 与截图用于审计，包含业务数据但不包含凭据；`.env`、`web/node_modules/`、`.venv/`、`web/dist/`、`__pycache__/`、`.pytest_cache/` 与 `data/ingest/*`（演示 PDF 除外）、`data/storage/*` 均由 `.gitignore` 排除。
-7. **§0 明文列出本机演示账号密码**：仅为方便本机复现与演示而按交付要求写入 README；它们不是 API Key/JWT 密钥/数据库口令，但若仓库转为公开或换环境使用，应先删除该表并重置这些学生账号密码。
+7. **凭据与 Git 历史**：交付文本与代码不含 API Key、JWT 密钥、数据库口令或可登录学生密码。README §0 早期曾误列两个演示账号的明文密码并推送到远端，本轮已删除为 `<从本机 .env 读取>` 占位符并重置 `gate2_demo`、`gate3_ui_qa`（及共用密码的 `gate2_other`）的密码；历史提交里残留的旧值**已失效**。若仓库转为公开或迁移到非本机环境，仍建议用 `create-student` 再设一遍密码。
 
 ---
 

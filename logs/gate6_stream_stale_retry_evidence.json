@@ -1,0 +1,24 @@
+{
+  "events": {
+    "stage": 2,
+    "meta": 1,
+    "final": 1,
+    "delta": 150
+  },
+  "deltas": 150,
+  "error": null,
+  "final": "completed",
+  "turn_id": 307,
+  "message_id": 580,
+  "sources": 4,
+  "metrics": {
+    "ttft_ms": 4215.33,
+    "total_ms": 8015.61,
+    "generation_ms": 7650.14,
+    "stream_deltas": 150,
+    "stream_deltas_forwarded": 150,
+    "lease_renewals": 10,
+    "stream_marker_suppressed": false
+  },
+  "http_ms": 8994.2
+}

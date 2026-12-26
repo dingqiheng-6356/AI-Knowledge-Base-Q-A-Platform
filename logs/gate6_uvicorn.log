@@ -1,0 +1,409 @@
+INFO:     Started server process [39800]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54449 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54466 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54466 - "GET /sources/739 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54466 - "GET /sources/740 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52937 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52937 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52937 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52937 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52958 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52958 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52958 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52958 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     Started server process [5276]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53486 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53487 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53487 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53487 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53487 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     Started server process [23556]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60274 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60275 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60275 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60275 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60275 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60357 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     Started server process [47916]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53799 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53800 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53800 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53800 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53800 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56375 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62251 - "GET /courses/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62252 - "GET /courses/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53869 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53945 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53401 - "GET /courses/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53400 - "GET /courses/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50061 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50087 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55693 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55693 - "POST /chat/stream HTTP/1.1" 200 OK
+STREAM_INTERRUPT_FAILED turn=310
+INFO:     127.0.0.1:58900 - "GET /auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58901 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65058 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65059 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65061 - "GET /courses/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65060 - "GET /courses/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60740 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64663 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64664 - "GET /conversations/242 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63627 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54933 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54934 - "GET /conversations/243 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54935 - "GET /sources/752 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53130 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53131 - "GET /sources/752 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53132 - "GET /sources/739 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60116 - "GET /auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:60117 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60120 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60121 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60126 - "GET /courses/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60124 - "GET /courses/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60131 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60133 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60134 - "GET /conversations/243 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60135 - "GET /sources/752 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56621 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56636 - "GET /auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:56637 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56640 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56641 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56643 - "GET /courses/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56642 - "GET /courses/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56649 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56651 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56652 - "GET /conversations/243 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56653 - "GET /sources/752 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49616 - "GET /auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:49617 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49620 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49621 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49623 - "GET /courses/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49624 - "GET /courses/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49631 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49632 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49633 - "GET /conversations/243 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49634 - "GET /sources/752 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56731 - "GET /auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:56734 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56735 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56736 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56739 - "GET /courses/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56740 - "GET /courses/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56746 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56748 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56749 - "GET /conversations/243 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56757 - "GET /sources/752 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63546 - "GET /auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:57654 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57655 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57656 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60490 - "GET /courses/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60489 - "GET /courses/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53722 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49659 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49660 - "GET /conversations/242 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62320 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62321 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62322 - "GET /conversations/243 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62323 - "GET /sources/752 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56753 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49158 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63214 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62201 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50296 - "GET /conversations/246 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61832 - "GET /conversations/246 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51063 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54715 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54720 - "GET /conversations/246 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49166 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50985 - "GET /auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63148 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63149 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63150 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63151 - "GET /courses/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63152 - "GET /courses/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56960 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50366 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50367 - "GET /conversations/242 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65350 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57145 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57146 - "GET /conversations/243 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57147 - "GET /sources/752 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57148 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59880 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51334 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61986 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52782 - "GET /conversations/247 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62519 - "GET /conversations/247 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56755 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54211 - "GET /auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:62182 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62183 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62184 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62185 - "GET /courses/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62186 - "GET /courses/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55616 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54041 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54042 - "GET /conversations/242 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58108 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57121 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57122 - "GET /conversations/243 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57124 - "GET /sources/752 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57126 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62616 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57262 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52184 - "GET /conversations/248 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51668 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57328 - "GET /conversations/248 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58187 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53931 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50061 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63240 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54114 - "GET /conversations/249 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60183 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58010 - "GET /conversations/249 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57863 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60043 - "GET /auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:60044 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53610 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53611 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50871 - "GET /courses/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50872 - "GET /courses/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64658 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53156 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53157 - "GET /conversations/241 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53158 - "GET /sources/739 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53159 - "GET /sources/739/file HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52676 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52676 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52676 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52676 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52676 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52676 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "GET /courses HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:50932 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:50932 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "GET /courses/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "GET /sources/770 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "GET /sources/770/file HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "GET /conversations/252 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /feedback HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /feedback HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /feedback HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:50932 - "GET /conversations/252 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "GET /conversations/252 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "GET /sources/777 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "GET /sources/777/file HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50932 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50787 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50787 - "GET /conversations/252 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50787 - "GET /sources/770 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50787 - "GET /sources/770/file HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50787 - "POST /feedback HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50787 - "GET /sources/777 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50787 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /chat HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:50932 - "POST /chat HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:50932 - "POST /chat HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50789 - "POST /chat HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:50932 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "POST /auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50932 - "GET /auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51724 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51921 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51923 - "GET /sources/739 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51925 - "GET /sources/752 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51949 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51951 - "GET /sources/739 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51953 - "GET /sources/752 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57815 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57816 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:57817 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57818 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:57865 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57866 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:57867 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57868 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:57869 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57870 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52064 - "GET /auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52065 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52068 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52069 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52072 - "GET /courses/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52070 - "GET /courses/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52077 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52080 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52081 - "GET /conversations/243 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52082 - "GET /sources/752 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65372 - "GET /auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:65373 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65378 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65379 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65380 - "GET /courses/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65381 - "GET /courses/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65387 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65389 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65390 - "GET /conversations/243 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65391 - "GET /sources/752 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53115 - "GET /auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54429 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54430 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54431 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53233 - "GET /courses/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53234 - "GET /courses/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53569 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52262 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52263 - "GET /conversations/242 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52348 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51855 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51856 - "GET /conversations/243 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51857 - "GET /sources/752 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51859 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50795 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58662 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64612 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62722 - "GET /conversations/258 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64725 - "GET /conversations/258 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57226 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56175 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50987 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62327 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56488 - "GET /conversations/259 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58455 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53431 - "GET /conversations/259 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55983 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49188 - "GET /auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:49189 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61777 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61778 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56065 - "GET /courses/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56066 - "GET /courses/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65156 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65157 - "GET /conversations/241 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49862 - "GET /sources/739 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49863 - "GET /sources/739/file HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "GET /courses HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:49738 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:49738 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "GET /auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "GET /courses/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "GET /sources/796 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "GET /sources/796/file HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "GET /conversations/260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /feedback HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /feedback HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /feedback HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:49738 - "GET /conversations/260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "GET /conversations/260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "GET /sources/803 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "GET /sources/803/file HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49738 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57718 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57718 - "GET /conversations/260 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57718 - "GET /sources/796 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57718 - "GET /sources/796/file HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57718 - "POST /feedback HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57718 - "GET /sources/803 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57718 - "GET /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /chat HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:49738 - "POST /chat HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:49738 - "POST /chat HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57719 - "POST /chat HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:49738 - "POST /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "POST /auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49738 - "GET /auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:57739 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57739 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57739 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57739 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57739 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57739 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63525 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63527 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63536 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63538 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63540 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63542 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63547 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63549 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63553 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63555 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63580 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63582 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63584 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63586 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63588 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63590 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63592 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51727 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51731 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51733 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51735 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51744 - "POST /auth/login HTTP/1.1" 200 OK

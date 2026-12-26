@@ -1,0 +1,27 @@
+{
+  "conversation_id": 245,
+  "rid": "da990e2993164dab9c64fd09dd361cad",
+  "turn_id": 310,
+  "first_delta": "根据本次课程",
+  "after_disconnect": {
+    "status": "pending",
+    "error_code": null
+  },
+  "retry": {
+    "events": {
+      "error": 1
+    },
+    "status": null,
+    "message_id": null,
+    "turn_id": null,
+    "error": {
+      "status": "pending",
+      "code": "turn_in_progress",
+      "message": "chat failed",
+      "retryable": true,
+      "message_id": 584,
+      "turn_id": 310
+    },
+    "http_ms": 38.5
+  }
+}

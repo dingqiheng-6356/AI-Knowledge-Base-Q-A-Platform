@@ -92,6 +92,67 @@ function post<T>(path: string, payload?: unknown): Promise<T> {
   return request<T>(path, { method: 'POST', body: payload === undefined ? undefined : JSON.stringify(payload) })
 }
 
+export interface StreamEvent {
+  event: 'meta' | 'stage' | 'delta' | 'final' | 'error'
+  data: Record<string, unknown>
+  metrics?: Record<string, number>
+  http_equivalent?: number
+}
+
+/** Gate 6 A2: POST + fetch ReadableStream (EventSource cannot POST).
+ *  NDJSON events arrive as real provider deltas; never a fake typing effect.
+ */
+export async function chatStream(payload: {
+  course_id: number
+  conversation_id: number
+  question: string
+  client_request_id: string
+}, onEvent: (event: StreamEvent) => void): Promise<void> {
+  let response: Response
+  try {
+    response = await fetch(`${API_BASE}/chat/stream`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/x-ndjson' },
+      body: JSON.stringify(payload),
+    })
+  } catch (err) {
+    throw new ApiFailure(0, 'NETWORK_ERROR', String(err), true)
+  }
+  if (!response.ok) {
+    let body: Record<string, unknown> = {}
+    try { body = (await response.json()) as Record<string, unknown> } catch { /* non-JSON error */ }
+    if (response.status === 401) onUnauthorized()
+    throw new ApiFailure(response.status, String(body.code || `HTTP_${response.status}`),
+                         String(body.message || ''), Boolean(body.retryable))
+  }
+  if (!response.body) throw new ApiFailure(0, 'NETWORK_ERROR', 'no readable stream', true)
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+  const consume = (line: string): void => {
+    const text = line.trim()
+    if (!text) return
+    onEvent(JSON.parse(text) as StreamEvent)
+  }
+  try {
+    while (true) {
+      const { done, value } = await reader.read()
+      buffer += decoder.decode(value, { stream: !done })
+      let cut: number
+      while ((cut = buffer.indexOf('\n')) >= 0) {
+        consume(buffer.slice(0, cut))
+        buffer = buffer.slice(cut + 1)
+      }
+      if (done) break
+    }
+    consume(buffer)   // last line without a trailing newline
+  } catch (err) {
+    if (err instanceof ApiFailure) throw err
+    throw new ApiFailure(0, 'NETWORK_ERROR', String(err), true)
+  }
+}
+
 export const api = {
   // Password is only read from the login form in memory: never logged,
   // persisted, put in a URL or included in any evidence file.

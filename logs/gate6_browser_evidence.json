@@ -1,0 +1,553 @@
+{
+  "base": "http://127.0.0.1:5173",
+  "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "started_at": "2026-12-26T02:45:00.140Z",
+  "accounts": {
+    "qa": "gate3_ui_qa",
+    "demo": "gate2_demo",
+    "passwords_in_evidence": false
+  },
+  "checks": {
+    "a3": {
+      "topicGroups": [
+        "排序算法",
+        "树与遍历",
+        "复杂度分析",
+        "线性结构",
+        "复习与考试",
+        "课程资料使用",
+        "其他"
+      ],
+      "caseResults": [
+        {
+          "needle": "什么是插入排序",
+          "expected": "排序算法",
+          "count": 4,
+          "groups": [
+            "排序算法"
+          ],
+          "declared": [
+            "排序算法"
+          ]
+        },
+        {
+          "needle": "冒泡排序的基本流程",
+          "expected": "排序算法",
+          "count": 2,
+          "groups": [
+            "排序算法"
+          ],
+          "declared": [
+            "排序算法"
+          ]
+        },
+        {
+          "needle": "中序遍历是什么",
+          "expected": "树与遍历",
+          "count": 17,
+          "groups": [
+            "树与遍历"
+          ],
+          "declared": [
+            "树与遍历"
+          ]
+        },
+        {
+          "needle": "前序、中序、后序遍历的共同点",
+          "expected": "树与遍历",
+          "count": 2,
+          "groups": [
+            "树与遍历"
+          ],
+          "declared": [
+            "树与遍历"
+          ]
+        },
+        {
+          "needle": "期末复习重点是什么",
+          "expected": "复习与考试",
+          "count": 3,
+          "groups": [
+            "复习与考试"
+          ],
+          "declared": [
+            "复习与考试"
+          ]
+        },
+        {
+          "needle": "TXT 资料能跳转到 PDF",
+          "expected": "课程资料使用",
+          "count": 7,
+          "groups": [
+            "课程资料使用"
+          ],
+          "declared": [
+            "课程资料使用"
+          ]
+        },
+        {
+          "needle": "新对话",
+          "expected": "其他",
+          "count": 1,
+          "groups": [
+            "其他"
+          ],
+          "declared": [
+            "其他"
+          ]
+        }
+      ],
+      "groupCounts": [
+        {
+          "label": "排序算法",
+          "count": 44
+        },
+        {
+          "label": "树与遍历",
+          "count": 38
+        },
+        {
+          "label": "复杂度分析",
+          "count": 16
+        },
+        {
+          "label": "线性结构",
+          "count": 14
+        },
+        {
+          "label": "复习与考试",
+          "count": 25
+        },
+        {
+          "label": "课程资料使用",
+          "count": 7
+        },
+        {
+          "label": "其他",
+          "count": 40
+        }
+      ],
+      "timeOrder": {
+        "排序算法": true,
+        "树与遍历": true,
+        "复杂度分析": true,
+        "线性结构": true,
+        "复习与考试": true,
+        "课程资料使用": true,
+        "其他": true
+      },
+      "timeGroups": [
+        "今天",
+        "更早"
+      ],
+      "screenshots": [
+        "01_topics.png",
+        "02_topics_time.png"
+      ]
+    },
+    "a1_same_chunk_bubble": {
+      "index": "[4]",
+      "hit": "‧ 时间复杂度为𝑂(𝑛2)、自适应排序：各轮“冒泡”遍历的数组长度依次为𝑛−1、𝑛−2、…、2、1 ，\n总和为(𝑛−1)𝑛/2 。在引入flag 优化后，最佳时间复杂度可达到𝑂(𝑛) 。",
+      "anchorPage": "物理第 217 页（原文高亮）",
+      "snippetTail": "将从目标索引到base 之间的所有\n元素向右移动一位，然后将base 赋值给目标索引。\n图11‑6 单次插入操作\n11.4.1 算法流程\n插入排序的整体流程如图11‑7 所示。\n\n",
+      "pdfButton": "在新标签打开 PDF 第 217 页",
+      "hint": "已定位到物理第 217 页的对应原文；本引用对应片段覆盖第 216–217 页，请核对完整片段或跳转对应页。",
+      "scroll_check": {
+        "snippet_scroll_top": 447.3333435058594,
+        "snippet_scroll_height": 1018,
+        "snippet_client_height": 299,
+        "hit_top_in_box": 100,
+        "hit_bottom_in_box": 186,
+        "hit_visible_in_snippet": true,
+        "hit_text_head": "‧ 时间复杂度为𝑂(𝑛2)、自适应排序：各轮“冒泡”遍历的数组长度依次为𝑛−1、𝑛−2、…、"
+      },
+      "screenshots": [
+        "06_bubble_anchor.png",
+        "06b_bubble_snippet_crop.png"
+      ]
+    },
+    "a2_stream": {
+      "question": "什么是插入排序",
+      "mid": {
+        "phase": "streaming",
+        "deltas": 9,
+        "ttft_ms": 7578,
+        "visible_chars": 40,
+        "final_turn_present": false,
+        "samples": [
+          {
+            "t": 1798253110643,
+            "phase": "streaming",
+            "len": 17,
+            "deltas": 3
+          },
+          {
+            "t": 1798253110766,
+            "phase": "streaming",
+            "len": 40,
+            "deltas": 5
+          }
+        ],
+        "citeDuringStream": 0,
+        "markerDuringStream": 0,
+        "invalidDuringStream": 0
+      },
+      "after": {
+        "samples": [
+          {
+            "t": 1798253110643,
+            "phase": "streaming",
+            "len": 17,
+            "deltas": 3
+          },
+          {
+            "t": 1798253110766,
+            "phase": "streaming",
+            "len": 40,
+            "deltas": 5
+          },
+          {
+            "t": 1798253110866,
+            "phase": "streaming",
+            "len": 77,
+            "deltas": 13
+          },
+          {
+            "t": 1798253110950,
+            "phase": "streaming",
+            "len": 100,
+            "deltas": 17
+          },
+          {
+            "t": 1798253111107,
+            "phase": "streaming",
+            "len": 130,
+            "deltas": 22
+          },
+          {
+            "t": 1798253111203,
+            "phase": "streaming",
+            "len": 153,
+            "deltas": 27
+          },
+          {
+            "t": 1798253111352,
+            "phase": "streaming",
+            "len": 195,
+            "deltas": 34
+          },
+          {
+            "t": 1798253111464,
+            "phase": "streaming",
+            "len": 209,
+            "deltas": 37
+          },
+          {
+            "t": 1798253111544,
+            "phase": "streaming",
+            "len": 227,
+            "deltas": 40
+          },
+          {
+            "t": 1798253111644,
+            "phase": "streaming",
+            "len": 269,
+            "deltas": 47
+          },
+          {
+            "t": 1798253111787,
+            "phase": "streaming",
+            "len": 301,
+            "deltas": 53
+          },
+          {
+            "t": 1798253111861,
+            "phase": "streaming",
+            "len": 324,
+            "deltas": 57
+          },
+          {
+            "t": 1798253111969,
+            "phase": "streaming",
+            "len": 349,
+            "deltas": 62
+          },
+          {
+            "t": 1798253112079,
+            "phase": "streaming",
+            "len": 363,
+            "deltas": 65
+          },
+          {
+            "t": 1798253112160,
+            "phase": "streaming",
+            "len": 385,
+            "deltas": 71
+          },
+          {
+            "t": 1798253112265,
+            "phase": "streaming",
+            "len": 403,
+            "deltas": 75
+          },
+          {
+            "t": 1798253112365,
+            "phase": "streaming",
+            "len": 420,
+            "deltas": 80
+          },
+          {
+            "t": 1798253112462,
+            "phase": "streaming",
+            "len": 444,
+            "deltas": 85
+          },
+          {
+            "t": 1798253112576,
+            "phase": "streaming",
+            "len": 458,
+            "deltas": 88
+          },
+          {
+            "t": 1798253112677,
+            "phase": "streaming",
+            "len": 487,
+            "deltas": 94
+          },
+          {
+            "t": 1798253112838,
+            "phase": "streaming",
+            "len": 519,
+            "deltas": 100
+          },
+          {
+            "t": 1798253112918,
+            "phase": "streaming",
+            "len": 537,
+            "deltas": 103
+          },
+          {
+            "t": 1798253113012,
+            "phase": "streaming",
+            "len": 571,
+            "deltas": 110
+          },
+          {
+            "t": 1798253113097,
+            "phase": "streaming",
+            "len": 592,
+            "deltas": 114
+          },
+          {
+            "t": 1798253113182,
+            "phase": "streaming",
+            "len": 594,
+            "deltas": 115
+          },
+          {
+            "t": 1798253113258,
+            "phase": "streaming",
+            "len": 617,
+            "deltas": 119
+          },
+          {
+            "t": 1798253113431,
+            "phase": "streaming",
+            "len": 658,
+            "deltas": 127
+          },
+          {
+            "t": 1798253113519,
+            "phase": "streaming",
+            "len": 672,
+            "deltas": 130
+          },
+          {
+            "t": 1798253113753,
+            "phase": "streaming",
+            "len": 723,
+            "deltas": 139
+          },
+          {
+            "t": 1798253113825,
+            "phase": "streaming",
+            "len": 728,
+            "deltas": 140
+          },
+          {
+            "t": 1798253113920,
+            "phase": "streaming",
+            "len": 768,
+            "deltas": 148
+          },
+          {
+            "t": 1798253114016,
+            "phase": "streaming",
+            "len": 788,
+            "deltas": 151
+          },
+          {
+            "t": 1798253114162,
+            "phase": "streaming",
+            "len": 813,
+            "deltas": 155
+          },
+          {
+            "t": 1798253114284,
+            "phase": "streaming",
+            "len": 841,
+            "deltas": 160
+          },
+          {
+            "t": 1798253114294,
+            "phase": "final",
+            "len": 841,
+            "deltas": 160
+          }
+        ],
+        "citeDuringStream": 0,
+        "markerDuringStream": 0,
+        "invalidDuringStream": 0,
+        "answer_chars": 841,
+        "cite_links": 21,
+        "status_pill": "已回答",
+        "page_text_has_marker": false
+      },
+      "mid_shot": "logs/gate6_browser_screenshots/03_stream_mid.png",
+      "growing_samples": 34,
+      "screenshots": [
+        "logs/gate6_browser_screenshots/03_stream_mid.png",
+        "logs/gate6_browser_screenshots/04_stream_final.png"
+      ]
+    },
+    "a2_refusal": {
+      "question": "量子计算在本课程资料里是怎么定义的？",
+      "mid": {
+        "phase": "pending",
+        "deltas": 0,
+        "ttft_ms": 0,
+        "visible_chars": 0,
+        "final_turn_present": false,
+        "samples": [],
+        "citeDuringStream": 0,
+        "markerDuringStream": 0,
+        "invalidDuringStream": 0
+      },
+      "after": {
+        "samples": [
+          {
+            "t": 1798253118079,
+            "phase": "final",
+            "len": 16,
+            "deltas": 0
+          }
+        ],
+        "citeDuringStream": 0,
+        "markerDuringStream": 0,
+        "invalidDuringStream": 0,
+        "answer_chars": 16,
+        "cite_links": 0,
+        "status_pill": "资料不足",
+        "page_text_has_marker": false
+      },
+      "mid_shot": "logs/gate6_browser_screenshots/05_refusal_mid.png",
+      "screenshots": [
+        "logs/gate6_browser_screenshots/05_refusal_mid.png",
+        "logs/gate6_browser_screenshots/07_refusal_final.png"
+      ]
+    },
+    "a1_demo_anchor_scroll": {
+      "snippet_scroll_top": 632.6666870117188,
+      "snippet_scroll_height": 1018,
+      "snippet_client_height": 299,
+      "hit_top_in_box": 100,
+      "hit_bottom_in_box": 209,
+      "hit_visible_in_snippet": true,
+      "hit_text_head": "插入排序（insertion sort）是一种简单的排序算法，它的工作原理与手动整理一副牌的过程非常",
+      "screenshot": "08_demo_anchor_217.png",
+      "drawer_animation_waited": true
+    },
+    "a1_pdf": {
+      "url": "http://127.0.0.1:5173/api/sources/739/file#page=217",
+      "indicator": {},
+      "screenshot": "logs/gate6_browser_screenshots/09_pdf_217_of_348.png",
+      "pdf_total_pages_verified_offline": 348
+    }
+  },
+  "finished_at": "2026-12-26T02:45:24.295Z",
+  "assertions": [
+    "主题组标签全部来自约定的 7 组",
+    "主题组按约定顺序展示",
+    "历史中存在「什么是插入排序」对话",
+    "「什么是插入排序」归入「排序算法」",
+    "「什么是插入排序」的 data-topic 与所在组一致",
+    "历史中存在「冒泡排序的基本流程」对话",
+    "「冒泡排序的基本流程」归入「排序算法」",
+    "「冒泡排序的基本流程」的 data-topic 与所在组一致",
+    "历史中存在「中序遍历是什么」对话",
+    "「中序遍历是什么」归入「树与遍历」",
+    "「中序遍历是什么」的 data-topic 与所在组一致",
+    "历史中存在「前序、中序、后序遍历的共同点」对话",
+    "「前序、中序、后序遍历的共同点」归入「树与遍历」",
+    "「前序、中序、后序遍历的共同点」的 data-topic 与所在组一致",
+    "历史中存在「期末复习重点是什么」对话",
+    "「期末复习重点是什么」归入「复习与考试」",
+    "「期末复习重点是什么」的 data-topic 与所在组一致",
+    "历史中存在「TXT 资料能跳转到 PDF」对话",
+    "「TXT 资料能跳转到 PDF」归入「课程资料使用」",
+    "「TXT 资料能跳转到 PDF」的 data-topic 与所在组一致",
+    "历史中存在「新对话」对话",
+    "「新对话」归入「其他」",
+    "「新对话」的 data-topic 与所在组一致",
+    "每组计数与实际条目数一致",
+    "组内按时间倒序展示",
+    "可切换到按时间查看",
+    "可切回按主题查看",
+    "消息 580 的 [4] 可点击（source 752）",
+    "来源抽屉滚动已稳定后取证",
+    "抽屉已自动滚动到锚点（snippet_scroll_top>0）",
+    "source 752 的 UI 真的滚到冒泡段（高亮片段完整落在可见窗口内）",
+    "可见窗口顶部附近的锚点是冒泡段而非插入排序段",
+    "同 chunk 的冒泡引用高亮冒泡原文而非插入排序",
+    "冒泡引用高亮不误定位到插入排序段落",
+    "冒泡引用给出真实物理页",
+    "其他原文作为上下文保留",
+    "收到 final 之前已处于 streaming 阶段",
+    "生成完成前页面上已出现回答文本",
+    "中途抓到的 DOM 变化全部发生在 final 之前",
+    "回答文本在生成期间多次增长（真流式，非打字机伪装）",
+    "记录了真实首字时间 TTFT",
+    "流式期间失效引用不会变成可点击引用",
+    "流式期间未出现无效大编号引用",
+    "正常回答不闪内部标记",
+    "final 之后以清洗文本与真实来源重渲染",
+    "拒答过程中 INSUFFICIENT_EVIDENCE 标记不闪给学生",
+    "拒答轮没有伪装的逐字文本",
+    "拒答轮显示为资料不足",
+    "对话 241「举几个例子」一轮含 source 739 的 [4]",
+    "来源抽屉滚动已稳定后取证",
+    "抽屉已自动滚动到锚点（snippet_scroll_top>0）",
+    "消息 572 [4] 的插入排序锚点滚动后完整可见（无半透明重影）",
+    "来源抽屉对应 [4]",
+    "直接高亮「插入排序（insertion sort）…基准元素…」原文",
+    "引用定位为物理第 217 页",
+    "抽屉打开后已滚动到锚点（不是停在片段开头）",
+    "冒泡/插入两侧原文都作为上下文保留，未删除引用",
+    "PDF 按钮指向第 217 页",
+    "新标签打开该引用自己版本的 PDF 并定位 #page=217"
+  ],
+  "screenshot_sha256": {
+    "01_topics.png": "a034015a2e47577864b2f9e10725c01bc2762326cd334b9cc5452466c3ede4ef",
+    "02_topics_time.png": "84ca12fd8ccc35f5ac68d6b9213f8c3e76c20d252b2e16ede2901b50a75c35ab",
+    "06_bubble_anchor.png": "71b2901815879273fe0cdc5d60990de15413ee9511115159b0962ebc6ef262a3",
+    "06b_bubble_snippet_crop.png": "2cfd59721b17e0a0131c330ef61375c68320ba5e0898946406410795acf990a3",
+    "03_stream_mid.png": "39216206f81cdd3ebefd74580a142e90cbb5295e101058b2146f6637e1dc35f2",
+    "04_stream_final.png": "d143ef22d7974f27b9470afb3e1facea28fd9635023cd00a872ee4c1899bf7c2",
+    "05_refusal_mid.png": "b608bf1ed80e48a44cddf2f61c745c8dc77b8a7ce7c2524d9064d63e2dd32c1d",
+    "07_refusal_final.png": "5993539f6c4682457b2fb83db75d75bd3a7e5108c552c63d2a2c552df4d9e6d0",
+    "08_demo_anchor_217.png": "f62f36e78186804010e224d799eed920a2b916958d9d26d27077f51280f2b2bd",
+    "09_pdf_217_of_348.png": "f88bab8abe759dd244e65d73664233ccd5c2f1e74dd5b77f434f6b513aaf5db1"
+  },
+  "failure": null,
+  "ok": true
+}

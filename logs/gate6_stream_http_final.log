@@ -1,0 +1,4 @@
+answer_stream OK {'meta': 1, 'stage': 2, 'delta': 172, 'final': 1} {'ttft_ms': 4753.64, 'total_ms': 8904.72, 'generation_ms': 8581.93, 'stream_deltas': 172, 'stream_deltas_forwarded': 172, 'lease_renewals': 10, 'stream_marker_suppressed': False}
+idempotent_replay OK 640
+refusal_stream OK {'meta': 1, 'stage': 2, 'final': 1} {'total_ms': 2680.71, 'generation_ms': 2329.88, 'stream_deltas': 2, 'stream_deltas_forwarded': 0, 'lease_renewals': 9, 'stream_marker_suppressed': True}
+GATE6_STREAM_HTTP PASS -> D:\AI Knowledge Base Q&A Platform\logs\gate6_stream_http_final.json

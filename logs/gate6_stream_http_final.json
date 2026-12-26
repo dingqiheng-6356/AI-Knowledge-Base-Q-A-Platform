@@ -1,0 +1,112 @@
+{
+  "base": "http://127.0.0.1:8000",
+  "model_from_env": "qwen3.8-flash",
+  "prompt_version": "grounded-v3",
+  "password_in_evidence": false,
+  "login_status": 200,
+  "answer_stream": {
+    "events": {
+      "meta": 1,
+      "stage": 2,
+      "delta": 172,
+      "final": 1
+    },
+    "delta_chars": 929,
+    "marker_in_deltas": false,
+    "marker_in_final": false,
+    "final_status": "completed",
+    "final_message_id": 640,
+    "final_sources": 4,
+    "metrics": {
+      "ttft_ms": 4753.64,
+      "total_ms": 8904.72,
+      "generation_ms": 8581.93,
+      "stream_deltas": 172,
+      "stream_deltas_forwarded": 172,
+      "lease_renewals": 10,
+      "stream_marker_suppressed": false
+    },
+    "error": null,
+    "http_ms": 8986.8
+  },
+  "idempotent_replay": {
+    "events": {
+      "final": 1
+    },
+    "delta_chars": 0,
+    "marker_in_deltas": false,
+    "marker_in_final": false,
+    "final_status": "completed",
+    "final_message_id": 640,
+    "final_sources": 4,
+    "metrics": {},
+    "error": null,
+    "http_ms": 14.12
+  },
+  "refusal_stream": {
+    "events": {
+      "meta": 1,
+      "stage": 2,
+      "final": 1
+    },
+    "delta_chars": 0,
+    "marker_in_deltas": false,
+    "marker_in_final": false,
+    "final_status": "insufficient_evidence",
+    "final_message_id": 642,
+    "final_sources": 0,
+    "metrics": {
+      "total_ms": 2680.71,
+      "generation_ms": 2329.88,
+      "stream_deltas": 2,
+      "stream_deltas_forwarded": 0,
+      "lease_renewals": 9,
+      "stream_marker_suppressed": true
+    },
+    "error": null,
+    "http_ms": 2703.32
+  },
+  "db_state": {
+    "turns": [
+      {
+        "id": 310,
+        "status": "failed",
+        "error_code": "GENERATION_FAILED",
+        "assistant_message_id": 584
+      },
+      {
+        "id": 345,
+        "status": "completed",
+        "error_code": null,
+        "assistant_message_id": 640
+      },
+      {
+        "id": 347,
+        "status": "insufficient_evidence",
+        "error_code": null,
+        "assistant_message_id": 642
+      }
+    ],
+    "assistant_messages": [
+      {
+        "id": 584,
+        "role": "assistant",
+        "status": "failed",
+        "head": ""
+      },
+      {
+        "id": 640,
+        "role": "assistant",
+        "status": "completed",
+        "head": "根据本次课程资料整理，插入排序是一种简单的排序算法，其工作原理与手动整理一副牌的"
+      },
+      {
+        "id": 642,
+        "role": "assistant",
+        "status": "insufficient_evidence",
+        "head": "当前课程资料不足以回答这个问题"
+      }
+    ]
+  },
+  "ok": true
+}

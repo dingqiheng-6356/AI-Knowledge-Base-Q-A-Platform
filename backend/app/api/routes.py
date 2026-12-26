@@ -6,10 +6,14 @@ student_id = :current (from the verified JWT); a miss is 404, never 403.
 
 from __future__ import annotations
 
+import asyncio
+import json
+import threading
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from starlette.background import BackgroundTask
 from sqlalchemy import text
 
 from app.api.auth import current_student, issue_token
@@ -18,7 +22,9 @@ from app.api.errors import (ApiError, chat_error_body, chat_http_status,
 from app.api.schemas import (ChatRequest, CreateConversationRequest,
                              FeedbackRequest, LoginRequest)
 from app.api.state import auth_config, get_engine, get_settings
-from app.rag.chat import _sources, ask
+from app.rag.anchor import (AnchorResult, find_anchor, page_for_local_offset,
+                            page_hint, page_intervals)
+from app.rag.chat import _sources, ask, ask_stream
 
 router = APIRouter()
 PARSE_LIMITATIONS = "首版仅支持文字型 PDF / TXT；扫描件、图表与公式可能无法提取，TXT 无物理页码。"
@@ -167,17 +173,22 @@ def get_conversation(conversation_id: int, student: dict = Depends(current_stude
     return {"conversation": _dict(conv), "messages": messages, "turns": turns}
 
 
-@router.post("/chat")
-def chat(body: ChatRequest, student: dict = Depends(current_student)):
-    settings = get_settings()
-    engine = get_engine()
-    with engine.connect() as conn:
+def _check_chat_scope(body: ChatRequest, student: dict) -> None:
+    """Same ownership check for /chat and /chat/stream (§6.1/§6.4)."""
+    with get_engine().connect() as conn:
         conv = conn.execute(text("""
             SELECT 1 FROM conversations WHERE id=:i AND student_id=:s AND course_id=:c
         """), {"i": body.conversation_id, "s": student["student_id"],
                "c": body.course_id}).scalar()
     if not conv:
         raise ApiError(404, "NOT_FOUND", "course/conversation mismatch or not found")
+
+
+@router.post("/chat")
+def chat(body: ChatRequest, student: dict = Depends(current_student)):
+    settings = get_settings()
+    engine = get_engine()
+    _check_chat_scope(body, student)
     result = ask(engine, settings, student_id=student["student_id"],
                  course_id=body.course_id, conversation_id=body.conversation_id,
                  question=body.question, client_request_id=body.client_request_id)
@@ -187,17 +198,86 @@ def chat(body: ChatRequest, student: dict = Depends(current_student)):
     return JSONResponse(status_code=status_code, content=chat_error_body(result))
 
 
+@router.post("/chat/stream")
+async def chat_stream(body: ChatRequest, request: Request,
+                      student: dict = Depends(current_student)):
+    """Gate 6 A2: real NDJSON streaming turn (POST /chat stays untouched).
+
+    Events: meta / stage / delta / final / error. delta is sanitized upstream
+    (allowed [n] only, no INSUFFICIENT_EVIDENCE marker). The final answer and
+    message_sources are written only after generation + citation validation.
+    """
+    settings = get_settings()
+    engine = get_engine()
+    _check_chat_scope(body, student)
+
+    # Detect a real client disconnect while a sync generator is consumed in the
+    # threadpool: on disconnect, close the turn generator in that SAME thread so
+    # ask_stream's finally writes a retryable failed turn instead of leaving a
+    # stale pending lease (or writing a completed answer nobody received).
+    disconnected = threading.Event()
+
+    async def watch_disconnect():
+        while not disconnected.is_set():
+            if await request.is_disconnected():
+                disconnected.set()
+                return
+            await asyncio.sleep(0.25)
+
+    watcher = asyncio.create_task(watch_disconnect())
+
+    def events():
+        gen = ask_stream(engine, settings, student_id=student["student_id"],
+                         course_id=body.course_id,
+                         conversation_id=body.conversation_id,
+                         question=body.question,
+                         client_request_id=body.client_request_id,
+                         stream=True)
+        try:
+            for event in gen:
+                if disconnected.is_set():
+                    gen.close()   # same thread -> GeneratorExit -> _fail (retryable)
+                    return
+                name, data = event["event"], event["data"]
+                if name == "final":
+                    payload = chat_success_body(data)
+                    latency = (data.get("diagnostics") or {}).get("latency_ms") or {}
+                    out = {"event": "final", "data": payload,
+                           "metrics": {k: latency[k] for k in
+                                       ("ttft_ms", "total_ms", "generation_ms",
+                                        "stream_deltas", "stream_deltas_forwarded",
+                                        "lease_renewals", "stream_marker_suppressed")
+                                       if k in latency}}
+                elif name == "error":
+                    out = {"event": "error", "data": chat_error_body(data),
+                           "http_equivalent": chat_http_status(data)}
+                else:
+                    out = event
+                yield json.dumps(out, ensure_ascii=False) + "\n"
+        finally:
+            gen.close()
+
+    return StreamingResponse(events(), media_type="application/x-ndjson",
+                             headers={"Cache-Control": "no-cache",
+                                      "X-Accel-Buffering": "no"},
+                             background=BackgroundTask(watcher.cancel))
+
+
 def _owned_source(conn, source_id: int, student_id: int) -> dict:
     """Single ownership chain used by both /sources and its controlled file."""
     row = conn.execute(text("""
         SELECT ms.id AS source_id, ms.message_id, ms.citation_index, ms.chunk_id,
                ms.document_version_id, ms.document_id, ms.version_no,
                ms.source_filename, ms.page_start, ms.page_end, ms.snippet,
+               ms.anchor_text, ms.anchor_page, ms.anchor_char_start,
+               ms.anchor_char_end, ms.anchor_status,
+               m.content AS answer, ck.char_start AS chunk_char_start,
                dv.storage_path, dv.storage_available, dv.source_filename AS version_filename
           FROM message_sources ms
           JOIN messages m          ON m.id=ms.message_id
           JOIN conversations c    ON c.id=m.conversation_id
           JOIN document_versions dv ON dv.id=ms.document_version_id
+          JOIN chunks ck           ON ck.id=ms.chunk_id
          WHERE ms.id=:i AND c.student_id=:s AND m.role='assistant'
     """), {"i": source_id, "s": student_id}).mappings().first()
     if row is None:
@@ -205,20 +285,86 @@ def _owned_source(conn, source_id: int, student_id: int) -> dict:
     return _dict(row)
 
 
+ANCHOR_KEYS = ("anchor_text", "anchor_page", "anchor_char_start",
+               "anchor_char_end", "anchor_status")
+
+
+def _anchor_for_source(conn, src: dict, source_format: str) -> dict:
+    """Gate 6 A1: saved anchor, or an honest on-the-fly anchor for old rows.
+
+    Old messages (including the frozen v3 baseline) have NULL anchor columns.
+    They are recomputed from the REAL saved answer + snippet + PDF page map and
+    persisted once. A failure is an explicit fallback: whole snippet + page
+    range hint, never a blank panel and never an invented highlight/page.
+    """
+    def pack(result: AnchorResult, hint: str) -> dict:
+        out = result.as_columns()
+        out["page_hint"] = hint
+        return out
+
+    def fallback(reason: str = "legacy_or_unmatched") -> dict:
+        return pack(AnchorResult("fallback", None, None, None, None, reason=reason),
+                    page_hint(src["page_start"], src["page_end"]))
+
+    status = src.get("anchor_status")
+    if status == "matched" and src.get("anchor_page") and src.get("anchor_text"):
+        page = src["anchor_page"]
+        hint = (f"已定位到物理第 {page} 页的对应原文；"
+                + page_hint(src["page_start"], src["page_end"]))
+        return pack(AnchorResult(status="matched", anchor_text=src["anchor_text"],
+                                 anchor_char_start=src["anchor_char_start"],
+                                 anchor_char_end=src["anchor_char_end"],
+                                 anchor_page=page, reason="saved_anchor"), hint)
+    if status == "fallback":
+        return fallback("saved_fallback")
+
+    result = find_anchor(src.get("answer") or "", src.get("snippet") or "",
+                         src["citation_index"])
+    if result.status == "matched" and source_format == "pdf" and src.get("storage_path"):
+        intervals = page_intervals(str(src["storage_path"]))
+        page = page_for_local_offset(intervals, src.get("chunk_char_start"),
+                                     result.anchor_char_start)
+        if page is not None:
+            matched = AnchorResult("matched", result.anchor_text,
+                                   result.anchor_char_start, result.anchor_char_end,
+                                   page, result.score, "dynamic_anchor")
+            cols = matched.as_columns()
+            conn.execute(text("""
+                UPDATE message_sources
+                   SET anchor_text=:at, anchor_page=:ap, anchor_char_start=:acs,
+                       anchor_char_end=:ace, anchor_status='matched'
+                 WHERE id=:i AND anchor_status IS NULL
+            """), {"at": cols["anchor_text"], "ap": cols["anchor_page"],
+                   "acs": cols["anchor_char_start"], "ace": cols["anchor_char_end"],
+                   "i": src["source_id"]})
+            hint = (f"已定位到物理第 {page} 页的对应原文；"
+                    + page_hint(src["page_start"], src["page_end"]))
+            return pack(matched, hint)
+    conn.execute(text("""
+        UPDATE message_sources SET anchor_status='fallback'
+         WHERE id=:i AND anchor_status IS NULL
+    """), {"i": src["source_id"]})
+    return fallback("dynamic_match_failed")
+
+
 @router.get("/sources/{source_id}")
 def get_source(source_id: int, student: dict = Depends(current_student)):
-    with get_engine().connect() as conn:
+    with get_engine().begin() as conn:
         src = _owned_source(conn, source_id, student["student_id"])
-    path = Path(src["storage_path"]) if src.get("storage_path") else None
+        path = Path(src["storage_path"]) if src.get("storage_path") else None
+        source_format = (path.suffix.lower().lstrip(".") if path else "") or "unknown"
+        anchor = _anchor_for_source(conn, src, source_format)
     file_exists = bool(path and path.is_file() and src.get("storage_available", True))
-    source_format = (path.suffix.lower().lstrip(".") if path else "") or "unknown"
     # P1-4: "the citation source is readable" and "a PDF can be opened" are
     # two different facts. TXT keeps its snippet, but has no physical page and
     # no /file endpoint content, so no doomed #page=None link is returned.
     source_available = bool(file_exists and src.get("snippet"))
     pdf_available = bool(source_available and source_format == "pdf"
                          and src["page_start"] is not None)
-    pdf_page = src["page_start"] if pdf_available else None
+    # Gate 6 A1: the PDF opens at the ANCHOR page, not at the chunk's first page.
+    pdf_page = (anchor["anchor_page"] if anchor["anchor_status"] == "matched"
+                and anchor["anchor_page"] is not None else src["page_start"]) \
+        if pdf_available else None
     payload = {k: src[k] for k in (
         "source_id", "message_id", "citation_index", "chunk_id", "document_version_id",
         "document_id", "version_no", "source_filename", "page_start", "page_end", "snippet")}
@@ -231,6 +377,7 @@ def get_source(source_id: int, student: dict = Depends(current_student)):
         "message": ("来源不可用" if not source_available
                     else "ok" if pdf_available else "原文片段可用，此来源无 PDF 原文（TXT）"),
         "parse_limitations": PARSE_LIMITATIONS,
+        **anchor,
     })
     return {"ok": source_available, "source": payload}
 
