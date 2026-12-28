@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T10:14:59+08:00",
+  "generated_at": "2026-12-28T10:20:33+08:00",
   "experiment": "Gate 6 TTFT 完整 50 题确认：A=thinking-on，B=仅 enable_thinking=false",
   "raw_evidence": "logs/gate6_ttft_confirm_raw_results.json",
   "judge_evidence": "logs/gate6_ttft_confirm_judge_results.json",

@@ -662,7 +662,7 @@ def main() -> None:
         "- 未通过项 1：第二模型 fully_correct A=27 → B=23（-4），incorrect 两臂均 0；关键词覆盖自动指标 B 反而略高（0.9146 vs 0.8979）。",
         "- 未通过项 2：held-out 无答案 A=9/10（H07 误答，thinking-on 臂；Gate5 基线为 10/10），B=10/10。",
         "- 处置：按预注册 action_if_fail 保持 thinking-on；后端已重启为不带 GATE6_TTFT_EXPERIMENT 的普通进程并验证 X-Gate6-Thinking 被忽略；未改 .env、未进入批次 B。",
-        "## 6. 边界与说明", "",
+        "## 7. 边界与说明", "",
     ] + [f"- {c}" for c in comparison["caveats"]]
     REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
 

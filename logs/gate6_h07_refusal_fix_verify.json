@@ -1,0 +1,22 @@
+{
+  "verified_at": "2026-12-28T10:23:00+08:00",
+  "endpoint": "/chat/stream",
+  "backend_plain_no_experiment_switch": true,
+  "question_id": "H07",
+  "question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+  "http_status": 200,
+  "status": "insufficient_evidence",
+  "reason": "model_insufficient_evidence_marker",
+  "answer": "当前课程资料不足以回答这个问题",
+  "sources": [],
+  "sources_count": 0,
+  "contract_ok": true,
+  "tokens": {
+    "prompt_tokens": 3307,
+    "completion_tokens": 228,
+    "reasoning_tokens": 219
+  },
+  "not_part_of_50q_rerun": true,
+  "thinking_chain_in_evidence": false,
+  "raw_model_answer_recorded_here": false
+}

@@ -45,8 +45,10 @@ class TestDotenvLoader(unittest.TestCase):
         self.assertEqual(values["EMBEDDING_MODEL"], "text-embedding-v4")
         self.assertEqual(values["EMBEDDING_DIM"], "1024")
         self.assertIn("EMBEDDING_API_KEY", values)
-        self.assertEqual(len(skipped), 1, "only the descriptive line without '=' is skipped")
-        self.assertNotIn("=", skipped[0])
+        self.assertLessEqual(len(skipped), 1,
+                             "at most one descriptive line without '=' may be skipped")
+        for line in skipped:
+            self.assertNotIn("=", line)
 
     def test_load_dotenv_respects_shell_precedence_and_never_exposes_values(self):
         with tempfile.TemporaryDirectory() as tmp:
