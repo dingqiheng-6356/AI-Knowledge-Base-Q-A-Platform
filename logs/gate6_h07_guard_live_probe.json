@@ -1,5 +1,5 @@
 {
-  "probed_at": "2026-12-28T10:51:00+08:00",
+  "probed_at": "2026-12-28T11:06:00+08:00",
   "endpoint": "/chat/stream",
   "backend_plain_no_experiment_switch": true,
   "outside_50q_batch": true,
@@ -16,14 +16,14 @@
       "guard_hit": true,
       "marker_in_deltas": false,
       "answer": "当前课程资料不足以回答这个问题",
-      "raw_model_answer": "根据本次课程资料整理，提供的片段中没有给出快速排序在 100 万条数据上的实测内存峰值（MB）。\n\n片段仅涉及快速排序的平均时间复杂度、缓存使用效率和基准数优化等内容 [1]；涉及快速排序的定义和哨兵划分流程 [2]；涉及递归深度优化、全等元素退化处理以及桶排序相关问题 [3]；涉及算法效率评估中的时间效率和空间效率，并提到实际测试方法，但未给出具体实测内存峰值数据 [4]；涉及插入排序与快速排序的比较、空间复杂度等说明，也未给出 100 万条数据上的内存峰值 MB [5]。",
+      "raw_model_answer": "根据本次课程资料整理，本次检索片段没有给出快速排序在 100 万条数据上的实测内存峰值（MB）[1][2][3][4][5]。\n\n这些片段主要涉及快速排序的时间复杂度、哨兵划分、基准数优化、递归深度优化等内容 [1][2][3][5]，以及算法效率评估中的时间效率、空间效率和实际测试概念 [4]，但未提供 100 万条数据对应的具体内存峰值数值 [1][2][3][4][5]。",
       "raw_has_valid_citation": false,
       "sources": [],
       "sources_count": 0,
       "tokens": {
         "prompt_tokens": 3307,
-        "completion_tokens": 590,
-        "reasoning_tokens": 449
+        "completion_tokens": 1639,
+        "reasoning_tokens": 1519
       },
       "thinking_chain_in_evidence": false
     }

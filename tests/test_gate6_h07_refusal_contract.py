@@ -52,6 +52,24 @@ PROBE02_ANSWER = (
     "100 万条数据上的实测运行耗时（毫秒）。"
 )
 PROBE02_QUESTION = "教材有没有给出冒泡排序在 100 万条数据上的实测运行耗时（毫秒）？"
+# Live-generation variants observed after the second-review rework.
+ROUND2_PROBE01_ANSWER = (
+    "根据本次课程资料整理，本次检索到的片段没有给出“快速排序在 100 万条数据上的"
+    "实测内存峰值（MB）”这一具体数据。\n\n"
+    "1. 片段中对快速排序的说明主要集中在其定义、哨兵划分流程、时间复杂度、"
+    "基准数优化、递归深度优化等内容[2][1][3][5]。  \n"
+    "2. 片段提到算法效率包括“空间效率”，即算法占用内存空间的大小，"
+    "并提到效率评估可采用实际测试[4]。  \n"
+    "3. 上述片段均未出现“100 万条数据”“实测内存峰值”或“MB”等具体实测数值[1][2][3][4][5]。"
+)
+ROUND2_PROBE05_QUESTION = "教材有没有给出快速排序在 1000 万条数据上的实测运行时间（秒）？"
+ROUND2_PROBE05_ANSWER = (
+    "根据本次课程资料整理，提供的片段中没有给出“快速排序在 1000 万条数据上的"
+    "实测运行时间（秒）”。\n\n"
+    "片段只说明快速排序的平均时间复杂度、效率原因以及基准数优化 [1]，"
+    "并给出快速排序的基本定义和哨兵划分步骤 [2]；另外提到算法效率评估可以通过"
+    "实际测试进行 [4]，但没有列出 1000 万条数据的具体秒数。"
+)
 
 
 class FakeGenerationStream:
@@ -115,6 +133,23 @@ class TestAbsenceOnlyDetector(unittest.TestCase):
         self.assertTrue(is_absence_only_answer(PROBE01_ANSWER, (H07_QUESTION,)))
         self.assertTrue(is_absence_only_answer(
             PROBE02_ANSWER, (PROBE02_QUESTION, PROBE02_QUESTION)))
+        self.assertTrue(is_absence_only_answer(ROUND2_PROBE01_ANSWER, (H07_QUESTION,)))
+        self.assertTrue(is_absence_only_answer(
+            ROUND2_PROBE05_ANSWER, (ROUND2_PROBE05_QUESTION, ROUND2_PROBE05_QUESTION)))
+
+    def test_second_review_same_sentence_contrast_conclusion_is_not_converted(self):
+        answer = ("本次资料没有给出快速排序的实测内存峰值 [4]，"
+                  "但快速排序的平均时间复杂度为 O(n log n)，且不稳定 [1]。")
+        self.assertFalse(is_absence_only_answer(answer, (H07_QUESTION,)))
+
+    def test_second_review_list_item_conclusion_is_not_converted(self):
+        answer = ("根据资料：\n- 本次片段没有给出快速排序的实测内存峰值 [1]\n"
+                  "- 快速排序不稳定\n")
+        self.assertFalse(is_absence_only_answer(answer, (H07_QUESTION,)))
+
+    def test_second_review_bold_heading_with_conclusion_is_not_converted(self):
+        answer = "**快速排序不稳定**\n本次片段没有给出快速排序的内存峰值。"
+        self.assertFalse(is_absence_only_answer(answer, (H07_QUESTION,)))
 
     def test_single_generic_overlap_with_substantive_steps_is_not_converted(self):
         answer = "片段没有给出完整代码。算法步骤如下：先选基准再分区，递归处理左右区间 [1]。"
@@ -207,6 +242,38 @@ class TestH07RefusalContractFlow(unittest.TestCase):
         self.assertIn("选择排序是不稳定的", final["answer"])
         self.assertGreaterEqual(len(final["sources"]), 1)
         self.assertTrue(conn.matching("INSERT INTO message_sources"))
+
+    def test_second_review_counterexamples_stay_completed_in_ask_stream(self):
+        cited_variants = {
+            "CE1_same_sentence_contrast": (
+                "本次资料没有给出快速排序的实测内存峰值 [1]，"
+                "但快速排序的平均时间复杂度为 O(n log n)，且不稳定 [1]。"),
+            "CE2_list_item_conclusion": (
+                "根据资料：\n- 本次片段没有给出快速排序的实测内存峰值 [1]\n"
+                "- 快速排序不稳定 [1]\n"),
+            "CE3_bold_heading_conclusion": (
+                "**快速排序不稳定** [1]\n本次片段没有给出快速排序的内存峰值 [1]。"),
+        }
+        for name, answer in cited_variants.items():
+            with self.subTest(case=name):
+                events, conn = self._run(
+                    StreamingProvider(generation_result(answer)), question=H07_QUESTION)
+                final = events[-1]["data"]
+                self.assertEqual(final["status"], "completed")
+                self.assertEqual(final["diagnostics"]["reason"],
+                                 "answered_with_valid_citations")
+                self.assertGreaterEqual(len(final["sources"]), 1)
+                self.assertTrue(conn.matching("INSERT INTO message_sources"))
+
+    def test_second_review_uncited_heading_counterexample_not_guarded(self):
+        # No citation -> normal flow must reject as no_valid_citation_after_cleanup,
+        # NOT via the absence guard (the heading carries a conclusion).
+        events, _ = self._run(StreamingProvider(generation_result(
+            "**快速排序不稳定**\n本次片段没有给出快速排序的内存峰值。")),
+            question=H07_QUESTION)
+        final = events[-1]["data"]
+        self.assertEqual(final["diagnostics"]["reason"], "no_valid_citation_after_cleanup")
+        self.assertEqual(final["sources"], [])
 
 
 if __name__ == "__main__":

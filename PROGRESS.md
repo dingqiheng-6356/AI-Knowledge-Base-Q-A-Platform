@@ -612,3 +612,18 @@ tokens（50 题×2 臂）：A reasoning_tokens 字段 50/50（中位 600.5、均
 **历史回放**：新增 `tests/gate6_h07_refusal_replay.py`（只读，不调模型/不写库），对 Gate6 确认 81 + Gate5 基线 40 + Gate5 TopK8 40 + Gate6 pilot 20 = **181 条 completed** 记录回放：**命中 1 条（仅 Gate6 确认 A/H07，预期），可回答题误伤 0**，`clean=true`，证据 `logs/gate6_h07_refusal_replay.json`。全量 `pytest -q`：**174 passed + 364 subtests**。
 
 **守门真实路径**：重启普通后端（无 `GATE6_TTFT_EXPERIMENT`）后，用新设计、批次外的无答案问题发真实 `/chat/stream`（每题新会话）：第一次探针 `logs/gate6_h07_guard_live_probe_attempt1.json` 中 PROBE-01（即 H07 同题）模型输出「提供的教材片段中没有给出…[1..5]…现有片段主要涉及…但未列出…」未被拦截，暴露“但未列出”被正向转折误判的漏判，遂修正否定感知并加入正例；重启后复探 `logs/gate6_h07_guard_live_probe.json`：PROBE-01 由模型生成带引用缺料答案（`marker_in_deltas=false`，非 marker 路径），经守门转为 `status=insufficient_evidence`、`reason=absence_claim_without_answer`、固定拒答文案、`sources=[]`、`http 200`，证明守门分支在真实请求中生效。未改 prompt/检索/TopK/chunk/embedding/模型/资料/.env，未重跑 50 题批次。密钥扫描 335 个文本文件 0 命中、`env_in_diff=false`；证据与测试不含思维链。
+
+## 11.14 H07 守门第二轮复审返工（2026-12-28，待复审；不改 Gate6 TTFT 负结果）
+
+**第二轮复审（不通过）**：`49b7d00` 的旧版 11 条误伤和 181 条回放已确认修好，但仍有三类可复现误伤：①同一句内缺料声明后接实质结论（“没有给出…，但快速排序的平均时间复杂度为 O(n log n)，且不稳定”）；②短列表项含结论（“- 快速排序不稳定”）被 `_is_heading` 放行；③Markdown 加粗行含结论（“**快速排序不稳定**”）被放行。**11.13 的返工不得视为已验收**；结论不变：Gate6 TTFT thinking-off 不启用、保持 thinking-on、不改 `.env`、不进入批次 B。
+
+**先撤下再重做**：提交 `78777c0` 从 `chat.py` 撤下守门调用并重启普通后端；重做后重新接入 `49b7d00` 之后的下一提交。新判定为**整条回答 + 子句级**：
+- 标题/引导行必须无任何否定或断言词（`未/没/无/非/不/是/为/指/即/采用/稳定/不同/…`），否则算 substantive；带结论的加粗行、短列表项不再放行。
+- 缺料句按 `，,；;` 拆子句：除缺料子句外，每个子句只能是引导片段、另一缺料子句、让步/列举子句或无语结论的中性续写；同句“但…为/是/不稳定”等结论子句直接判 substantive。
+- 让步句必须是资料主语 + 仅/只/主要 + 列举动词，或中性“片段提到/说明/主要集中…”且整句无结论标记（`是/为/不同/稳定(?!性)/O(…)` 等），转折后的子句必须是缺料子句。
+
+**永久负例**：`tests/fixtures/refusal_negative_real_answers.json` 扩至 **17 条**：原 11 条真实历史答案 + 本轮 3 条复审反例（同句对比结论、列表项结论、加粗标题结论）+ 3 条真实探针中带实质结论的 completed 答案（PROBE-02/03/04）。新增单测覆盖 3 条反例 `is_absence_only_answer == False` 与对应 `ask_stream` 行为（带引用变体保持 `completed`、`reason=answered_with_valid_citations`、写入 `message_sources`；无引用 CE3 走 `no_valid_citation_after_cleanup` 而非 absence guard）。正例新增第二轮真实探针变体（ROUND2_PROBE01/05）。
+
+**回放与测试**：181 条 completed 历史回放仍**命中 1 条（仅 A/H07，预期），可回答题误伤 0**，`clean=true`（`logs/gate6_h07_refusal_replay.json`）。全量 `pytest -q`：**179 passed + 373 subtests**；H07 专项 21 passed + 20 subtests。密钥扫描 339 个文本文件 0 命中、`env_in_diff=false`。
+
+**真实守门探针**：普通后端（无 `GATE6_TTFT_EXPERIMENT`）真实 `/chat/stream`、批次外无答案题、每题新会话。`logs/gate6_h07_guard_live_probe_round2_attempt1.json` 显示在加入中性列举支持前，PROBE-01（H07 同题）模型输出“没有给出…具体数据 + 编号列出相关片段与‘空间效率’定义”被保守判 completed；补充中性“片段对…的说明主要集中…”让步支持后复探 `logs/gate6_h07_guard_live_probe.json`：PROBE-01 模型再次输出带引用缺料答案（`marker_in_deltas=false`、5 条引用），守门转为 `status=insufficient_evidence`、`reason=absence_claim_without_answer`、固定拒答文案、`sources=[]`、`http 200`；证明新守门在真实请求中生效。未改 prompt/检索/TopK/chunk/embedding/模型/资料/.env，未重跑 50 题批次。
