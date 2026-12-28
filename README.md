@@ -109,7 +109,7 @@ flowchart LR
 | --- | --- |
 | 前端 | Vue 3.5、Vite 6、TypeScript 5.7、vue-router 4、markdown-it 15、DOMPurify 3、playwright-core（E2E） |
 | 后端 | Python 3.13、FastAPI 0.115、Pydantic v2、SQLAlchemy 2、Alembic、psycopg3、uvicorn、httpx、PyMuPDF、argon2-cffi |
-| 数据 | PostgreSQL 16 + pgvector（`VECTOR(1024)`）；迁移 `0001_initial`、`0002_import_idempotency_key` |
+| 数据 | PostgreSQL 16 + pgvector（`VECTOR(1024)`）；迁移 `0001_initial`、`0002_import_idempotency_key`、`0003_message_sources_anchor` |
 | 模型 | OpenAI-compatible Embedding `text-embedding-v4`（1024 维）；生成 `qwen3.8-flash`；要点评审 `qwen3.7-plus`（同供应商） |
 | 部署描述 | `docker-compose.yml` + `docker/backend.Dockerfile` / `docker/web.Dockerfile` + `web/nginx.conf`（**未实测**，见 §7） |
 
@@ -186,7 +186,7 @@ PYTHONPATH=backend python -m app.cli chat-probe
 ### 4.3 数据库迁移
 
 ```bash
-PYTHONPATH=backend python -m app.cli upgrade   # 期望 alembic_version=0002_import_idempotency_key
+PYTHONPATH=backend python -m app.cli upgrade   # 期望 alembic_version=0003_message_sources_anchor
 ```
 
 `alembic.ini` 路径按 `cli.py` 所在目录解析，与当前工作目录无关。Compose 路径由一次性 `migrate` job 完成（见 `RUNBOOK_GATE1.md`，本机未实测）。
