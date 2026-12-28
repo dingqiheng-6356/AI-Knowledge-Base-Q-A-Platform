@@ -600,3 +600,15 @@ tokens（50 题×2 臂）：A reasoning_tokens 字段 50/50（中位 600.5、均
 **真实验证**：重启普通后端（无 `GATE6_TTFT_EXPERIMENT`）后对 H07 发一次真实 `/chat/stream`（不计入 50 题批次）：`http 200`、`status=insufficient_evidence`、`answer=当前课程资料不足以回答这个问题`、`sources=[]`、`reason=model_insufficient_evidence_marker`（本次模型直接输出拒答标记；带引用“资料未给出”变体由确定性守门与单测覆盖），证据 `logs/gate6_h07_refusal_fix_verify.json`。未重跑 50 题、未启用实验开关、未改 `.env`、未进入批次 B。
 
 **报告修正**：`logs/gate6_ttft_confirm_report.md` 重复的两个 `## 6` 已改为 `## 6. 失败/回退说明` 与 `## 7. 边界与说明`，并同步修正 `tests/gate6_ttft_confirm_score.py` 生成器（`--reuse-judge` 重新生成，判定与数值不变）。密钥扫描 327 个文本文件 0 命中、`env_in_diff=false`。
+
+## 11.13 H07 守门复审返工（2026-12-28，复审不通过后的重做，待复审；不改变 Gate6 TTFT 负结果）
+
+**复审结论（不通过）**：`ca4ef21` 的 `is_absence_only_answer` 范围过宽——`refusal.py` 在关键词 bigram 重叠 ≥2 时直接 `return True`，未要求整条回答 absence-only；真实历史答案回放会误伤 Gate6 确认 A/B16、B/C05、A/C06、A/X07、B/X07 五条 completed 可回答题（B/C05 第二模型判 fully_correct），以及 Gate5 基线 B16/C05、TopK=8 B16/C05/C06。现有 12 项测试和真实 H07 探针（走的是 `model_insufficient_evidence_marker`）均未覆盖该分支。**11.12 的“修复”不得视为已验收**；结论保持：Gate6 TTFT thinking-off 仍不启用、保持 thinking-on、不改 `.env`、不进入批次 B。
+
+**先撤下再重做**：提交 `eb7bc59` 从 `chat.py` 撤下守门调用并恢复普通后端（无实验开关），随后重做判定并重新接入。新判定为**整条回答级**：按句切分后，每一句都必须是①引导/标题（无事实主张）②对问题的缺料声明（`_ABSENCE_RE` 命中且对象与问题 bigram 重叠 ≥2）③让步句（句首为资料主语 + 仅/只/主要 + 列举动词）；且至少存在一句缺料声明；任一句为实质内容（定义/步骤/对比/结论）即不转换。正向转折改为否定感知（“但未列出/但没有给出”不算正向转折，“但给出了算法步骤”仍算）；`辅助理解示例` 仍一票否决。
+
+**永久负例**：`tests/fixtures/refusal_negative_real_answers.json` 固化 11 条真实历史 completed 答案（Gate6 确认 A/B16、B/C05、A/C06、A/X07、B/X07；Gate5 基线 B16/C05/C06；Gate5 TopK=8 B16/C05/C06），测试断言全部不得转换，并新增“B/C05 真实答案经 ask_stream 仍 completed + 有 sources”的流程测试、以及“实质内容 + 高重叠缺料句”构造负例。正例除 H07 原答案与列举相关片段变体外，加入本次真实探针产生的变体（PROBE-01/PROBE-02）。
+
+**历史回放**：新增 `tests/gate6_h07_refusal_replay.py`（只读，不调模型/不写库），对 Gate6 确认 81 + Gate5 基线 40 + Gate5 TopK8 40 + Gate6 pilot 20 = **181 条 completed** 记录回放：**命中 1 条（仅 Gate6 确认 A/H07，预期），可回答题误伤 0**，`clean=true`，证据 `logs/gate6_h07_refusal_replay.json`。全量 `pytest -q`：**174 passed + 364 subtests**。
+
+**守门真实路径**：重启普通后端（无 `GATE6_TTFT_EXPERIMENT`）后，用新设计、批次外的无答案问题发真实 `/chat/stream`（每题新会话）：第一次探针 `logs/gate6_h07_guard_live_probe_attempt1.json` 中 PROBE-01（即 H07 同题）模型输出「提供的教材片段中没有给出…[1..5]…现有片段主要涉及…但未列出…」未被拦截，暴露“但未列出”被正向转折误判的漏判，遂修正否定感知并加入正例；重启后复探 `logs/gate6_h07_guard_live_probe.json`：PROBE-01 由模型生成带引用缺料答案（`marker_in_deltas=false`，非 marker 路径），经守门转为 `status=insufficient_evidence`、`reason=absence_claim_without_answer`、固定拒答文案、`sources=[]`、`http 200`，证明守门分支在真实请求中生效。未改 prompt/检索/TopK/chunk/embedding/模型/资料/.env，未重跑 50 题批次。密钥扫描 335 个文本文件 0 命中、`env_in_diff=false`；证据与测试不含思维链。

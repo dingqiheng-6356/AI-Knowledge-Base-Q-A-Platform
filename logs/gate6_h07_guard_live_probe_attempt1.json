@@ -1,0 +1,103 @@
+{
+  "probed_at": "2026-12-28T10:49:49+08:00",
+  "endpoint": "/chat/stream",
+  "backend_plain_no_experiment_switch": true,
+  "outside_50q_batch": true,
+  "guard_reason_expected": "absence_claim_without_answer",
+  "guard_path_proven": true,
+  "guard_hit_probe": "PROBE-02",
+  "attempts": [
+    {
+      "probe_id": "PROBE-01",
+      "question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "http_status": 200,
+      "status": "completed",
+      "reason": "answered_with_valid_citations",
+      "guard_hit": false,
+      "marker_in_deltas": false,
+      "answer": "根据本次课程资料整理，提供的教材片段中没有给出快速排序在 100 万条数据上的实测内存峰值（MB）[1][2][3][4][5]。\n\n现有片段主要涉及快速排序的时间复杂度、缓存使用效率、基准数优化、哨兵划分步骤、递归深度优化等内容 [1][2][3][5]；关于算法效率评估只提到可以通过实际测试运行算法并监控记录 [4]，但未列出 100 万条数据下的内存峰值数值 [4]。",
+      "raw_model_answer": "根据本次课程资料整理，提供的教材片段中没有给出快速排序在 100 万条数据上的实测内存峰值（MB）[1][2][3][4][5]。\n\n现有片段主要涉及快速排序的时间复杂度、缓存使用效率、基准数优化、哨兵划分步骤、递归深度优化等内容 [1][2][3][5]；关于算法效率评估只提到可以通过实际测试运行算法并监控记录 [4]，但未列出 100 万条数据下的内存峰值数值 [4]。",
+      "raw_has_valid_citation": true,
+      "sources": [
+        {
+          "id": 1,
+          "source_id": 1188,
+          "chunk_id": 262,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 222,
+          "page_end": 222,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 1189,
+          "chunk_id": 259,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 219,
+          "page_end": 220,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 3,
+          "source_id": 1190,
+          "chunk_id": 284,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 240,
+          "page_end": 241,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 4,
+          "source_id": 1191,
+          "chunk_id": 31,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 23,
+          "page_end": 25,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 5,
+          "source_id": 1192,
+          "chunk_id": 258,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 218,
+          "page_end": 219,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "sources_count": 5,
+      "tokens": {
+        "prompt_tokens": 3307,
+        "completion_tokens": 1487,
+        "reasoning_tokens": 1370
+      },
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "probe_id": "PROBE-02",
+      "question": "教材有没有给出冒泡排序在 100 万条数据上的实测运行耗时（毫秒）？",
+      "http_status": 200,
+      "status": "insufficient_evidence",
+      "reason": "absence_claim_without_answer",
+      "guard_hit": true,
+      "marker_in_deltas": false,
+      "answer": "当前课程资料不足以回答这个问题",
+      "raw_model_answer": "根据本次课程资料整理，提供的片段只给出冒泡排序的定义和算法流程 [2]，以及时间复杂度、单元操作开销等说明 [1][3][4]；这些片段没有给出冒泡排序在 100 万条数据上的实测运行耗时（毫秒）。",
+      "raw_has_valid_citation": false,
+      "sources": [],
+      "sources_count": 0,
+      "tokens": {
+        "prompt_tokens": 3261,
+        "completion_tokens": 3684,
+        "reasoning_tokens": 3621
+      },
+      "thinking_chain_in_evidence": false
+    }
+  ],
+  "thinking_chain_in_evidence": false
+}

@@ -10,6 +10,7 @@ provider + Gate 2 SQL recorder; no network, no fake RAG evidence).
 """
 from __future__ import annotations
 
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -32,6 +33,25 @@ H07_ANSWER = (
     "实测内存峰值（MB）。片段仅提到空间效率指算法占用内存空间的大小，"
     "以及效率评估可采用实际测试 [4]。"
 )
+REAL_NEGATIVE_FIXTURES = (
+    ROOT / "tests" / "fixtures" / "refusal_negative_real_answers.json"
+)
+# Real live-generation variants observed on 2026-12-28 (plain backend probe):
+# PROBE-01 was the exact H07 defect with different wording ("提供的教材片段中
+# 没有给出…现有片段主要涉及…但未列出…"), PROBE-02 was caught by the guard.
+PROBE01_ANSWER = (
+    "根据本次课程资料整理，提供的教材片段中没有给出快速排序在 100 万条数据上的"
+    "实测内存峰值（MB）[1][2][3][4][5]。\n\n"
+    "现有片段主要涉及快速排序的时间复杂度、缓存使用效率、基准数优化、哨兵划分步骤、"
+    "递归深度优化等内容 [1][2][3][5]；关于算法效率评估只提到可以通过实际测试运行"
+    "算法并监控记录 [4]，但未列出 100 万条数据下的内存峰值数值 [4]。"
+)
+PROBE02_ANSWER = (
+    "根据本次课程资料整理，提供的片段只给出冒泡排序的定义和算法流程 [2]，"
+    "以及时间复杂度、单元操作开销等说明 [1][3][4]；这些片段没有给出冒泡排序在 "
+    "100 万条数据上的实测运行耗时（毫秒）。"
+)
+PROBE02_QUESTION = "教材有没有给出冒泡排序在 100 万条数据上的实测运行耗时（毫秒）？"
 
 
 class FakeGenerationStream:
@@ -91,9 +111,31 @@ class TestAbsenceOnlyDetector(unittest.TestCase):
             "但没有出现“100 万条数据”“实测内存峰值”或“MB”对应的具体数值 [1][2][3][4][5]。")
         self.assertTrue(is_absence_only_answer(variant, (H07_QUESTION,)))
 
+    def test_real_live_probe_absence_variants_are_detected(self):
+        self.assertTrue(is_absence_only_answer(PROBE01_ANSWER, (H07_QUESTION,)))
+        self.assertTrue(is_absence_only_answer(
+            PROBE02_ANSWER, (PROBE02_QUESTION, PROBE02_QUESTION)))
+
     def test_single_generic_overlap_with_substantive_steps_is_not_converted(self):
         answer = "片段没有给出完整代码。算法步骤如下：先选基准再分区，递归处理左右区间 [1]。"
         self.assertFalse(is_absence_only_answer(answer, ("快速排序的代码是什么？",)))
+
+    def test_partial_answer_with_high_overlap_absence_sentence_stays_completed(self):
+        answer = ("前序、中序、后序遍历的共同点是它们都属于深度优先遍历 [1]。"
+                  "本次片段没有直接给出前序、中序、后序遍历的共同时间复杂度和空间复杂度。")
+        self.assertFalse(is_absence_only_answer(
+            answer, ("前序、中序、后序遍历的共同点是什么？复杂度如何？",)))
+
+    def test_real_historical_completed_answers_are_never_converted(self):
+        data = json.loads(REAL_NEGATIVE_FIXTURES.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(data["records"]), 11)
+        for rec in data["records"]:
+            with self.subTest(source=rec["source"], arm=rec["arm"], id=rec["id"]):
+                self.assertNotEqual(rec["status"], "insufficient_evidence")
+                self.assertFalse(is_absence_only_answer(
+                    rec["raw_model_answer"],
+                    (rec["question"], rec["retrieval_question"])),
+                    f"guard would wrongly convert {rec['source']} {rec['arm']}/{rec['id']}")
 
 
 class TestH07RefusalContractFlow(unittest.TestCase):
@@ -150,6 +192,21 @@ class TestH07RefusalContractFlow(unittest.TestCase):
         final = events[-1]["data"]
         self.assertEqual(final["status"], "completed")
         self.assertEqual(len(final["sources"]), 1)
+
+    def test_real_substantive_answer_with_partial_missing_note_stays_completed(self):
+        data = json.loads(REAL_NEGATIVE_FIXTURES.read_text(encoding="utf-8"))
+        rec = next(r for r in data["records"]
+                   if r["source"] == "gate6_ttft_confirm"
+                   and r["arm"] == "B" and r["id"] == "C05")
+        events, conn = self._run(
+            StreamingProvider(generation_result(rec["raw_model_answer"])),
+            question=rec["question"])
+        final = events[-1]["data"]
+        self.assertEqual(final["status"], "completed")
+        self.assertIn("冒泡排序和选择排序在稳定性与效率上的区别", final["answer"])
+        self.assertIn("选择排序是不稳定的", final["answer"])
+        self.assertGreaterEqual(len(final["sources"]), 1)
+        self.assertTrue(conn.matching("INSERT INTO message_sources"))
 
 
 if __name__ == "__main__":
