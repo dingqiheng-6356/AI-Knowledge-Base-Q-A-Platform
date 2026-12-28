@@ -1,0 +1,47 @@
+JUDGE A B01 fully_correct 
+JUDGE B B01 fully_correct 
+JUDGE A B03 fully_correct 
+JUDGE B B03 fully_correct 
+JUDGE A B09 fully_correct 
+JUDGE B B09 fully_correct 
+JUDGE A B20 fully_correct 
+JUDGE B B20 fully_correct 
+JUDGE A C01 partially_correct 
+JUDGE B C01 partially_correct 
+JUDGE A C03 fully_correct 
+JUDGE B C03 fully_correct 
+JUDGE A C05 partially_correct 
+JUDGE B C05 fully_correct 
+JUDGE A X01 partially_correct 
+JUDGE B X01 partially_correct 
+JUDGE A X03 fully_correct 
+JUDGE B X03 partially_correct 
+JUDGE A X10 partially_correct 
+JUDGE B X10 fully_correct 
+{
+  "comparison": {
+    "ttft_median_A_ms": 10991.96,
+    "ttft_median_B_ms": 1016.73,
+    "ttft_median_reduction": 0.9075,
+    "ttft_p95_A_ms": 21565.77,
+    "ttft_p95_B_ms": 1643.7,
+    "total_median_A_ms": 13688.3,
+    "total_median_B_ms": 4368.83,
+    "total_median_reduction": 0.6808,
+    "keyword_coverage_macro_A": 0.925,
+    "keyword_coverage_macro_B": 0.925
+  },
+  "gate": {
+    "ttft_median_at_least": 0.3,
+    "total_median_at_least": 0.2,
+    "quality_checks": {
+      "no_new_errors": true,
+      "coverage_drop_le_005": true,
+      "second_model_not_worse": true,
+      "refusals_ok_in_b": true
+    },
+    "passed": true
+  },
+  "decision": "达到预注册标准，但仅提交证据复审；不做完整 50 题确认、不改 .env、不进入批次 B"
+}
+GATE6_TTFT_SCORE -> D:\AI Knowledge Base Q&A Platform\logs\gate6_ttft_comparison.json D:\AI Knowledge Base Q&A Platform\logs\gate6_ttft_report.md

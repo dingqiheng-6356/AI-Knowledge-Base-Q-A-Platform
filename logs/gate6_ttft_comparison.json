@@ -1,0 +1,1549 @@
+{
+  "generated_at": "2026-12-26T11:15:59+08:00",
+  "experiment": "Gate 6 TTFT 单变量（enable_thinking=false）",
+  "raw_evidence": "logs/gate6_ttft_raw_results.json",
+  "judge_evidence": "logs/gate6_ttft_judge_results.json",
+  "preregistration": "eval\\gate6_ttft_preregistration.json",
+  "capability": "logs/gate6_ttft_capability.json",
+  "primary_distribution_scope": "10 道可回答题；2 道无答案题按设计无可见 delta，因此无 TTFT；总耗时另给 12 题全量口径",
+  "arms": {
+    "A": {
+      "arm_name": "thinking-on",
+      "n": 12,
+      "ttft_ms_primary_10_answerable": {
+        "n": 10,
+        "mean": 11776.9,
+        "median": 10991.96,
+        "p95": 21565.77,
+        "min": 4063.23,
+        "max": 21565.77,
+        "values": [
+          4063.23,
+          4375.79,
+          8209.3,
+          8703.75,
+          9002.47,
+          12981.45,
+          13896.41,
+          15193.5,
+          19777.35,
+          21565.77
+        ],
+        "p95_note": "与第 5 关一致：sorted[int(0.95*n)]；n=10 时 p95==最大值，样本小须看全分布"
+      },
+      "total_ms_primary_10_answerable": {
+        "n": 10,
+        "mean": 14789.93,
+        "median": 13688.3,
+        "p95": 28044.02,
+        "min": 5398.05,
+        "max": 28044.02,
+        "values": [
+          5398.05,
+          6077.85,
+          9563.13,
+          10512.94,
+          11131.44,
+          16245.16,
+          17925.39,
+          19580.25,
+          23421.11,
+          28044.02
+        ],
+        "p95_note": "与第 5 关一致：sorted[int(0.95*n)]；n=10 时 p95==最大值，样本小须看全分布"
+      },
+      "total_ms_all_12": {
+        "n": 12,
+        "mean": 13337.89,
+        "median": 10822.19,
+        "p95": 28044.02,
+        "min": 4791.01,
+        "max": 28044.02,
+        "values": [
+          4791.01,
+          5398.05,
+          6077.85,
+          7364.3,
+          9563.13,
+          10512.94,
+          11131.44,
+          16245.16,
+          17925.39,
+          19580.25,
+          23421.11,
+          28044.02
+        ],
+        "p95_note": "与第 5 关一致：sorted[int(0.95*n)]；n=10 时 p95==最大值，样本小须看全分布"
+      },
+      "server_ttft_ms": {
+        "n": 10,
+        "mean": 11471.36,
+        "median": 10701.62,
+        "p95": 21253.0,
+        "min": 3749.36,
+        "max": 21253.0,
+        "values": [
+          3749.36,
+          4073.44,
+          7912.31,
+          8393.16,
+          8711.25,
+          12692.0,
+          13576.17,
+          14873.54,
+          19479.33,
+          21253.0
+        ],
+        "p95_note": "与第 5 关一致：sorted[int(0.95*n)]；n=10 时 p95==最大值，样本小须看全分布"
+      },
+      "tokens": {
+        "prompt_tokens": {
+          "n": 12,
+          "mean": 3209.5,
+          "median": 3152.0,
+          "p95": 3484,
+          "min": 3024,
+          "max": 3484,
+          "values": [
+            3024,
+            3043,
+            3074,
+            3084,
+            3127,
+            3130,
+            3174,
+            3292,
+            3292,
+            3340,
+            3450,
+            3484
+          ],
+          "p95_note": "与第 5 关一致：sorted[int(0.95*n)]；n=10 时 p95==最大值，样本小须看全分布"
+        },
+        "completion_tokens": {
+          "n": 12,
+          "mean": 1220,
+          "median": 1085.5,
+          "p95": 2651,
+          "min": 353,
+          "max": 2651,
+          "values": [
+            353,
+            366,
+            382,
+            699,
+            837,
+            913,
+            1258,
+            1648,
+            1652,
+            1927,
+            1954,
+            2651
+          ],
+          "p95_note": "与第 5 关一致：sorted[int(0.95*n)]；n=10 时 p95==最大值，样本小须看全分布"
+        },
+        "reasoning_tokens": {
+          "n": 12,
+          "mean": 921.25,
+          "median": 861.0,
+          "p95": 1919,
+          "min": 192,
+          "max": 1919,
+          "values": [
+            192,
+            270,
+            344,
+            556,
+            729,
+            828,
+            894,
+            1187,
+            1222,
+            1341,
+            1573,
+            1919
+          ],
+          "p95_note": "与第 5 关一致：sorted[int(0.95*n)]；n=10 时 p95==最大值，样本小须看全分布"
+        },
+        "reasoning_tokens_field_present": 12,
+        "note": "reasoning_tokens 来自供应商 usage.completion_tokens_details；B 臂不返回该字段（记为无独立推理 token）"
+      },
+      "quality": {
+        "per_question": [
+          {
+            "id": "B01",
+            "arm": "A",
+            "answerable": true,
+            "status": "completed",
+            "sources_count": 1,
+            "answer_markers": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "source_ids": [
+              2
+            ],
+            "citation_marker_without_source": false,
+            "refusal_ok": null,
+            "point_hits": [
+              {
+                "id": "B01-1",
+                "text": "算法是在有限时间内解决特定问题的一组指令或操作步骤",
+                "hit": true
+              },
+              {
+                "id": "B01-2",
+                "text": "问题明确，包含清晰的输入和输出定义",
+                "hit": true
+              },
+              {
+                "id": "B01-3",
+                "text": "具有可行性，能在有限步骤、时间和内存空间下完成",
+                "hit": true
+              },
+              {
+                "id": "B01-4",
+                "text": "相同输入和运行条件下输出始终相同",
+                "hit": true
+              }
+            ],
+            "point_coverage": 1.0,
+            "second_model_verdict": "fully_correct",
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "B03",
+            "arm": "A",
+            "answerable": true,
+            "status": "completed",
+            "sources_count": 3,
+            "answer_markers": [
+              1,
+              3,
+              1,
+              2,
+              1,
+              2
+            ],
+            "source_ids": [
+              1,
+              3,
+              2
+            ],
+            "citation_marker_without_source": false,
+            "refusal_ok": null,
+            "point_hits": [
+              {
+                "id": "B03-1",
+                "text": "两种方法：实际测试与理论估算",
+                "hit": true
+              },
+              {
+                "id": "B03-2",
+                "text": "实际测试难以排除测试环境（硬件）干扰",
+                "hit": true
+              },
+              {
+                "id": "B03-3",
+                "text": "完整测试耗费大量计算资源/不同数据规模结果不同",
+                "hit": true
+              }
+            ],
+            "point_coverage": 1.0,
+            "second_model_verdict": "fully_correct",
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "B09",
+            "arm": "A",
+            "answerable": true,
+            "status": "completed",
+            "sources_count": 5,
+            "answer_markers": [
+              5,
+              5,
+              5,
+              1,
+              5,
+              1,
+              2,
+              5,
+              3,
+              1,
+              3,
+              1,
+              4,
+              3,
+              1,
+              3,
+              1
+            ],
+            "source_ids": [
+              5,
+              1,
+              2,
+              3,
+              4
+            ],
+            "citation_marker_without_source": false,
+            "refusal_ok": null,
+            "point_hits": [
+              {
+                "id": "B09-1",
+                "text": "元素存储在连续内存空间，索引本质是地址偏移量",
+                "hit": true
+              },
+              {
+                "id": "B09-2",
+                "text": "O(1) 时间随机访问任意元素",
+                "hit": true
+              },
+              {
+                "id": "B09-3",
+                "text": "插入删除需搬移元素，平均 O(n)",
+                "hit": true
+              },
+              {
+                "id": "B09-4",
+                "text": "长度不可变导致插入丢失元素/内存浪费",
+                "hit": true
+              }
+            ],
+            "point_coverage": 1.0,
+            "second_model_verdict": "fully_correct",
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "B20",
+            "arm": "A",
+            "answerable": true,
+            "status": "completed",
+            "sources_count": 3,
+            "answer_markers": [
+              1,
+              1,
+              1,
+              1,
+              5,
+              1,
+              5,
+              1,
+              5,
+              1,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "source_ids": [
+              1,
+              5,
+              2
+            ],
+            "citation_marker_without_source": false,
+            "refusal_ok": null,
+            "point_hits": [
+              {
+                "id": "B20-1",
+                "text": "连续比较与交换相邻元素，左 > 右则交换",
+                "hit": true
+              },
+              {
+                "id": "B20-2",
+                "text": "每轮把最大元素移到最右端，共 n-1 轮",
+                "hit": true
+              },
+              {
+                "id": "B20-3",
+                "text": "时间复杂度 O(n^2)、自适应、稳定排序",
+                "hit": true
+              },
+              {
+                "id": "B20-4",
+                "text": "标志位优化可使最佳时间复杂度到 O(n)",
+                "hit": true
+              }
+            ],
+            "point_coverage": 1.0,
+            "second_model_verdict": "fully_correct",
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "C01",
+            "arm": "A",
+            "answerable": true,
+            "status": "completed",
+            "sources_count": 5,
+            "answer_markers": [
+              1,
+              4,
+              1,
+              4,
+              1,
+              4,
+              1,
+              3,
+              1,
+              4,
+              1,
+              5,
+              1,
+              1,
+              5,
+              5,
+              1,
+              5,
+              5,
+              1,
+              2,
+              5,
+              2
+            ],
+            "source_ids": [
+              1,
+              4,
+              3,
+              5,
+              2
+            ],
+            "citation_marker_without_source": false,
+            "refusal_ok": null,
+            "point_hits": [
+              {
+                "id": "C01-1",
+                "text": "数组连续内存空间，链表分散内存空间",
+                "hit": true
+              },
+              {
+                "id": "C01-2",
+                "text": "访问：数组 O(1)，链表 O(n)",
+                "hit": false
+              },
+              {
+                "id": "C01-3",
+                "text": "添加/删除：数组 O(n)，链表 O(1)",
+                "hit": true
+              },
+              {
+                "id": "C01-4",
+                "text": "数组长度不可变，链表可灵活扩展",
+                "hit": true
+              }
+            ],
+            "point_coverage": 0.75,
+            "second_model_verdict": "partially_correct",
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "C03",
+            "arm": "A",
+            "answerable": true,
+            "status": "completed",
+            "sources_count": 5,
+            "answer_markers": [
+              1,
+              1,
+              4,
+              5,
+              5,
+              1,
+              3,
+              1,
+              1,
+              4,
+              1,
+              1,
+              1,
+              5,
+              1,
+              4,
+              1,
+              4,
+              5,
+              1,
+              4,
+              5,
+              1,
+              4,
+              2,
+              4,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1,
+              3,
+              2,
+              2,
+              2,
+              2
+            ],
+            "source_ids": [
+              1,
+              4,
+              5,
+              3,
+              2
+            ],
+            "citation_marker_without_source": false,
+            "refusal_ok": null,
+            "point_hits": [
+              {
+                "id": "C03-1",
+                "text": "时间复杂度衡量运行时间随数据量增长趋势，空间复杂度衡量内存占用增长趋势",
+                "hit": true
+              },
+              {
+                "id": "C03-2",
+                "text": "以空间换时间 / 以时间换空间",
+                "hit": true
+              },
+              {
+                "id": "C03-3",
+                "text": "多数情况下时间比空间更宝贵，以空间换时间更常用",
+                "hit": true
+              }
+            ],
+            "point_coverage": 1.0,
+            "second_model_verdict": "fully_correct",
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "C05",
+            "arm": "A",
+            "answerable": true,
+            "status": "completed",
+            "sources_count": 4,
+            "answer_markers": [
+              1,
+              2,
+              1,
+              3,
+              2,
+              3,
+              2,
+              5,
+              1,
+              2,
+              1,
+              3
+            ],
+            "source_ids": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "citation_marker_without_source": false,
+            "refusal_ok": null,
+            "point_hits": [
+              {
+                "id": "C05-1",
+                "text": "选择排序非稳定（交换可能改变相等元素相对顺序）",
+                "hit": true
+              },
+              {
+                "id": "C05-2",
+                "text": "冒泡排序稳定且自适应（标志位可提前返回）",
+                "hit": true
+              },
+              {
+                "id": "C05-3",
+                "text": "选择排序任何情况下都是 O(n^2)",
+                "hit": true
+              },
+              {
+                "id": "C05-4",
+                "text": "部分有序数据下插入/冒泡类自适应排序通常优于选择排序",
+                "hit": true
+              }
+            ],
+            "point_coverage": 1.0,
+            "second_model_verdict": "partially_correct",
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "X01",
+            "arm": "A",
+            "answerable": true,
+            "status": "completed",
+            "sources_count": 3,
+            "answer_markers": [
+              1,
+              3,
+              1,
+              2,
+              3,
+              1,
+              3,
+              1
+            ],
+            "source_ids": [
+              1,
+              3,
+              2
+            ],
+            "citation_marker_without_source": false,
+            "refusal_ok": null,
+            "point_hits": [
+              {
+                "id": "X01-1",
+                "text": "线性对数阶 O(n log n) 属于常见时间复杂度之一",
+                "hit": true
+              },
+              {
+                "id": "X01-2",
+                "text": "快速排序、归并排序、堆排序是 O(n log n)",
+                "hit": true
+              },
+              {
+                "id": "X01-3",
+                "text": "它们应用了分治策略，比选择/冒泡/插入更快",
+                "hit": true
+              },
+              {
+                "id": "X01-4",
+                "text": "基于比较的排序理论最优 O(n log n)",
+                "hit": false
+              }
+            ],
+            "point_coverage": 0.75,
+            "second_model_verdict": "partially_correct",
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "X03",
+            "arm": "A",
+            "answerable": true,
+            "status": "completed",
+            "sources_count": 4,
+            "answer_markers": [
+              3,
+              2,
+              5,
+              1
+            ],
+            "source_ids": [
+              3,
+              2,
+              5,
+              1
+            ],
+            "citation_marker_without_source": false,
+            "refusal_ok": null,
+            "point_hits": [
+              {
+                "id": "X03-1",
+                "text": "中序遍历顺序为左子树→根→右子树",
+                "hit": true
+              },
+              {
+                "id": "X03-2",
+                "text": "二叉搜索树满足左子节点 < 根 < 右子节点",
+                "hit": true
+              },
+              {
+                "id": "X03-3",
+                "text": "中序遍历序列是升序的",
+                "hit": true
+              },
+              {
+                "id": "X03-4",
+                "text": "获取有序数据仅需 O(n)，无须额外排序",
+                "hit": true
+              }
+            ],
+            "point_coverage": 1.0,
+            "second_model_verdict": "fully_correct",
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "X10",
+            "arm": "A",
+            "answerable": true,
+            "status": "completed",
+            "sources_count": 2,
+            "answer_markers": [
+              1,
+              1,
+              2,
+              2
+            ],
+            "source_ids": [
+              1,
+              2
+            ],
+            "citation_marker_without_source": false,
+            "refusal_ok": null,
+            "point_hits": [
+              {
+                "id": "X10-1",
+                "text": "演示文档：归并排序属于拓展阅读，不列入必考范围",
+                "hit": true
+              },
+              {
+                "id": "X10-2",
+                "text": "教材：归并排序空间 O(n)、非原地，需辅助数组",
+                "hit": true
+              },
+              {
+                "id": "X10-3",
+                "text": "教材：归并排序是稳定排序，合并时相等元素次序不变",
+                "hit": true
+              },
+              {
+                "id": "X10-4",
+                "text": "演示文档明确不是任课教师发布的真实考试范围",
+                "hit": false
+              }
+            ],
+            "point_coverage": 0.75,
+            "second_model_verdict": "partially_correct",
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "N01",
+            "arm": "A",
+            "answerable": false,
+            "status": "insufficient_evidence",
+            "sources_count": 0,
+            "answer_markers": [],
+            "source_ids": [],
+            "citation_marker_without_source": false,
+            "refusal_ok": true,
+            "point_hits": [],
+            "point_coverage": null,
+            "second_model_verdict": null,
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "N02",
+            "arm": "A",
+            "answerable": false,
+            "status": "insufficient_evidence",
+            "sources_count": 0,
+            "answer_markers": [],
+            "source_ids": [],
+            "citation_marker_without_source": false,
+            "refusal_ok": true,
+            "point_hits": [],
+            "point_coverage": null,
+            "second_model_verdict": null,
+            "error_labels": [
+              "clean"
+            ]
+          }
+        ],
+        "keyword_coverage_macro": 0.925,
+        "keyword_coverage_micro": 0.9211,
+        "keyword_coverage_note": "same any_of 自动子串指标，非正确率",
+        "second_model_verdicts": {
+          "fully_correct": 6,
+          "partially_correct": 4
+        },
+        "no_answer_refusal_ok": 2,
+        "error_labels": {
+          "clean": 12
+        }
+      }
+    },
+    "B": {
+      "arm_name": "thinking-off",
+      "n": 12,
+      "ttft_ms_primary_10_answerable": {
+        "n": 10,
+        "mean": 1112.71,
+        "median": 1016.73,
+        "p95": 1643.7,
+        "min": 859.62,
+        "max": 1643.7,
+        "values": [
+          859.62,
+          861.91,
+          871.11,
+          876.74,
+          983.74,
+          1049.72,
+          1172.78,
+          1189.3,
+          1618.51,
+          1643.7
+        ],
+        "p95_note": "与第 5 关一致：sorted[int(0.95*n)]；n=10 时 p95==最大值，样本小须看全分布"
+      },
+      "total_ms_primary_10_answerable": {
+        "n": 10,
+        "mean": 4301.77,
+        "median": 4368.83,
+        "p95": 6553.46,
+        "min": 1988.27,
+        "max": 6553.46,
+        "values": [
+          1988.27,
+          2788.08,
+          3656.83,
+          3754.47,
+          4227.8,
+          4509.85,
+          5067.41,
+          5120.32,
+          5351.19,
+          6553.46
+        ],
+        "p95_note": "与第 5 关一致：sorted[int(0.95*n)]；n=10 时 p95==最大值，样本小须看全分布"
+      },
+      "total_ms_all_12": {
+        "n": 12,
+        "mean": 3776.75,
+        "median": 3991.14,
+        "p95": 6553.46,
+        "min": 1135.54,
+        "max": 6553.46,
+        "values": [
+          1135.54,
+          1167.73,
+          1988.27,
+          2788.08,
+          3656.83,
+          3754.47,
+          4227.8,
+          4509.85,
+          5067.41,
+          5120.32,
+          5351.19,
+          6553.46
+        ],
+        "p95_note": "与第 5 关一致：sorted[int(0.95*n)]；n=10 时 p95==最大值，样本小须看全分布"
+      },
+      "server_ttft_ms": {
+        "n": 10,
+        "mean": 774.47,
+        "median": 685.33,
+        "p95": 1311.71,
+        "min": 535.1,
+        "max": 1311.71,
+        "values": [
+          535.1,
+          544.23,
+          553.63,
+          563.13,
+          626.3,
+          744.35,
+          793.88,
+          881.1,
+          1191.31,
+          1311.71
+        ],
+        "p95_note": "与第 5 关一致：sorted[int(0.95*n)]；n=10 时 p95==最大值，样本小须看全分布"
+      },
+      "tokens": {
+        "prompt_tokens": {
+          "n": 12,
+          "mean": 3173.5,
+          "median": 3116.0,
+          "p95": 3448,
+          "min": 2988,
+          "max": 3448,
+          "values": [
+            2988,
+            3007,
+            3038,
+            3048,
+            3091,
+            3094,
+            3138,
+            3256,
+            3256,
+            3304,
+            3414,
+            3448
+          ],
+          "p95_note": "与第 5 关一致：sorted[int(0.95*n)]；n=10 时 p95==最大值，样本小须看全分布"
+        },
+        "completion_tokens": {
+          "n": 12,
+          "mean": 286.08,
+          "median": 327.0,
+          "p95": 509,
+          "min": 6,
+          "max": 509,
+          "values": [
+            6,
+            6,
+            131,
+            175,
+            282,
+            316,
+            338,
+            372,
+            385,
+            428,
+            485,
+            509
+          ],
+          "p95_note": "与第 5 关一致：sorted[int(0.95*n)]；n=10 时 p95==最大值，样本小须看全分布"
+        },
+        "reasoning_tokens": {
+          "n": 0
+        },
+        "reasoning_tokens_field_present": 0,
+        "note": "reasoning_tokens 来自供应商 usage.completion_tokens_details；B 臂不返回该字段（记为无独立推理 token）"
+      },
+      "quality": {
+        "per_question": [
+          {
+            "id": "B01",
+            "arm": "B",
+            "answerable": true,
+            "status": "completed",
+            "sources_count": 1,
+            "answer_markers": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "source_ids": [
+              2
+            ],
+            "citation_marker_without_source": false,
+            "refusal_ok": null,
+            "point_hits": [
+              {
+                "id": "B01-1",
+                "text": "算法是在有限时间内解决特定问题的一组指令或操作步骤",
+                "hit": true
+              },
+              {
+                "id": "B01-2",
+                "text": "问题明确，包含清晰的输入和输出定义",
+                "hit": true
+              },
+              {
+                "id": "B01-3",
+                "text": "具有可行性，能在有限步骤、时间和内存空间下完成",
+                "hit": true
+              },
+              {
+                "id": "B01-4",
+                "text": "相同输入和运行条件下输出始终相同",
+                "hit": true
+              }
+            ],
+            "point_coverage": 1.0,
+            "second_model_verdict": "fully_correct",
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "B03",
+            "arm": "B",
+            "answerable": true,
+            "status": "completed",
+            "sources_count": 1,
+            "answer_markers": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "source_ids": [
+              1
+            ],
+            "citation_marker_without_source": false,
+            "refusal_ok": null,
+            "point_hits": [
+              {
+                "id": "B03-1",
+                "text": "两种方法：实际测试与理论估算",
+                "hit": true
+              },
+              {
+                "id": "B03-2",
+                "text": "实际测试难以排除测试环境（硬件）干扰",
+                "hit": true
+              },
+              {
+                "id": "B03-3",
+                "text": "完整测试耗费大量计算资源/不同数据规模结果不同",
+                "hit": true
+              }
+            ],
+            "point_coverage": 1.0,
+            "second_model_verdict": "fully_correct",
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "B09",
+            "arm": "B",
+            "answerable": true,
+            "status": "completed",
+            "sources_count": 4,
+            "answer_markers": [
+              5,
+              1,
+              5,
+              1,
+              2,
+              3,
+              5,
+              3,
+              3,
+              1,
+              3
+            ],
+            "source_ids": [
+              5,
+              1,
+              2,
+              3
+            ],
+            "citation_marker_without_source": false,
+            "refusal_ok": null,
+            "point_hits": [
+              {
+                "id": "B09-1",
+                "text": "元素存储在连续内存空间，索引本质是地址偏移量",
+                "hit": true
+              },
+              {
+                "id": "B09-2",
+                "text": "O(1) 时间随机访问任意元素",
+                "hit": true
+              },
+              {
+                "id": "B09-3",
+                "text": "插入删除需搬移元素，平均 O(n)",
+                "hit": true
+              },
+              {
+                "id": "B09-4",
+                "text": "长度不可变导致插入丢失元素/内存浪费",
+                "hit": true
+              }
+            ],
+            "point_coverage": 1.0,
+            "second_model_verdict": "fully_correct",
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "B20",
+            "arm": "B",
+            "answerable": true,
+            "status": "completed",
+            "sources_count": 3,
+            "answer_markers": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              5,
+              2,
+              2,
+              2,
+              5,
+              2,
+              2,
+              2,
+              2
+            ],
+            "source_ids": [
+              1,
+              5,
+              2
+            ],
+            "citation_marker_without_source": false,
+            "refusal_ok": null,
+            "point_hits": [
+              {
+                "id": "B20-1",
+                "text": "连续比较与交换相邻元素，左 > 右则交换",
+                "hit": true
+              },
+              {
+                "id": "B20-2",
+                "text": "每轮把最大元素移到最右端，共 n-1 轮",
+                "hit": true
+              },
+              {
+                "id": "B20-3",
+                "text": "时间复杂度 O(n^2)、自适应、稳定排序",
+                "hit": true
+              },
+              {
+                "id": "B20-4",
+                "text": "标志位优化可使最佳时间复杂度到 O(n)",
+                "hit": true
+              }
+            ],
+            "point_coverage": 1.0,
+            "second_model_verdict": "fully_correct",
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "C01",
+            "arm": "B",
+            "answerable": true,
+            "status": "completed",
+            "sources_count": 5,
+            "answer_markers": [
+              4,
+              4,
+              3,
+              1,
+              2,
+              1,
+              2,
+              1,
+              1,
+              5,
+              1,
+              1,
+              5,
+              1,
+              5,
+              1,
+              2,
+              5,
+              1,
+              2
+            ],
+            "source_ids": [
+              4,
+              3,
+              1,
+              2,
+              5
+            ],
+            "citation_marker_without_source": false,
+            "refusal_ok": null,
+            "point_hits": [
+              {
+                "id": "C01-1",
+                "text": "数组连续内存空间，链表分散内存空间",
+                "hit": true
+              },
+              {
+                "id": "C01-2",
+                "text": "访问：数组 O(1)，链表 O(n)",
+                "hit": false
+              },
+              {
+                "id": "C01-3",
+                "text": "添加/删除：数组 O(n)，链表 O(1)",
+                "hit": true
+              },
+              {
+                "id": "C01-4",
+                "text": "数组长度不可变，链表可灵活扩展",
+                "hit": true
+              }
+            ],
+            "point_coverage": 0.75,
+            "second_model_verdict": "partially_correct",
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "C03",
+            "arm": "B",
+            "answerable": true,
+            "status": "completed",
+            "sources_count": 5,
+            "answer_markers": [
+              1,
+              1,
+              5,
+              1,
+              4,
+              3,
+              3,
+              3,
+              3,
+              2,
+              3,
+              2,
+              3,
+              1,
+              3
+            ],
+            "source_ids": [
+              1,
+              5,
+              4,
+              3,
+              2
+            ],
+            "citation_marker_without_source": false,
+            "refusal_ok": null,
+            "point_hits": [
+              {
+                "id": "C03-1",
+                "text": "时间复杂度衡量运行时间随数据量增长趋势，空间复杂度衡量内存占用增长趋势",
+                "hit": true
+              },
+              {
+                "id": "C03-2",
+                "text": "以空间换时间 / 以时间换空间",
+                "hit": true
+              },
+              {
+                "id": "C03-3",
+                "text": "多数情况下时间比空间更宝贵，以空间换时间更常用",
+                "hit": true
+              }
+            ],
+            "point_coverage": 1.0,
+            "second_model_verdict": "fully_correct",
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "C05",
+            "arm": "B",
+            "answerable": true,
+            "status": "completed",
+            "sources_count": 5,
+            "answer_markers": [
+              1,
+              2,
+              1,
+              5,
+              1,
+              1,
+              2,
+              1,
+              3,
+              4,
+              2,
+              2,
+              1,
+              2,
+              1,
+              2,
+              3,
+              4,
+              2
+            ],
+            "source_ids": [
+              1,
+              2,
+              5,
+              3,
+              4
+            ],
+            "citation_marker_without_source": false,
+            "refusal_ok": null,
+            "point_hits": [
+              {
+                "id": "C05-1",
+                "text": "选择排序非稳定（交换可能改变相等元素相对顺序）",
+                "hit": true
+              },
+              {
+                "id": "C05-2",
+                "text": "冒泡排序稳定且自适应（标志位可提前返回）",
+                "hit": true
+              },
+              {
+                "id": "C05-3",
+                "text": "选择排序任何情况下都是 O(n^2)",
+                "hit": true
+              },
+              {
+                "id": "C05-4",
+                "text": "部分有序数据下插入/冒泡类自适应排序通常优于选择排序",
+                "hit": true
+              }
+            ],
+            "point_coverage": 1.0,
+            "second_model_verdict": "fully_correct",
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "X01",
+            "arm": "B",
+            "answerable": true,
+            "status": "completed",
+            "sources_count": 3,
+            "answer_markers": [
+              1,
+              3,
+              1,
+              2,
+              1
+            ],
+            "source_ids": [
+              1,
+              3,
+              2
+            ],
+            "citation_marker_without_source": false,
+            "refusal_ok": null,
+            "point_hits": [
+              {
+                "id": "X01-1",
+                "text": "线性对数阶 O(n log n) 属于常见时间复杂度之一",
+                "hit": true
+              },
+              {
+                "id": "X01-2",
+                "text": "快速排序、归并排序、堆排序是 O(n log n)",
+                "hit": true
+              },
+              {
+                "id": "X01-3",
+                "text": "它们应用了分治策略，比选择/冒泡/插入更快",
+                "hit": true
+              },
+              {
+                "id": "X01-4",
+                "text": "基于比较的排序理论最优 O(n log n)",
+                "hit": false
+              }
+            ],
+            "point_coverage": 0.75,
+            "second_model_verdict": "partially_correct",
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "X03",
+            "arm": "B",
+            "answerable": true,
+            "status": "completed",
+            "sources_count": 4,
+            "answer_markers": [
+              5,
+              2,
+              3,
+              1,
+              5,
+              5,
+              1,
+              5,
+              1,
+              5
+            ],
+            "source_ids": [
+              5,
+              2,
+              3,
+              1
+            ],
+            "citation_marker_without_source": false,
+            "refusal_ok": null,
+            "point_hits": [
+              {
+                "id": "X03-1",
+                "text": "中序遍历顺序为左子树→根→右子树",
+                "hit": true
+              },
+              {
+                "id": "X03-2",
+                "text": "二叉搜索树满足左子节点 < 根 < 右子节点",
+                "hit": true
+              },
+              {
+                "id": "X03-3",
+                "text": "中序遍历序列是升序的",
+                "hit": true
+              },
+              {
+                "id": "X03-4",
+                "text": "获取有序数据仅需 O(n)，无须额外排序",
+                "hit": false
+              }
+            ],
+            "point_coverage": 0.75,
+            "second_model_verdict": "partially_correct",
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "X10",
+            "arm": "B",
+            "answerable": true,
+            "status": "completed",
+            "sources_count": 3,
+            "answer_markers": [
+              1,
+              1,
+              1,
+              2,
+              2,
+              3,
+              2,
+              2
+            ],
+            "source_ids": [
+              1,
+              2,
+              3
+            ],
+            "citation_marker_without_source": false,
+            "refusal_ok": null,
+            "point_hits": [
+              {
+                "id": "X10-1",
+                "text": "演示文档：归并排序属于拓展阅读，不列入必考范围",
+                "hit": true
+              },
+              {
+                "id": "X10-2",
+                "text": "教材：归并排序空间 O(n)、非原地，需辅助数组",
+                "hit": true
+              },
+              {
+                "id": "X10-3",
+                "text": "教材：归并排序是稳定排序，合并时相等元素次序不变",
+                "hit": true
+              },
+              {
+                "id": "X10-4",
+                "text": "演示文档明确不是任课教师发布的真实考试范围",
+                "hit": true
+              }
+            ],
+            "point_coverage": 1.0,
+            "second_model_verdict": "fully_correct",
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "N01",
+            "arm": "B",
+            "answerable": false,
+            "status": "insufficient_evidence",
+            "sources_count": 0,
+            "answer_markers": [],
+            "source_ids": [],
+            "citation_marker_without_source": false,
+            "refusal_ok": true,
+            "point_hits": [],
+            "point_coverage": null,
+            "second_model_verdict": null,
+            "error_labels": [
+              "clean"
+            ]
+          },
+          {
+            "id": "N02",
+            "arm": "B",
+            "answerable": false,
+            "status": "insufficient_evidence",
+            "sources_count": 0,
+            "answer_markers": [],
+            "source_ids": [],
+            "citation_marker_without_source": false,
+            "refusal_ok": true,
+            "point_hits": [],
+            "point_coverage": null,
+            "second_model_verdict": null,
+            "error_labels": [
+              "clean"
+            ]
+          }
+        ],
+        "keyword_coverage_macro": 0.925,
+        "keyword_coverage_micro": 0.9211,
+        "keyword_coverage_note": "same any_of 自动子串指标，非正确率",
+        "second_model_verdicts": {
+          "fully_correct": 7,
+          "partially_correct": 3
+        },
+        "no_answer_refusal_ok": 2,
+        "error_labels": {
+          "clean": 12
+        }
+      }
+    }
+  },
+  "comparison": {
+    "ttft_median_A_ms": 10991.96,
+    "ttft_median_B_ms": 1016.73,
+    "ttft_median_reduction": 0.9075,
+    "ttft_p95_A_ms": 21565.77,
+    "ttft_p95_B_ms": 1643.7,
+    "total_median_A_ms": 13688.3,
+    "total_median_B_ms": 4368.83,
+    "total_median_reduction": 0.6808,
+    "keyword_coverage_macro_A": 0.925,
+    "keyword_coverage_macro_B": 0.925
+  },
+  "preregistered_gate": {
+    "ttft_median_at_least": 0.3,
+    "total_median_at_least": 0.2,
+    "quality_checks": {
+      "no_new_errors": true,
+      "coverage_drop_le_005": true,
+      "second_model_not_worse": true,
+      "refusals_ok_in_b": true
+    },
+    "passed": true
+  },
+  "decision": "达到预注册标准，但仅提交证据复审；不做完整 50 题确认、不改 .env、不进入批次 B",
+  "caveats": [
+    "12 题小样本，p95 在 n=10 时等于最大值；必须看全分布",
+    "第二模型要点评审 qwen3.7-plus 同供应商、非独立第三方",
+    "参考要点关键词覆盖是 same any_of 子串指标，不是正确率",
+    "不记录也不展示内部思维链，只记录 reasoning_tokens 计数",
+    "前一轮 13.36s 与 4.75s 波动很大，本轮以 12 题分布判断，不以单次结果下结论"
+  ]
+}

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import threading
 from pathlib import Path
 
@@ -24,10 +25,25 @@ from app.api.schemas import (ChatRequest, CreateConversationRequest,
 from app.api.state import auth_config, get_engine, get_settings
 from app.rag.anchor import (AnchorResult, find_anchor, page_for_local_offset,
                             page_hint, page_intervals)
+from app.providers.generation import set_experiment_thinking
 from app.rag.chat import _sources, ask, ask_stream
 
 router = APIRouter()
 PARSE_LIMITATIONS = "首版仅支持文字型 PDF / TXT；扫描件、图表与公式可能无法提取，TXT 无物理页码。"
+
+
+def _ttft_experiment_thinking(request: Request) -> bool | None:
+    """Gate 6 TTFT experiment: opt-in, single-variable vendor thinking switch.
+
+    Honored ONLY when the server process was started with
+    GATE6_TTFT_EXPERIMENT=1 (never in .env). No header / any other value means
+    None -> payload stays byte-for-byte the current production payload (arm A).
+    """
+    if os.environ.get("GATE6_TTFT_EXPERIMENT") != "1":
+        return None
+    if request.headers.get("x-gate6-thinking") == "off":
+        return False
+    return None
 
 
 def _dict(row) -> dict:
@@ -210,6 +226,7 @@ async def chat_stream(body: ChatRequest, request: Request,
     settings = get_settings()
     engine = get_engine()
     _check_chat_scope(body, student)
+    set_experiment_thinking(_ttft_experiment_thinking(request))
 
     # Detect a real client disconnect while a sync generator is consumed in the
     # threadpool: on disconnect, close the turn generator in that SAME thread so
@@ -257,10 +274,17 @@ async def chat_stream(body: ChatRequest, request: Request,
         finally:
             gen.close()
 
+    def cleanup():
+        watcher.cancel()
+        # Background tasks run in a different Context than the endpoint, so a
+        # Token.reset() would raise ValueError and kill the response. The
+        # endpoint's own context is per-request (no leak); clear defensively.
+        set_experiment_thinking(None)
+
     return StreamingResponse(events(), media_type="application/x-ndjson",
                              headers={"Cache-Control": "no-cache",
                                       "X-Accel-Buffering": "no"},
-                             background=BackgroundTask(watcher.cancel))
+                             background=BackgroundTask(cleanup))
 
 
 def _owned_source(conn, source_id: int, student_id: int) -> dict:

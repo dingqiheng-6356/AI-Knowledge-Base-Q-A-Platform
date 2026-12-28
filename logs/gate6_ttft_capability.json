@@ -1,0 +1,66 @@
+{
+  "checked_at": "2026-12-26T11:04:21+08:00",
+  "model": "qwen3.8-flash",
+  "endpoint": "/chat/completions (OpenAI 兼容)",
+  "official_docs": [
+    "https://help.aliyun.com/zh/model-studio/deep-thinking（qwen3.8-flash 混合思考模式，默认开启，enable_thinking 可关闭）",
+    "https://help.aliyun.com/zh/document_detail/3016808.html?mode=pure（reasoning.effort none 关闭思考，为等价档位）"
+  ],
+  "probes": [
+    {
+      "payload_extra": {},
+      "http_status": 200,
+      "delta_keys": [
+        "content",
+        "reasoning_content",
+        "role"
+      ],
+      "reasoning_delta_chunks": 13,
+      "content_delta_chunks": 3,
+      "usage": {
+        "prompt_tokens": 67,
+        "completion_tokens": 42,
+        "total_tokens": 109,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 67
+        },
+        "completion_tokens_details": {
+          "text_tokens": 10,
+          "reasoning_tokens": 31
+        }
+      },
+      "total_ms": 1259.5,
+      "error": null
+    },
+    {
+      "payload_extra": {
+        "enable_thinking": false
+      },
+      "http_status": 200,
+      "delta_keys": [
+        "content",
+        "role"
+      ],
+      "reasoning_delta_chunks": 0,
+      "content_delta_chunks": 4,
+      "usage": {
+        "prompt_tokens": 31,
+        "completion_tokens": 9,
+        "total_tokens": 40,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 31
+        },
+        "completion_tokens_details": {
+          "text_tokens": 9
+        }
+      },
+      "total_ms": 1124.5,
+      "error": null
+    }
+  ],
+  "conclusion": "HTTP 200 且关闭后 delta 不再含 reasoning_content 字段；供应商提供官方开关，无需换模型或硬造参数。",
+  "api_key_in_evidence": false,
+  "thinking_content_in_evidence": false
+}

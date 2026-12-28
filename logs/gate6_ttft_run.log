@@ -1,0 +1,26 @@
+PLUMBING_SMOKE {"A": {"status": "insufficient_evidence", "reasoning_tokens": 88, "ttft_ms": 2705.05}, "B": {"status": "insufficient_evidence", "reasoning_tokens": null, "ttft_ms": 775.93}}
+[01/12 A B01] ttft=4063.23 total=5398.05 status=completed reasoning_tokens=270 sources=1
+[01/12 B B01] ttft=1049.72 total=1988.27 status=completed reasoning_tokens=None sources=1
+[02/12 A B03] ttft=4375.79 total=6077.85 status=completed reasoning_tokens=192 sources=3
+[02/12 B B03] ttft=1172.78 total=2788.08 status=completed reasoning_tokens=None sources=1
+[03/12 A B09] ttft=15193.5 total=19580.25 status=completed reasoning_tokens=1187 sources=5
+[03/12 B B09] ttft=871.11 total=5351.19 status=completed reasoning_tokens=None sources=4
+[04/12 A B20] ttft=13896.41 total=17925.39 status=completed reasoning_tokens=1341 sources=3
+[04/12 B B20] ttft=1643.7 total=5120.32 status=completed reasoning_tokens=None sources=3
+[05/12 A C01] ttft=12981.45 total=16245.16 status=completed reasoning_tokens=1222 sources=5
+[05/12 B C01] ttft=1618.51 total=5067.41 status=completed reasoning_tokens=None sources=5
+[06/12 A C03] ttft=21565.77 total=28044.02 status=completed reasoning_tokens=1919 sources=5
+[06/12 B C03] ttft=859.62 total=4509.85 status=completed reasoning_tokens=None sources=5
+[07/12 A C05] ttft=19777.35 total=23421.11 status=completed reasoning_tokens=1573 sources=4
+[07/12 B C05] ttft=983.74 total=6553.46 status=completed reasoning_tokens=None sources=5
+[08/12 A X01] ttft=8703.75 total=11131.44 status=completed reasoning_tokens=894 sources=3
+[08/12 B X01] ttft=1189.3 total=3754.47 status=completed reasoning_tokens=None sources=3
+[09/12 A X03] ttft=9002.47 total=10512.94 status=completed reasoning_tokens=729 sources=4
+[09/12 B X03] ttft=861.91 total=3656.83 status=completed reasoning_tokens=None sources=4
+[10/12 A X10] ttft=8209.3 total=9563.13 status=completed reasoning_tokens=556 sources=2
+[10/12 B X10] ttft=876.74 total=4227.8 status=completed reasoning_tokens=None sources=3
+[11/12 A N01] ttft=None total=7364.3 status=insufficient_evidence reasoning_tokens=828 sources=0
+[11/12 B N01] ttft=None total=1135.54 status=insufficient_evidence reasoning_tokens=None sources=0
+[12/12 A N02] ttft=None total=4791.01 status=insufficient_evidence reasoning_tokens=344 sources=0
+[12/12 B N02] ttft=None total=1167.73 status=insufficient_evidence reasoning_tokens=None sources=0
+GATE6_TTFT_RUN COMPLETE records 24 -> D:\AI Knowledge Base Q&A Platform\logs\gate6_ttft_raw_results.json

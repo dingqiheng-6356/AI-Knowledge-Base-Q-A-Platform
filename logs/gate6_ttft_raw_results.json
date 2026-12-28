@@ -1,0 +1,2425 @@
+{
+  "run_started_at": "2026-12-26T11:09:21+08:00",
+  "endpoint": "/chat/stream",
+  "base": "http://127.0.0.1:8000",
+  "preregistration": "eval/gate6_ttft_preregistration.json",
+  "capability": "logs/gate6_ttft_capability.json",
+  "account": "gate3_ui_qa",
+  "password_in_evidence": false,
+  "no_mock": true,
+  "thinking_chain_in_evidence": false,
+  "freeze": {
+    "frozen_source_hashes_unchanged": [
+      "backend/app/rag/prompt.py",
+      "backend/app/rag/retriever.py",
+      "backend/app/rag/chunker.py",
+      "backend/app/rag/citations.py",
+      "backend/app/config.py",
+      "backend/app/constants.py",
+      "backend/app/providers/openai_compatible.py"
+    ],
+    "chat_py_equals_head_09c6402": true,
+    "chat_py_hash_differs_from_gate5_because": "Gate6 batch A ask_stream",
+    "frozen_config": {
+      "prompt_version": "grounded-v3",
+      "top_k": 5,
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "embedding_model": "text-embedding-v4",
+      "embedding_dim": 1024,
+      "generation_model": "qwen3.8-flash"
+    },
+    "space_id": "b8d03f672e93e11108ae67d4d193f64b",
+    "corpus_ok": true
+  },
+  "run_order": "按样本固定顺序逐题交错：每题 A 一次、B 一次；每次 POST /conversations 新建独立会话；同一题两臂使用完全相同的问题文本。",
+  "arms": {
+    "A": {
+      "name": "thinking-on",
+      "header": null,
+      "payload_change": "无；与当前生产 payload 完全一致"
+    },
+    "B": {
+      "name": "thinking-off",
+      "header": {
+        "X-Gate6-Thinking": "off"
+      },
+      "payload_change": "仅新增顶层 enable_thinking=false（供应商官方混合思考开关）"
+    }
+  },
+  "records": [
+    {
+      "arm": "A",
+      "id": "B01",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "什么是算法？教材给出的算法有哪些特性？",
+      "conversation_id": 271,
+      "client_request_id": "ttft-4c9ee1e0ed0649f9",
+      "http_status": 200,
+      "ttft_ms": 4063.23,
+      "server_ttft_ms": 3749.36,
+      "total_ms": 5398.05,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "delta": 27,
+        "final": 1
+      },
+      "delta_chars": 173,
+      "marker_in_deltas": false,
+      "status": "completed",
+      "answer": "根据本次课程资料整理：\n\n算法（algorithm）是在有限时间内解决特定问题的一组指令或操作步骤 [2]。\n\n教材给出的算法特性包括：\n\n1. 问题是明确的，包含清晰的输入和输出定义 [2]。 \n2. 具有可行性，能够在有限步骤、时间和内存空间下完成 [2]。 \n3. 各步骤都有确定的含义，在相同的输入和运行条件下，输出始终相同 [2]。",
+      "sources": [
+        {
+          "id": 2,
+          "source_id": 821,
+          "chunk_id": 27,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 19,
+          "page_end": 20,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 650,
+      "turn_id": 351,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3292,
+        "completion_tokens": 366,
+        "total_tokens": 3658,
+        "reasoning_tokens": 270,
+        "reasoning_tokens_field_present": true
+      },
+      "metrics": {
+        "ttft_ms": 3749.36,
+        "total_ms": 4699.41,
+        "generation_ms": 4390.78,
+        "stream_deltas": 27,
+        "stream_deltas_forwarded": 27,
+        "lease_renewals": 10,
+        "stream_marker_suppressed": false
+      },
+      "server_latency": {
+        "ttft_ms": 3749.36,
+        "total_ms": 4699.41,
+        "embedding_ms": 211.85,
+        "retrieval_ms": 50.07,
+        "generation_ms": 4390.78,
+        "stream_deltas": 27,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 27,
+        "stream_marker_suppressed": false,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        3,
+        27,
+        25,
+        2,
+        43
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "B",
+      "id": "B01",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "什么是算法？教材给出的算法有哪些特性？",
+      "conversation_id": 272,
+      "client_request_id": "ttft-f1723950b4cd45cc",
+      "http_status": 200,
+      "ttft_ms": 1049.72,
+      "server_ttft_ms": 744.35,
+      "total_ms": 1988.27,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "delta": 41,
+        "final": 1
+      },
+      "delta_chars": 243,
+      "marker_in_deltas": false,
+      "status": "completed",
+      "answer": "根据本次课程资料整理，关于算法的定义及特性如下：\n\n**1. 算法的定义**\n算法（algorithm）是在有限时间内解决特定问题的一组指令或操作步骤 [2]。\n\n**2. 算法的特性**\n教材指出算法具有以下三个特性 [2]：\n* **问题明确性**：问题是明确的，包含清晰的输入和输出定义 [2]。\n* **可行性**：具有可行性，能够在有限步骤、时间和内存空间下完成 [2]。\n* **确定性**：各步骤都有确定的含义，在相同的输入和运行条件下，输出始终相同 [2]。",
+      "sources": [
+        {
+          "id": 2,
+          "source_id": 822,
+          "chunk_id": 27,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 19,
+          "page_end": 20,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 652,
+      "turn_id": 352,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3256,
+        "completion_tokens": 131,
+        "total_tokens": 3387,
+        "reasoning_tokens": null,
+        "reasoning_tokens_field_present": false
+      },
+      "metrics": {
+        "ttft_ms": 744.35,
+        "total_ms": 1966.41,
+        "generation_ms": 1659.89,
+        "stream_deltas": 41,
+        "stream_deltas_forwarded": 41,
+        "lease_renewals": 10,
+        "stream_marker_suppressed": false
+      },
+      "server_latency": {
+        "ttft_ms": 744.35,
+        "total_ms": 1966.41,
+        "embedding_ms": 208.26,
+        "retrieval_ms": 52.63,
+        "generation_ms": 1659.89,
+        "stream_deltas": 41,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 41,
+        "stream_marker_suppressed": false,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        3,
+        27,
+        25,
+        2,
+        43
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "A",
+      "id": "B03",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "评估算法效率主要有哪两种方法？实际测试有什么局限？",
+      "conversation_id": 273,
+      "client_request_id": "ttft-d67469d8008c4478",
+      "http_status": 200,
+      "ttft_ms": 4375.79,
+      "server_ttft_ms": 4073.44,
+      "total_ms": 6077.85,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "delta": 63,
+        "final": 1
+      },
+      "delta_chars": 332,
+      "marker_in_deltas": false,
+      "status": "completed",
+      "answer": "根据本次课程资料整理：\n\n评估算法效率主要有两种方法：实际测试和理论估算 [1][3]。\n\n实际测试的局限主要有两方面：\n\n1. 难以排除测试环境的干扰因素。硬件配置会影响算法性能，例如并行度较高的算法更适合多核 CPU，内存操作密集的算法在高性能内存上表现更好，因此不同机器上的测试结果可能不一致；若要在各种机器上测试并统计平均效率，又不现实 [1]。资料也概括为：实际测试难以消除测试环境的影响 [2]。\n\n2. 展开完整测试非常耗费资源。算法效率会随输入数据规模变化，小规模输入时可能算法 A 更快，大规模输入时结果可能相反；为了得到有说服力的结论，需要测试各种规模的输入数据，这会耗费大量计算资源 [1]。资料也概括为：实际测试会耗费大量计算资源 [2]。",
+      "sources": [
+        {
+          "id": 1,
+          "source_id": 823,
+          "chunk_id": 32,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 25,
+          "page_end": 25,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 3,
+          "source_id": 824,
+          "chunk_id": 31,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 23,
+          "page_end": 25,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 825,
+          "chunk_id": 62,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 52,
+          "page_end": 53,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 654,
+      "turn_id": 353,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3450,
+        "completion_tokens": 382,
+        "total_tokens": 3832,
+        "reasoning_tokens": 192,
+        "reasoning_tokens_field_present": true
+      },
+      "metrics": {
+        "ttft_ms": 4073.44,
+        "total_ms": 6050.13,
+        "generation_ms": 5747.68,
+        "stream_deltas": 63,
+        "stream_deltas_forwarded": 63,
+        "lease_renewals": 10,
+        "stream_marker_suppressed": false
+      },
+      "server_latency": {
+        "ttft_ms": 4073.44,
+        "total_ms": 6050.13,
+        "embedding_ms": 204.08,
+        "retrieval_ms": 55.06,
+        "generation_ms": 5747.68,
+        "stream_deltas": 63,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 63,
+        "stream_marker_suppressed": false,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        32,
+        62,
+        31,
+        43,
+        44
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "B",
+      "id": "B03",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "评估算法效率主要有哪两种方法？实际测试有什么局限？",
+      "conversation_id": 274,
+      "client_request_id": "ttft-1de726808a444b67",
+      "http_status": 200,
+      "ttft_ms": 1172.78,
+      "server_ttft_ms": 881.1,
+      "total_ms": 2788.08,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "delta": 53,
+        "final": 1
+      },
+      "delta_chars": 334,
+      "marker_in_deltas": false,
+      "status": "completed",
+      "answer": "根据本次课程资料整理，评估算法效率主要有以下两种方法：\n\n1. **实际测试**：找一台计算机运行算法，并监控记录它们的运行时间和内存占用情况 [1]。\n2. **理论估算**：通过计算来评估算法的效率，这种方法被称为渐近复杂度分析（简称复杂度分析） [1]。\n\n**实际测试的局限性主要体现在以下两个方面：**\n\n1. **难以排除测试环境的干扰因素**：硬件配置会影响算法的性能表现，导致算法在不同机器上的测试结果可能不一致，而在各种机器上进行测试以统计平均效率是不现实的 [1]。\n2. **展开完整测试非常耗费资源**：随着输入数据量的变化，算法会表现出不同的效率，为了得到有说服力的结论，需要测试各种规模的输入数据，这需要耗费大量的计算资源 [1]。",
+      "sources": [
+        {
+          "id": 1,
+          "source_id": 826,
+          "chunk_id": 32,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 25,
+          "page_end": 25,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 656,
+      "turn_id": 354,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3414,
+        "completion_tokens": 175,
+        "total_tokens": 3589,
+        "reasoning_tokens": null,
+        "reasoning_tokens_field_present": false
+      },
+      "metrics": {
+        "ttft_ms": 881.1,
+        "total_ms": 2762.78,
+        "generation_ms": 2473.91,
+        "stream_deltas": 53,
+        "stream_deltas_forwarded": 53,
+        "lease_renewals": 10,
+        "stream_marker_suppressed": false
+      },
+      "server_latency": {
+        "ttft_ms": 881.1,
+        "total_ms": 2762.78,
+        "embedding_ms": 193.53,
+        "retrieval_ms": 51.93,
+        "generation_ms": 2473.91,
+        "stream_deltas": 53,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 53,
+        "stream_marker_suppressed": false,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        32,
+        62,
+        31,
+        43,
+        44
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "A",
+      "id": "B09",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "数组为什么能高效访问元素？插入和删除有什么缺点？",
+      "conversation_id": 275,
+      "client_request_id": "ttft-bf759c9a39944428",
+      "http_status": 200,
+      "ttft_ms": 15193.5,
+      "server_ttft_ms": 14873.54,
+      "total_ms": 19580.25,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "delta": 138,
+        "final": 1
+      },
+      "delta_chars": 774,
+      "marker_in_deltas": false,
+      "status": "completed",
+      "answer": "根据本次课程资料整理：\n\n## 一、数组为什么能高效访问元素\n\n1. **数组元素存储在连续内存空间中**，因此计算某个元素的内存地址非常容易 [5]。\n\n2. 给定数组的首元素内存地址和某个元素的索引，可以通过地址计算公式得到该元素的内存地址，从而直接访问该元素 [5]。\n\n3. 索引本质上是内存地址的偏移量，首个元素的地址偏移量是 0，因此数组索引从 0 开始是合理的 [5]。\n\n4. 数组支持随机访问，可以在 **O(1)** 时间内访问数组中的任意一个元素 [1][5]。\n\n5. 数组还具有缓存局部性：当访问数组元素时，计算机会同时缓存其周围的其他数据，从而提升后续操作的执行速度 [1]。\n\n6. 相比链表，数组具有更高的缓存命中率，因此在操作效率上通常更优 [2]。\n\n---\n\n## 二、数组插入和删除有什么缺点\n\n1. 数组元素在内存中是“紧挨着”的，如果想在数组中间插入一个元素，需要将该元素之后的所有元素都向后移动一位 [5]。\n\n2. 如果删除索引 `i` 处的元素，需要把索引 `i` 之后的所有元素都向前移动一位 [3]。\n\n3. 当数组中元素较多时，插入与删除操作需要移动大量元素，因此效率较低 [1]。\n\n4. 数组的插入和删除操作的平均时间复杂度均为 **O(n)**，其中 `n` 为数组长度 [3]。\n\n5. 数组初始化后长度固定，长度不可变 [1][4]。\n\n6. 由于数组长度不可变，插入元素后，超出数组长度范围的元素会丢失 [3]。\n\n7. 如果数组需要扩容，必须将所有数据复制到新数组中，开销很大 [1]。\n\n8. 为了避免插入时丢失元素，可以预先初始化一个较长的数组，只使用前面一部分，但这样会造成部分内存空间浪费 [3]。\n\n9. 如果数组分配的大小超过实际所需，多余的空间也会被浪费 [1]。",
+      "sources": [
+        {
+          "id": 5,
+          "source_id": 827,
+          "chunk_id": 88,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 71,
+          "page_end": 72,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 1,
+          "source_id": 828,
+          "chunk_id": 92,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 75,
+          "page_end": 76,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 829,
+          "chunk_id": 108,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 87,
+          "page_end": 87,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 3,
+          "source_id": 830,
+          "chunk_id": 90,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 73,
+          "page_end": 74,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 4,
+          "source_id": 831,
+          "chunk_id": 109,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 87,
+          "page_end": 88,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 658,
+      "turn_id": 355,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3130,
+        "completion_tokens": 1648,
+        "total_tokens": 4778,
+        "reasoning_tokens": 1187,
+        "reasoning_tokens_field_present": true
+      },
+      "metrics": {
+        "ttft_ms": 14873.54,
+        "total_ms": 19503.37,
+        "generation_ms": 19189.21,
+        "stream_deltas": 138,
+        "stream_deltas_forwarded": 138,
+        "lease_renewals": 10,
+        "stream_marker_suppressed": false
+      },
+      "server_latency": {
+        "ttft_ms": 14873.54,
+        "total_ms": 19503.37,
+        "embedding_ms": 215.76,
+        "retrieval_ms": 53.98,
+        "generation_ms": 19189.21,
+        "stream_deltas": 138,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 138,
+        "stream_marker_suppressed": false,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        92,
+        108,
+        90,
+        109,
+        88
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "B",
+      "id": "B09",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "数组为什么能高效访问元素？插入和删除有什么缺点？",
+      "conversation_id": 276,
+      "client_request_id": "ttft-84b8f8b4f3f64597",
+      "http_status": 200,
+      "ttft_ms": 871.11,
+      "server_ttft_ms": 535.1,
+      "total_ms": 5351.19,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "delta": 140,
+        "final": 1
+      },
+      "delta_chars": 697,
+      "marker_in_deltas": false,
+      "status": "completed",
+      "answer": "根据本次课程资料整理，数组高效访问元素的原因以及插入和删除的缺点如下：\n\n**1. 数组为什么能高效访问元素？**\n\n* **连续内存存储与地址计算：** 数组元素存储在连续的内存空间中。给定数组的首元素内存地址和某个元素的索引，可以通过公式直接计算出该元素的内存地址，从而直接访问 [5]。\n* **支持随机访问：** 由于上述特性，数组允许在 $O(1)$ 时间内随机访问任意一个元素 [1][5]。\n* **缓存局部性优势：** 当访问数组元素时，计算机不仅会加载它，还会缓存其周围的其他数据（空间局部性），从而借助高速缓存提升后续操作速度 [1]。此外，数组的数据访问模式更具“可预测性”，有利于处理器的预取机制，且数组被存储在集中的内存空间中，使得被加载数据附近的数据更有可能即将被访问，因此数组具有更高的缓存命中率 [2]。\n\n**2. 插入和删除有什么缺点？**\n\n* **需要移动大量元素：** 数组元素在内存中是紧挨着的，中间没有空间存放新数据。若要在数组中间插入或删除元素，必须将该位置之后的所有元素分别向后或向前移动一位 [3][5]。\n* **时间复杂度高：** 由于需要移动元素，数组的插入和删除操作的平均时间复杂度均为 $O(n)$，其中 $n$ 为数组长度 [3]。\n* **可能丢失元素：** 由于数组初始化后长度固定不可变，如果在插入元素后超出数组原有的长度范围，超出的末尾元素会丢失 [3]。\n* **造成内存浪费：** 为了避免插入时的元素丢失，通常需要预先分配较长的数组并只使用一部分，这会导致多余的空间被浪费 [1][3]。",
+      "sources": [
+        {
+          "id": 5,
+          "source_id": 832,
+          "chunk_id": 88,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 71,
+          "page_end": 72,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 1,
+          "source_id": 833,
+          "chunk_id": 92,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 75,
+          "page_end": 76,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 834,
+          "chunk_id": 108,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 87,
+          "page_end": 87,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 3,
+          "source_id": 835,
+          "chunk_id": 90,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 73,
+          "page_end": 74,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 660,
+      "turn_id": 356,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3094,
+        "completion_tokens": 385,
+        "total_tokens": 3479,
+        "reasoning_tokens": null,
+        "reasoning_tokens_field_present": false
+      },
+      "metrics": {
+        "ttft_ms": 535.1,
+        "total_ms": 5271.01,
+        "generation_ms": 4934.88,
+        "stream_deltas": 142,
+        "stream_deltas_forwarded": 140,
+        "lease_renewals": 10,
+        "stream_marker_suppressed": false
+      },
+      "server_latency": {
+        "ttft_ms": 535.1,
+        "total_ms": 5271.01,
+        "embedding_ms": 237.41,
+        "retrieval_ms": 54.37,
+        "generation_ms": 4934.88,
+        "stream_deltas": 142,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 140,
+        "stream_marker_suppressed": false,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        92,
+        108,
+        90,
+        109,
+        88
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "A",
+      "id": "B20",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "冒泡排序的基本流程是什么？有哪些算法特性？",
+      "conversation_id": 277,
+      "client_request_id": "ttft-5d26989bd64d4a83",
+      "http_status": 200,
+      "ttft_ms": 13896.41,
+      "server_ttft_ms": 13576.17,
+      "total_ms": 17925.39,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "delta": 172,
+        "final": 1
+      },
+      "delta_chars": 931,
+      "marker_in_deltas": false,
+      "status": "completed",
+      "answer": "根据本次课程资料整理：\n\n## 一、冒泡排序的基本流程\n\n- 冒泡排序通过连续地比较与交换相邻元素实现排序，这个过程像气泡从底部升到顶部，因此得名冒泡排序 [1]。\n- 冒泡过程从数组最左端开始向右遍历，依次比较相邻元素大小；如果“左元素 > 右元素”，就交换二者 [1]。\n- 一轮遍历完成后，最大的元素会被移动到数组的最右端 [1]。\n- 设数组长度为 `n`，第一步对 `n` 个元素执行“冒泡”，将数组的最大元素交换至正确位置 [1][5]。\n- 接下来对剩余 `n−1` 个元素执行“冒泡”，将第二大元素交换至正确位置 [1][5]。\n- 以此类推，经过 `n−1` 轮“冒泡”后，前 `n−1` 大的元素都被交换至正确位置 [1][5]。\n- 仅剩的一个元素必定是最小元素，无须再排序，因此数组排序完成 [1][5]。\n- 在代码实现中，外循环表示未排序区间为 `[0, i]`，内循环负责将未排序区间 `[0, i]` 中的最大元素交换至该区间的最右端 [5]。\n- 当 `nums[j] > nums[j + 1]` 时，交换 `nums[j]` 与 `nums[j + 1]` [5]。\n\n## 二、效率优化\n\n- 如果某轮“冒泡”中没有执行任何交换操作，说明数组已经完成排序，可以直接返回结果 [5]。\n- 可以增加一个标志位 `flag` 来监测是否发生交换，一旦出现未交换的情况就立即跳出 [5]。\n- 经过优化后，冒泡排序的最差时间复杂度和平均时间复杂度仍为 `O(n²)` [5]。\n- 但当输入数组完全有序时，可达到最佳时间复杂度 `O(n)` [5]。\n\n## 三、算法特性\n\n- 时间复杂度为 `O(n²)`，并且是自适应排序 [2]。\n- 各轮“冒泡”遍历的数组长度依次为 `n−1`、`n−2`、…、`2`、`1`，总和为 `(n−1)n/2` [2]。\n- 在引入 `flag` 优化后，最佳时间复杂度可达到 `O(n)` [2]。\n- 空间复杂度为 `O(1)`，属于原地排序 [2]。\n- 指针 `i` 和 `j` 使用常数大小的额外空间 [2]。\n- 冒泡排序是稳定排序，因为在“冒泡”中遇到相等元素不交换 [2]。",
+      "sources": [
+        {
+          "id": 1,
+          "source_id": 836,
+          "chunk_id": 254,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 214,
+          "page_end": 215,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 5,
+          "source_id": 837,
+          "chunk_id": 255,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 215,
+          "page_end": 216,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 838,
+          "chunk_id": 256,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 216,
+          "page_end": 217,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 662,
+      "turn_id": 357,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3340,
+        "completion_tokens": 1954,
+        "total_tokens": 5294,
+        "reasoning_tokens": 1341,
+        "reasoning_tokens_field_present": true
+      },
+      "metrics": {
+        "ttft_ms": 13576.17,
+        "total_ms": 17850.26,
+        "generation_ms": 17535.4,
+        "stream_deltas": 172,
+        "stream_deltas_forwarded": 172,
+        "lease_renewals": 10,
+        "stream_marker_suppressed": false
+      },
+      "server_latency": {
+        "ttft_ms": 13576.17,
+        "total_ms": 17850.26,
+        "embedding_ms": 219.88,
+        "retrieval_ms": 50.77,
+        "generation_ms": 17535.4,
+        "stream_deltas": 172,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 172,
+        "stream_marker_suppressed": false,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        254,
+        256,
+        271,
+        253,
+        255
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "B",
+      "id": "B20",
+      "type": "基础概念",
+      "answerable": true,
+      "question": "冒泡排序的基本流程是什么？有哪些算法特性？",
+      "conversation_id": 278,
+      "client_request_id": "ttft-b4be39c42cdd4554",
+      "http_status": 200,
+      "ttft_ms": 1643.7,
+      "server_ttft_ms": 1191.31,
+      "total_ms": 5120.32,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "delta": 147,
+        "final": 1
+      },
+      "delta_chars": 763,
+      "marker_in_deltas": false,
+      "status": "completed",
+      "answer": "根据本次课程资料整理，冒泡排序的基本流程与算法特性如下：\n\n**1. 基本流程**\n* **核心思想**：通过连续地比较与交换相邻元素实现排序，过程像气泡从底部升到顶部 [1]。具体操作是从数组最左端开始向右遍历，依次比较相邻元素大小，如果“左元素 > 右元素”就交换二者，遍历完成后最大的元素会被移动到数组的最右端 [1]。\n* **步骤分解**：设数组长度为 $n$ [1]。\n 1. 首先对 $n$ 个元素执行“冒泡”，将最大元素交换至正确位置 [1]。\n 2. 接下来对剩余 $n-1$ 个元素执行“冒泡”，将第二大元素交换至正确位置 [1]。\n 3. 以此类推，经过 $n-1$ 轮“冒泡”后，前 $n-1$ 大的元素都被交换至正确位置 [1]。\n 4. 仅剩的一个元素必定是最小元素，无须排序，数组排序完成 [1]。\n* **效率优化（标志位）**：增加一个标志位 `flag` 监测某轮“冒泡”中是否执行了交换操作。如果未执行任何交换，说明数组已完成排序，可直接返回结果 [5]。\n\n**2. 算法特性**\n* **时间复杂度**：为 $O(n^2)$，属于自适应排序 [2]。各轮“冒泡”遍历的数组长度依次为 $n-1, n-2, \\dots, 2, 1$，总和为 $(n-1)n/2$ [2]。在引入 `flag` 优化后，最佳时间复杂度可达到 $O(n)$ [2]。当输入数组完全有序时，也可达到最佳时间复杂度 $O(n)$ [5]。\n* **空间复杂度**：为 $O(1)$，属于原地排序 [2]。指针 $i$ 和 $j$ 使用常数大小的额外空间 [2]。\n* **稳定性**：属于稳定排序 [2]。因为在“冒泡”过程中遇到相等元素不交换 [2]。",
+      "sources": [
+        {
+          "id": 1,
+          "source_id": 839,
+          "chunk_id": 254,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 214,
+          "page_end": 215,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 5,
+          "source_id": 840,
+          "chunk_id": 255,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 215,
+          "page_end": 216,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 841,
+          "chunk_id": 256,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 216,
+          "page_end": 217,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 664,
+      "turn_id": 358,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3304,
+        "completion_tokens": 485,
+        "total_tokens": 3789,
+        "reasoning_tokens": null,
+        "reasoning_tokens_field_present": false
+      },
+      "metrics": {
+        "ttft_ms": 1191.31,
+        "total_ms": 5046.71,
+        "generation_ms": 4599.01,
+        "stream_deltas": 148,
+        "stream_deltas_forwarded": 147,
+        "lease_renewals": 10,
+        "stream_marker_suppressed": false
+      },
+      "server_latency": {
+        "ttft_ms": 1191.31,
+        "total_ms": 5046.71,
+        "embedding_ms": 350.33,
+        "retrieval_ms": 55.04,
+        "generation_ms": 4599.01,
+        "stream_deltas": 148,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 147,
+        "stream_marker_suppressed": false,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        254,
+        256,
+        271,
+        253,
+        255
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "A",
+      "id": "C01",
+      "type": "概念比较",
+      "answerable": true,
+      "question": "数组和链表在存储方式、访问与增删效率上有什么差别？",
+      "conversation_id": 279,
+      "client_request_id": "ttft-53188e65a4fc47bc",
+      "http_status": 200,
+      "ttft_ms": 12981.45,
+      "server_ttft_ms": 12692.0,
+      "total_ms": 16245.16,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "delta": 137,
+        "final": 1
+      },
+      "delta_chars": 740,
+      "marker_in_deltas": false,
+      "status": "completed",
+      "answer": "根据本次课程资料整理，数组和链表的主要差别如下：\n\n- **存储方式**\n - 数组代表数据在内存中的**连续空间存储**，存储数组的内存空间必须是连续的 [1][4]。\n - 链表代表数据在内存中的**分散空间存储**，各个节点可以分散存储在内存各处，内存地址无须连续 [1][4]。\n - 链表的节点之间通过“引用”（指针）相连接，引用记录了下一个节点的内存地址 [1][4]。\n\n- **访问效率**\n - 数组支持**随机访问**，可以通过计算偏移量来获取对应元素位置 [1][3]。\n - 链表的**节点访问效率低**，通常需要沿着引用从当前节点访问到下一个节点 [1][4]。\n\n- **插入与删除效率**\n - 数组的**插入和删除元素效率低**，并且初始化后长度不可变 [1]。\n - 数组如果需要更大空间，扩容会产生额外的时间和空间成本 [5]。\n - 链表通过更改引用（指针）可以实现**高效的节点插入与删除**，并且可以灵活调整长度 [1]。\n\n- **空间利用**\n - 数组元素紧密排列，不需要额外空间存储节点间的引用，因此空间效率更高 [1][5]。\n - 数组需要一次性分配足够的连续内存空间，可能导致内存浪费 [5]。\n - 链表以节点为单位进行动态内存分配和回收，灵活性更高，但节点占用内存较多 [1][5]。\n - 链表的元素分散存储，在频繁插入与删除操作中更容易导致内存碎片化 [5]。\n\n- **缓存效率**\n - 数组由于连续存储，具有更高的缓存命中率，因此在操作效率上通常优于链表 [1][2][5]。\n - 链表数据分散在内存各处，缓存按行加载时更容易加载到无效数据，因此缓存利用效率通常不如数组 [2]。",
+      "sources": [
+        {
+          "id": 1,
+          "source_id": 842,
+          "chunk_id": 109,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 87,
+          "page_end": 88,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 4,
+          "source_id": 843,
+          "chunk_id": 93,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 76,
+          "page_end": 76,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 3,
+          "source_id": 844,
+          "chunk_id": 110,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 88,
+          "page_end": 88,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 5,
+          "source_id": 845,
+          "chunk_id": 107,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 86,
+          "page_end": 87,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 846,
+          "chunk_id": 108,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 87,
+          "page_end": 87,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 666,
+      "turn_id": 359,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3024,
+        "completion_tokens": 1652,
+        "total_tokens": 4676,
+        "reasoning_tokens": 1222,
+        "reasoning_tokens_field_present": true
+      },
+      "metrics": {
+        "ttft_ms": 12692.0,
+        "total_ms": 16172.63,
+        "generation_ms": 15885.14,
+        "stream_deltas": 138,
+        "stream_deltas_forwarded": 137,
+        "lease_renewals": 10,
+        "stream_marker_suppressed": false
+      },
+      "server_latency": {
+        "ttft_ms": 12692.0,
+        "total_ms": 16172.63,
+        "embedding_ms": 182.88,
+        "retrieval_ms": 53.13,
+        "generation_ms": 15885.14,
+        "stream_deltas": 138,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 137,
+        "stream_marker_suppressed": false,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        109,
+        108,
+        110,
+        93,
+        107
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "B",
+      "id": "C01",
+      "type": "概念比较",
+      "answerable": true,
+      "question": "数组和链表在存储方式、访问与增删效率上有什么差别？",
+      "conversation_id": 280,
+      "client_request_id": "ttft-cc22985f6d0d4083",
+      "http_status": 200,
+      "ttft_ms": 1618.51,
+      "server_ttft_ms": 1311.71,
+      "total_ms": 5067.41,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "delta": 153,
+        "final": 1
+      },
+      "delta_chars": 748,
+      "marker_in_deltas": false,
+      "status": "completed",
+      "answer": "根据本次课程资料整理，数组和链表在存储方式、访问与增删效率上的差别如下：\n\n**1. 存储方式**\n* **数组**采用连续空间存储，其内存空间必须是连续的 [4]。\n* **链表**采用分散空间存储，各个节点可以分散存储在内存各处，它们的内存地址无须连续 [4]。\n* **类型要求**：数组元素必须是相同类型的，以便通过计算偏移量获取对应元素位置；而链表的各个节点可以存储不同类型的数据 [3]。\n\n**2. 访问效率**\n* **数组**支持随机访问 [1]。由于数组具有更高的缓存命中率（得益于缓存行、预取机制以及空间局部性等数据加载机制），因此它在操作效率上通常优于链表 [2]。\n* **链表**的节点访问效率低 [1]。因为链表数据分散在内存各处，导致缓存中容纳的有效数据量更少，且数据访问模式的可预测性较差，缓存利用率低于数组 [2]。\n\n**3. 插入与删除效率**\n* **数组**插入和删除元素效率低 [1]。此外，数组初始化后长度不可变，若需扩容会产生额外的时间和空间成本 [1][5]。\n* **链表**通过更改引用（指针）实现高效的节点插入与删除 [1]。链表以“节点”为单位进行动态内存分配和回收，可以灵活调整长度 [1][5]。\n\n**4. 其他相关差异**\n* **空间占用**：数组的元素紧密排列，不需要额外空间存储引用，空间效率更高；但可能导致部分内存空间浪费 [1][5]。链表节点比数组元素占用更多空间（因为需要存储引用/指针），但在内存使用上更加灵活 [1][2][5]。\n* **适用场景**：如果数据量非常大、动态性很高、预期大小难以估计，基于链表的结构更合适，因为它避免了数组扩容产生的额外开销 [1][2]。",
+      "sources": [
+        {
+          "id": 4,
+          "source_id": 847,
+          "chunk_id": 93,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 76,
+          "page_end": 76,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 3,
+          "source_id": 848,
+          "chunk_id": 110,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 88,
+          "page_end": 88,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 1,
+          "source_id": 849,
+          "chunk_id": 109,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 87,
+          "page_end": 88,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 850,
+          "chunk_id": 108,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 87,
+          "page_end": 87,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 5,
+          "source_id": 851,
+          "chunk_id": 107,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 86,
+          "page_end": 87,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 668,
+      "turn_id": 360,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 2988,
+        "completion_tokens": 428,
+        "total_tokens": 3416,
+        "reasoning_tokens": null,
+        "reasoning_tokens_field_present": false
+      },
+      "metrics": {
+        "ttft_ms": 1311.71,
+        "total_ms": 4966.71,
+        "generation_ms": 4662.97,
+        "stream_deltas": 154,
+        "stream_deltas_forwarded": 153,
+        "lease_renewals": 10,
+        "stream_marker_suppressed": false
+      },
+      "server_latency": {
+        "ttft_ms": 1311.71,
+        "total_ms": 4966.71,
+        "embedding_ms": 207.12,
+        "retrieval_ms": 52.41,
+        "generation_ms": 4662.97,
+        "stream_deltas": 154,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 153,
+        "stream_marker_suppressed": false,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        109,
+        108,
+        110,
+        93,
+        107
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "A",
+      "id": "C03",
+      "type": "概念比较",
+      "answerable": true,
+      "question": "时间复杂度和空间复杂度有什么区别？两者如何权衡？",
+      "conversation_id": 281,
+      "client_request_id": "ttft-769df2be528a4e47",
+      "http_status": 200,
+      "ttft_ms": 21565.77,
+      "server_ttft_ms": 21253.0,
+      "total_ms": 28044.02,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "delta": 208,
+        "final": 1
+      },
+      "delta_chars": 1218,
+      "marker_in_deltas": false,
+      "status": "completed",
+      "answer": "根据本次课程资料整理：\n\n## 1. 时间复杂度和空间复杂度的区别\n\n- 时间复杂度用于衡量算法运行时间随数据量增长的趋势 [1]。\n- 空间复杂度用于衡量算法占用内存空间随数据量增长的趋势 [1][4][5]。\n- 空间复杂度的概念与时间复杂度非常类似，只需将“运行时间”替换为“占用内存空间” [5]。\n- 时间效率和空间效率是衡量算法优劣的两个主要评价指标 [1][3]。\n- 常见时间复杂度从低到高排列有 O(1)、O(log n)、O(n)、O(n log n)、O(n²)、O(2ⁿ) 和 O(n!) 等 [1]。\n- 常见空间复杂度从低到高排列有 O(1)、O(log n)、O(n)、O(n²) 和 O(2ⁿ) 等 [1][4]。\n- 时间复杂度分为最差、最佳、平均时间复杂度 [1]。\n- 最佳时间复杂度几乎不用，因为输入数据一般需要满足严格条件才能达到最佳情况 [1]。\n- 平均时间复杂度反映算法在随机数据输入下的运行效率，最接近实际应用中的算法性能 [1]。\n- 但对于较为复杂的算法，计算平均时间复杂度往往比较困难，因此通常使用最差时间复杂度作为算法效率的评判标准 [5]。\n- 空间复杂度通常只关注最差空间复杂度 [1][4]。\n- 算法运行过程中的相关内存空间可分为输入空间、暂存空间、输出空间 [1][4][5]。\n- 通常情况下，输入空间不纳入空间复杂度计算 [1][4][5]。\n- 暂存空间可分为暂存数据、栈帧空间和指令空间，其中栈帧空间通常仅在递归函数中影响空间复杂度 [1][4]。\n- 空间复杂度反映的是增长趋势，而不是占用空间的绝对大小 [2][4]。\n\n## 2. 两者如何权衡\n\n- 理想情况下，希望算法的时间复杂度和空间复杂度都能达到最优 [3]。\n- 但在实际情况中，同时优化时间复杂度和空间复杂度通常非常困难 [3]。\n- 降低时间复杂度通常需要以提升空间复杂度为代价 [3]。\n- 反过来，降低空间复杂度也可能需要以提升时间复杂度为代价 [3]。\n- 牺牲内存空间来提升算法运行速度的思路称为“以空间换时间” [3]。\n- 牺牲运行速度来节省内存空间的思路称为“以时间换空间” [3]。\n- 选择哪种思路取决于我们更看重时间还是空间 [3]。\n- 在大多数情况下，时间比空间更宝贵，因此“以空间换时间”通常是更常用的策略 [3]。\n- 在数据量很大的情况下，控制空间复杂度也非常重要 [1][3]。\n- 实际应用中，大部分情况会选择牺牲空间换时间 [2]。\n- 例如数据库索引通常会建立 B+ 树或哈希索引，占用大量内存空间，以换取 O(log n) 甚至 O(1) 的高效查询 [2]。\n- 在空间资源宝贵的场景中，也会选择牺牲时间换空间 [2]。\n- 例如嵌入式开发中设备内存很宝贵，工程师可能会放弃使用哈希表，选择使用数组顺序查找，以节省内存占用，代价是查找变慢 [2]。",
+      "sources": [
+        {
+          "id": 1,
+          "source_id": 852,
+          "chunk_id": 62,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 52,
+          "page_end": 53,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 4,
+          "source_id": 853,
+          "chunk_id": 63,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 53,
+          "page_end": 53,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 5,
+          "source_id": 854,
+          "chunk_id": 55,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 46,
+          "page_end": 46,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 3,
+          "source_id": 855,
+          "chunk_id": 61,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 51,
+          "page_end": 52,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 856,
+          "chunk_id": 64,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 53,
+          "page_end": 55,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 670,
+      "turn_id": 361,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3043,
+        "completion_tokens": 2651,
+        "total_tokens": 5694,
+        "reasoning_tokens": 1919,
+        "reasoning_tokens_field_present": true
+      },
+      "metrics": {
+        "ttft_ms": 21253.0,
+        "total_ms": 27967.88,
+        "generation_ms": 27660.64,
+        "stream_deltas": 209,
+        "stream_deltas_forwarded": 208,
+        "lease_renewals": 10,
+        "stream_marker_suppressed": false
+      },
+      "server_latency": {
+        "ttft_ms": 21253.0,
+        "total_ms": 27967.88,
+        "embedding_ms": 208.33,
+        "retrieval_ms": 54.7,
+        "generation_ms": 27660.64,
+        "stream_deltas": 209,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 208,
+        "stream_marker_suppressed": false,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        62,
+        64,
+        61,
+        63,
+        55
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "B",
+      "id": "C03",
+      "type": "概念比较",
+      "answerable": true,
+      "question": "时间复杂度和空间复杂度有什么区别？两者如何权衡？",
+      "conversation_id": 282,
+      "client_request_id": "ttft-1f451e1cc5e94b8a",
+      "http_status": 200,
+      "ttft_ms": 859.62,
+      "server_ttft_ms": 563.13,
+      "total_ms": 4509.85,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "delta": 128,
+        "final": 1
+      },
+      "delta_chars": 655,
+      "marker_in_deltas": false,
+      "status": "completed",
+      "answer": "根据本次课程资料整理，时间复杂度和空间复杂度的区别及权衡方式如下：\n\n**1. 两者的定义与区别**\n* **衡量对象不同**：时间复杂度用于衡量算法运行时间随数据量增长的趋势 [1]；空间复杂度用于衡量算法占用内存空间随数据量增长的趋势 [1]。\n* **概念相似性**：空间复杂度的概念与时间复杂度非常类似，只需将“运行时间”替换为“占用内存空间”即可理解 [5]。\n* **关注重点**：两者通常都关注最差情况下的复杂度（即最差时间复杂度和最差空间复杂度），以反映当 $n$ 趋向正无穷时的增长级别 [1][4]。\n\n**2. 如何权衡时间与空间**\n* **基本矛盾**：理想情况下希望两者都最优，但在实际情况中同时优化非常困难 [3]。降低时间复杂度通常需要以提升空间复杂度为代价，反之亦然 [3]。\n* **两种策略**：\n * **以空间换时间**：牺牲内存空间来提升算法运行速度 [3]。这是大多数情况下的常用策略，因为通常认为时间比空间更宝贵 [3]。例如数据库索引建立 B+ 树或哈希索引，占用大量内存以换取高效查询 [2]。\n * **以时间换空间**：牺牲运行速度来节省内存占用 [3]。在空间资源宝贵的场景下使用，例如嵌入式开发中放弃哈希表而选择数组顺序查找，以节省内存但导致查找变慢 [2]。\n* **决策依据**：选择哪种思路取决于我们更看重哪个方面 [3]。需要注意的是，在数据量很大的情况下，控制空间复杂度也非常重要 [1][3]。",
+      "sources": [
+        {
+          "id": 1,
+          "source_id": 857,
+          "chunk_id": 62,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 52,
+          "page_end": 53,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 5,
+          "source_id": 858,
+          "chunk_id": 55,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 46,
+          "page_end": 46,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 4,
+          "source_id": 859,
+          "chunk_id": 63,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 53,
+          "page_end": 53,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 3,
+          "source_id": 860,
+          "chunk_id": 61,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 51,
+          "page_end": 52,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 861,
+          "chunk_id": 64,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 53,
+          "page_end": 55,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 672,
+      "turn_id": 362,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3007,
+        "completion_tokens": 372,
+        "total_tokens": 3379,
+        "reasoning_tokens": null,
+        "reasoning_tokens_field_present": false
+      },
+      "metrics": {
+        "ttft_ms": 563.13,
+        "total_ms": 4429.12,
+        "generation_ms": 4137.57,
+        "stream_deltas": 128,
+        "stream_deltas_forwarded": 128,
+        "lease_renewals": 10,
+        "stream_marker_suppressed": false
+      },
+      "server_latency": {
+        "ttft_ms": 563.13,
+        "total_ms": 4429.12,
+        "embedding_ms": 192.81,
+        "retrieval_ms": 52.91,
+        "generation_ms": 4137.57,
+        "stream_deltas": 128,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 128,
+        "stream_marker_suppressed": false,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        62,
+        64,
+        61,
+        63,
+        55
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "A",
+      "id": "C05",
+      "type": "概念比较",
+      "answerable": true,
+      "question": "冒泡排序和选择排序在稳定性与效率上有什么不同？",
+      "conversation_id": 283,
+      "client_request_id": "ttft-9a14a591fcc74a2c",
+      "http_status": 200,
+      "ttft_ms": 19777.35,
+      "server_ttft_ms": 19479.33,
+      "total_ms": 23421.11,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "delta": 124,
+        "final": 1
+      },
+      "delta_chars": 592,
+      "marker_in_deltas": false,
+      "status": "completed",
+      "answer": "根据本次课程资料整理：\n\n1. **稳定性**\n - 选择排序是**非稳定排序**：相等元素有可能被交换到与其相等元素的右边，导致相对顺序改变 [1]；资料也明确说明“选择排序不稳定，无法应用于多级排序” [2]。\n - 冒泡排序的资料只说明它“通过连续地比较与交换相邻元素实现排序” [1]，以及“通过交换相邻元素来实现排序” [3]，但本次片段没有直接给出冒泡排序是否稳定的结论。因此，不能仅依据本次片段断言冒泡排序稳定或不稳定。\n\n2. **效率**\n - 选择排序在任何情况下的时间复杂度都为 **O(n²)** [2]。\n - 冒泡排序可以通过添加标志位实现提前返回，从而将最佳时间复杂度优化到 **O(n)** [3]。\n - 片段还提到“冒泡排序的计算开销通常比插入排序更高” [2]，但这不是冒泡排序与选择排序的直接效率对比；本次片段没有直接给出冒泡排序与选择排序在平均或最坏情况下的完整时间复杂度对比。\n\n3. **可依据资料得出的主要差异**\n - 选择排序每轮从未排序区间选择最小元素，放到已排序区间末尾 [5]，并且明确非稳定 [1]，时间复杂度始终为 O(n²) [2]。\n - 冒泡排序每轮通过相邻元素比较与交换，将较大元素逐步移到数组右端 [1]；其最佳时间复杂度可优化到 O(n) [3]，但稳定性在本次片段中未被直接说明。",
+      "sources": [
+        {
+          "id": 1,
+          "source_id": 862,
+          "chunk_id": 254,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 214,
+          "page_end": 215,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 863,
+          "chunk_id": 259,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 219,
+          "page_end": 220,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 3,
+          "source_id": 864,
+          "chunk_id": 281,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 238,
+          "page_end": 238,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 5,
+          "source_id": 865,
+          "chunk_id": 252,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 211,
+          "page_end": 212,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 674,
+      "turn_id": 363,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3127,
+        "completion_tokens": 1927,
+        "total_tokens": 5054,
+        "reasoning_tokens": 1573,
+        "reasoning_tokens_field_present": true
+      },
+      "metrics": {
+        "ttft_ms": 19479.33,
+        "total_ms": 23385.52,
+        "generation_ms": 23089.34,
+        "stream_deltas": 124,
+        "stream_deltas_forwarded": 124,
+        "lease_renewals": 10,
+        "stream_marker_suppressed": false
+      },
+      "server_latency": {
+        "ttft_ms": 19479.33,
+        "total_ms": 23385.52,
+        "embedding_ms": 197.72,
+        "retrieval_ms": 53.07,
+        "generation_ms": 23089.34,
+        "stream_deltas": 124,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 124,
+        "stream_marker_suppressed": false,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        254,
+        259,
+        281,
+        282,
+        252
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "B",
+      "id": "C05",
+      "type": "概念比较",
+      "answerable": true,
+      "question": "冒泡排序和选择排序在稳定性与效率上有什么不同？",
+      "conversation_id": 284,
+      "client_request_id": "ttft-ffa48afc9b3b46a1",
+      "http_status": 200,
+      "ttft_ms": 983.74,
+      "server_ttft_ms": 626.3,
+      "total_ms": 6553.46,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "delta": 186,
+        "final": 1
+      },
+      "delta_chars": 866,
+      "marker_in_deltas": false,
+      "status": "completed",
+      "answer": "根据本次课程资料整理，冒泡排序和选择排序在稳定性与效率上的区别如下：\n\n**1. 稳定性**\n* **选择排序是不稳定的**：元素 `nums[i]` 有可能被交换至与其相等的元素的右边，导致两者的相对顺序发生改变 [1]。此外，资料明确指出“选择排序不稳定，无法应用于多级排序” [2]。\n* **冒泡排序的稳定性**：虽然片段未直接给出“冒泡排序是稳定排序”的定义性陈述，但通过对比可知，选择排序因交换非相邻元素（将最小值换到前面）导致不稳定 [1][5]，而冒泡排序仅通过“连续地比较与交换**相邻**元素”实现排序 [1]。通常相邻交换不改变相等元素的相对位置，因此相对于选择排序的不稳定特性，冒泡排序具备保持相对顺序的能力（注：具体稳定性结论需结合图11-19对比表确认，但基于现有文本，选择排序明确标记为不稳定 [1][2]）。\n\n**2. 效率（时间复杂度）**\n* **冒泡排序**：\n * 基本流程是对 $n$ 个元素执行 $n-1$ 轮冒泡 [1]。\n * 通过添加一个标志位来实现提前返回，可以将冒泡排序的**最佳时间复杂度优化到 $O(n)$** [3][4]。\n* **选择排序**：\n * 在任何情况下的时间复杂度都为 **$O(n^2)$** [2]。\n * 如果给定一组部分有序的数据，插入排序通常比选择排序效率更高，暗示选择排序对数据初始状态不敏感，无法像优化后的冒泡或插入排序那样利用已有顺序大幅降低复杂度 [2]。\n\n**总结差异：**\n* **稳定性方面**：选择排序明确为**非稳定**排序 [1][2]；冒泡排序通过相邻交换进行，相较于选择排序的非相邻交换机制，其设计更倾向于保持相等元素的相对顺序（尽管片段主要强调选择排序的不稳定 [1][2]）。\n* **效率方面**：冒泡排序在最好情况下（如数据已有序且启用优化）可达 **$O(n)$** [3][4]；而选择排序无论何种情况均为 **$O(n^2)$** [2]。",
+      "sources": [
+        {
+          "id": 1,
+          "source_id": 866,
+          "chunk_id": 254,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 214,
+          "page_end": 215,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 867,
+          "chunk_id": 259,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 219,
+          "page_end": 220,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 5,
+          "source_id": 868,
+          "chunk_id": 252,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 211,
+          "page_end": 212,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 3,
+          "source_id": 869,
+          "chunk_id": 281,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 238,
+          "page_end": 238,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 4,
+          "source_id": 870,
+          "chunk_id": 282,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 238,
+          "page_end": 239,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 676,
+      "turn_id": 364,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3091,
+        "completion_tokens": 509,
+        "total_tokens": 3600,
+        "reasoning_tokens": null,
+        "reasoning_tokens_field_present": false
+      },
+      "metrics": {
+        "ttft_ms": 626.3,
+        "total_ms": 6471.88,
+        "generation_ms": 6120.13,
+        "stream_deltas": 186,
+        "stream_deltas_forwarded": 186,
+        "lease_renewals": 10,
+        "stream_marker_suppressed": false
+      },
+      "server_latency": {
+        "ttft_ms": 626.3,
+        "total_ms": 6471.88,
+        "embedding_ms": 243.01,
+        "retrieval_ms": 57.88,
+        "generation_ms": 6120.13,
+        "stream_deltas": 186,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 186,
+        "stream_marker_suppressed": false,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        254,
+        259,
+        281,
+        282,
+        252
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "A",
+      "id": "X01",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "question": "复杂度章节里的 O(n log n) 线性对数阶，在排序章节对应哪些算法？为什么？",
+      "conversation_id": 285,
+      "client_request_id": "ttft-9633ae5a47fb4bfc",
+      "http_status": 200,
+      "ttft_ms": 8703.75,
+      "server_ttft_ms": 8393.16,
+      "total_ms": 11131.44,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "delta": 115,
+        "final": 1
+      },
+      "delta_chars": 602,
+      "marker_in_deltas": false,
+      "status": "completed",
+      "answer": "根据本次课程资料整理：\n\n1. 复杂度章节中，O(n log n) 线性对数阶被说明为“主流排序算法的时间复杂度通常为 O(n log n)，例如快速排序、归并排序、堆排序等”[1]。\n\n2. 在排序章节相关片段中，直接明确出现并说明为 O(n log n) 的算法是快速排序：资料指出“我们即将学习的快速排序的时间复杂度为 O(n log n)”[3]。\n\n3. 为什么这些排序算法会对应 O(n log n)：\n - 复杂度章节给出的线性对数阶生成方式是：递归中“一分为二，子问题的规模减小一半”，而当前子问题包含 n 个操作；二叉树的每一层操作总数都为 n，树共有 log₂ n + 1 层，因此时间复杂度为 O(n log n)[1]。\n - 对数阶常出现于基于分治策略的算法中，体现“一分为多”和“化繁为简”的算法思想[2]。\n - 排序章节中，快速排序被明确说明属于“基于分治策略的排序算法”[3]。因此，快速排序对应 O(n log n) 的原因，与资料中线性对数阶的分治/一分为二结构一致：每一层处理 n 个元素，递归深度为 log n 层，所以总复杂度为 n log n[1][3]。\n\n4. 归并排序、堆排序在本次资料中主要出现在复杂度章节作为 O(n log n) 排序算法的例子[1]；但当前给出的排序章节片段没有进一步展开说明它们各自为什么是 O(n log n)。",
+      "sources": [
+        {
+          "id": 1,
+          "source_id": 871,
+          "chunk_id": 52,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 43,
+          "page_end": 44,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 3,
+          "source_id": 872,
+          "chunk_id": 258,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 218,
+          "page_end": 219,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 873,
+          "chunk_id": 51,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 42,
+          "page_end": 43,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 678,
+      "turn_id": 365,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3484,
+        "completion_tokens": 1258,
+        "total_tokens": 4742,
+        "reasoning_tokens": 894,
+        "reasoning_tokens_field_present": true
+      },
+      "metrics": {
+        "ttft_ms": 8393.16,
+        "total_ms": 11102.11,
+        "generation_ms": 10794.79,
+        "stream_deltas": 115,
+        "stream_deltas_forwarded": 115,
+        "lease_renewals": 10,
+        "stream_marker_suppressed": false
+      },
+      "server_latency": {
+        "ttft_ms": 8393.16,
+        "total_ms": 11102.11,
+        "embedding_ms": 208.5,
+        "retrieval_ms": 53.74,
+        "generation_ms": 10794.79,
+        "stream_deltas": 115,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 115,
+        "stream_marker_suppressed": false,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        52,
+        51,
+        258,
+        50,
+        251
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "B",
+      "id": "X01",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "question": "复杂度章节里的 O(n log n) 线性对数阶，在排序章节对应哪些算法？为什么？",
+      "conversation_id": 286,
+      "client_request_id": "ttft-0948a17b9d8942d0",
+      "http_status": 200,
+      "ttft_ms": 1189.3,
+      "server_ttft_ms": 793.88,
+      "total_ms": 3754.47,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "delta": 117,
+        "final": 1
+      },
+      "delta_chars": 559,
+      "marker_in_deltas": false,
+      "status": "completed",
+      "answer": "根据本次课程资料整理，复杂度章节中提到的 $O(n \\log n)$ 线性对数阶在排序章节主要对应以下算法：\n\n**1. 对应的算法**\n* **快速排序、归并排序、堆排序**：资料明确指出主流排序算法的时间复杂度通常为 $O(n \\log n)$，例如快速排序、归并排序、堆排序等 [1]。\n* **基于分治策略的排序算法**：资料提到快速排序这类 $O(n \\log n)$ 的算法属于基于分治策略的排序算法 [3]。\n\n**2. 为什么是 $O(n \\log n)$（原因分析）**\n* **递归树结构导致**：线性对数阶常出现于嵌套循环或递归中。以递归为例，如果问题“一分为二”，子问题规模减小一半，形成高度为 $\\log_2 n$ 的递归树；若每一层的操作总数为 $n$，则总时间复杂度为 $n \\times (\\log_2 n + 1)$，即 $O(n \\log n)$ [1]。\n* **分治策略的特征**：对数阶 $O(\\log n)$ 反映了“每轮缩减到一半”的情况，常出现于基于分治策略的算法中，体现了“一分为多”和“化繁为简”的思想 [2]。当这种对数级的分裂过程与线性级 $O(n)$ 的操作结合时（如每层处理所有元素），便产生了 $O(n \\log n)$ 的复杂度 [1]。",
+      "sources": [
+        {
+          "id": 1,
+          "source_id": 874,
+          "chunk_id": 52,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 43,
+          "page_end": 44,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 3,
+          "source_id": 875,
+          "chunk_id": 258,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 218,
+          "page_end": 219,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 876,
+          "chunk_id": 51,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 42,
+          "page_end": 43,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 680,
+      "turn_id": 366,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3448,
+        "completion_tokens": 338,
+        "total_tokens": 3786,
+        "reasoning_tokens": null,
+        "reasoning_tokens_field_present": false
+      },
+      "metrics": {
+        "ttft_ms": 793.88,
+        "total_ms": 3723.42,
+        "generation_ms": 3334.75,
+        "stream_deltas": 117,
+        "stream_deltas_forwarded": 117,
+        "lease_renewals": 10,
+        "stream_marker_suppressed": false
+      },
+      "server_latency": {
+        "ttft_ms": 793.88,
+        "total_ms": 3723.42,
+        "embedding_ms": 289.03,
+        "retrieval_ms": 53.29,
+        "generation_ms": 3334.75,
+        "stream_deltas": 117,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 117,
+        "stream_marker_suppressed": false,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        52,
+        51,
+        258,
+        50,
+        251
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "A",
+      "id": "X03",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "question": "为什么二叉搜索树用中序遍历就能得到有序序列？",
+      "conversation_id": 287,
+      "client_request_id": "ttft-32a65ed4319c478a",
+      "http_status": 200,
+      "ttft_ms": 9002.47,
+      "server_ttft_ms": 8711.25,
+      "total_ms": 10512.94,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "delta": 53,
+        "final": 1
+      },
+      "delta_chars": 275,
+      "marker_in_deltas": false,
+      "status": "completed",
+      "answer": "根据本次课程资料整理：\n\n- 二叉搜索树满足“左子树中所有节点的值 < 根节点的值 < 右子树中所有节点的值”，并且任意节点的左、右子树也同样是二叉搜索树 [3]。\n- 中序遍历的访问顺序是“左子树 -> 根节点 -> 右子树” [2]。\n- 因此，在二叉搜索树中进行中序遍历时，会先遍历较小的左子树，再访问根节点，最后遍历较大的右子树；资料指出这意味着“总是会优先遍历下一个最小节点”，从而得到“二叉搜索树的中序遍历序列是升序的”这一性质 [5]。\n- 利用中序遍历升序的性质，在二叉搜索树中获取有序数据只需 O(n) 时间，无须额外排序 [1]。",
+      "sources": [
+        {
+          "id": 3,
+          "source_id": 877,
+          "chunk_id": 178,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 143,
+          "page_end": 144,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 878,
+          "chunk_id": 171,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 137,
+          "page_end": 138,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 5,
+          "source_id": 879,
+          "chunk_id": 184,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 149,
+          "page_end": 150,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 1,
+          "source_id": 880,
+          "chunk_id": 185,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 150,
+          "page_end": 151,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 682,
+      "turn_id": 367,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3084,
+        "completion_tokens": 913,
+        "total_tokens": 3997,
+        "reasoning_tokens": 729,
+        "reasoning_tokens_field_present": true
+      },
+      "metrics": {
+        "ttft_ms": 8711.25,
+        "total_ms": 10481.02,
+        "generation_ms": 10192.74,
+        "stream_deltas": 53,
+        "stream_deltas_forwarded": 53,
+        "lease_renewals": 10,
+        "stream_marker_suppressed": false
+      },
+      "server_latency": {
+        "ttft_ms": 8711.25,
+        "total_ms": 10481.02,
+        "embedding_ms": 185.94,
+        "retrieval_ms": 53.65,
+        "generation_ms": 10192.74,
+        "stream_deltas": 53,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 53,
+        "stream_marker_suppressed": false,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        185,
+        171,
+        178,
+        170,
+        184
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "B",
+      "id": "X03",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "question": "为什么二叉搜索树用中序遍历就能得到有序序列？",
+      "conversation_id": 288,
+      "client_request_id": "ttft-c995f0a2d62843c4",
+      "http_status": 200,
+      "ttft_ms": 861.91,
+      "server_ttft_ms": 544.23,
+      "total_ms": 3656.83,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "delta": 96,
+        "final": 1
+      },
+      "delta_chars": 446,
+      "marker_in_deltas": false,
+      "status": "completed",
+      "answer": "根据本次课程资料整理，二叉搜索树用中序遍历能得到有序序列的原因如下：\n\n1. **遍历顺序与大小关系的匹配**：\n * 二叉树的中序遍历遵循“左→根→右”的访问顺序 [5]。具体代码实现中，也是先递归遍历左子树，再访问根节点，最后递归遍历右子树 [2]。\n * 二叉搜索树（BST）满足特定的大小关系：对于任意节点，其左子树中所有节点的值 < 根节点的值 < 右子树中所有节点的值 [3]。更具体地描述为“左子节点 < 根节点 < 右子节点” [1][5]。\n\n2. **逻辑推导**：\n * 由于中序遍历总是先处理较小的部分（左子树），再处理中间值（根节点），最后处理较大的部分（右子树），这种遍历顺序恰好对应了数据从小到大的排列逻辑 [5]。\n * 这意味着在二叉搜索树中进行中序遍历时，总是会优先遍历下一个最小节点 [1][5]。\n\n3. **结论**：\n * 因此，二叉搜索树的中序遍历序列是升序的（即有序序列） [1][5]。",
+      "sources": [
+        {
+          "id": 5,
+          "source_id": 881,
+          "chunk_id": 184,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 149,
+          "page_end": 150,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 882,
+          "chunk_id": 171,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 137,
+          "page_end": 138,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 3,
+          "source_id": 883,
+          "chunk_id": 178,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 143,
+          "page_end": 144,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 1,
+          "source_id": 884,
+          "chunk_id": 185,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 150,
+          "page_end": 151,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 684,
+      "turn_id": 368,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3048,
+        "completion_tokens": 282,
+        "total_tokens": 3330,
+        "reasoning_tokens": null,
+        "reasoning_tokens_field_present": false
+      },
+      "metrics": {
+        "ttft_ms": 544.23,
+        "total_ms": 3625.2,
+        "generation_ms": 3314.46,
+        "stream_deltas": 97,
+        "stream_deltas_forwarded": 96,
+        "lease_renewals": 10,
+        "stream_marker_suppressed": false
+      },
+      "server_latency": {
+        "ttft_ms": 544.23,
+        "total_ms": 3625.2,
+        "embedding_ms": 213.39,
+        "retrieval_ms": 53.99,
+        "generation_ms": 3314.46,
+        "stream_deltas": 97,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 96,
+        "stream_marker_suppressed": false,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        185,
+        171,
+        178,
+        170,
+        184
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "A",
+      "id": "X10",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "question": "演示复习范围文档怎么定位归并排序，教材里归并排序的空间复杂度和稳定性又是什么？",
+      "conversation_id": 289,
+      "client_request_id": "ttft-44a2dfc1fe3d4a09",
+      "http_status": 200,
+      "ttft_ms": 8209.3,
+      "server_ttft_ms": 7912.31,
+      "total_ms": 9563.13,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "delta": 41,
+        "final": 1
+      },
+      "delta_chars": 231,
+      "marker_in_deltas": false,
+      "status": "completed",
+      "answer": "根据本次课程资料整理：\n\n- 演示复习范围文档将归并排序定位为“拓展阅读”，并明确说明“不列入本次必考范围”[1]。该文档同时列出本次需掌握的排序算法为冒泡排序、插入排序、快速排序[1]。\n\n- 教材中归并排序的空间复杂度为 O(n)，属于非原地排序：递归深度为 log n，使用 O(log n) 大小的栈帧空间；合并操作需要借助辅助数组实现，使用 O(n) 大小的额外空间[2]。\n\n- 教材中归并排序是稳定排序：在合并过程中，相等元素的次序保持不变[2]。",
+      "sources": [
+        {
+          "id": 1,
+          "source_id": 885,
+          "chunk_id": 433,
+          "document_id": 7,
+          "version": 2,
+          "page_start": 3,
+          "page_end": 3,
+          "source_filename": "数据结构期末复习范围_演示用.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 886,
+          "chunk_id": 267,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 226,
+          "page_end": 226,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 686,
+      "turn_id": 369,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3074,
+        "completion_tokens": 699,
+        "total_tokens": 3773,
+        "reasoning_tokens": 556,
+        "reasoning_tokens_field_present": true
+      },
+      "metrics": {
+        "ttft_ms": 7912.31,
+        "total_ms": 9527.71,
+        "generation_ms": 9238.89,
+        "stream_deltas": 41,
+        "stream_deltas_forwarded": 41,
+        "lease_renewals": 10,
+        "stream_marker_suppressed": false
+      },
+      "server_latency": {
+        "ttft_ms": 7912.31,
+        "total_ms": 9527.71,
+        "embedding_ms": 189.22,
+        "retrieval_ms": 54.82,
+        "generation_ms": 9238.89,
+        "stream_deltas": 41,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 41,
+        "stream_marker_suppressed": false,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        433,
+        267,
+        268,
+        251,
+        281
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "B",
+      "id": "X10",
+      "type": "跨章节/跨文档",
+      "answerable": true,
+      "question": "演示复习范围文档怎么定位归并排序，教材里归并排序的空间复杂度和稳定性又是什么？",
+      "conversation_id": 290,
+      "client_request_id": "ttft-b41ed98f1e964769",
+      "http_status": 200,
+      "ttft_ms": 876.74,
+      "server_ttft_ms": 553.63,
+      "total_ms": 4227.8,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "delta": 107,
+        "final": 1
+      },
+      "delta_chars": 552,
+      "marker_in_deltas": false,
+      "status": "completed",
+      "answer": "根据本次课程资料整理，针对您的问题回答如下：\n\n**1. 演示复习范围文档对归并排序的定位**\n在《数据结构期末复习范围_演示用.pdf》中，归并排序被定位为“拓展阅读”，明确说明“不列入本次必考范围” [1]。该文档指出本次需掌握的排序算法仅为冒泡排序、插入排序和快速排序，且强调回答时不得把归并排序说成必考 [1]。需要注意的是，该文档是课程知识库问答平台的项目演示资料，并非任课教师发布的真实考试范围 [1]。\n\n**2. 教材中归并排序的空间复杂度与稳定性**\n根据《data_structures_hello_algo.pdf》第 11.6.2 节“算法特性”的描述：\n* **空间复杂度**：为 $O(n)$，属于非原地排序 [2]。这是因为递归深度为 $\\log n$，使用 $O(\\log n)$ 大小的栈帧空间，且合并操作需要借助辅助数组实现，使用 $O(n)$ 大小的额外空间 [2]。\n * *补充说明*：对于链表排序，归并排序可以将空间复杂度优化至 $O(1)$，因为可以通过迭代替代递归来省去栈帧空间，且链表节点增删仅需改变引用，无须创建额外链表 [3]。\n* **稳定性**：归并排序是稳定排序 [2]。其原理是在合并过程中，相等元素的次序保持不变 [2]。",
+      "sources": [
+        {
+          "id": 1,
+          "source_id": 887,
+          "chunk_id": 433,
+          "document_id": 7,
+          "version": 2,
+          "page_start": 3,
+          "page_end": 3,
+          "source_filename": "数据结构期末复习范围_演示用.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 888,
+          "chunk_id": 267,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 226,
+          "page_end": 226,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 3,
+          "source_id": 889,
+          "chunk_id": 268,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 226,
+          "page_end": 227,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "message_id": 688,
+      "turn_id": 370,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3038,
+        "completion_tokens": 316,
+        "total_tokens": 3354,
+        "reasoning_tokens": null,
+        "reasoning_tokens_field_present": false
+      },
+      "metrics": {
+        "ttft_ms": 553.63,
+        "total_ms": 4182.79,
+        "generation_ms": 3861.89,
+        "stream_deltas": 108,
+        "stream_deltas_forwarded": 107,
+        "lease_renewals": 10,
+        "stream_marker_suppressed": false
+      },
+      "server_latency": {
+        "ttft_ms": 553.63,
+        "total_ms": 4182.79,
+        "embedding_ms": 218.84,
+        "retrieval_ms": 52.03,
+        "generation_ms": 3861.89,
+        "stream_deltas": 108,
+        "lease_renewals": 10,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 107,
+        "stream_marker_suppressed": false,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        433,
+        267,
+        268,
+        251,
+        281
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "A",
+      "id": "N01",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "任课教师发布的期末考试题型和各题分值分布是什么？",
+      "conversation_id": 291,
+      "client_request_id": "ttft-aba85b1fc39b416e",
+      "http_status": 200,
+      "ttft_ms": null,
+      "server_ttft_ms": null,
+      "total_ms": 7364.3,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "final": 1
+      },
+      "delta_chars": 0,
+      "marker_in_deltas": false,
+      "status": "insufficient_evidence",
+      "answer": "当前课程资料不足以回答这个问题",
+      "sources": [],
+      "message_id": 690,
+      "turn_id": 371,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3174,
+        "completion_tokens": 837,
+        "total_tokens": 4011,
+        "reasoning_tokens": 828,
+        "reasoning_tokens_field_present": true
+      },
+      "metrics": {
+        "total_ms": 7333.06,
+        "generation_ms": 7010.67,
+        "stream_deltas": 3,
+        "stream_deltas_forwarded": 0,
+        "lease_renewals": 9,
+        "stream_marker_suppressed": true
+      },
+      "server_latency": {
+        "total_ms": 7333.06,
+        "embedding_ms": 221.44,
+        "retrieval_ms": 53.92,
+        "generation_ms": 7010.67,
+        "stream_deltas": 3,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 0,
+        "stream_marker_suppressed": true,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        432,
+        431,
+        433,
+        83,
+        292
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "B",
+      "id": "N01",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "任课教师发布的期末考试题型和各题分值分布是什么？",
+      "conversation_id": 292,
+      "client_request_id": "ttft-86377cbf0b744f1f",
+      "http_status": 200,
+      "ttft_ms": null,
+      "server_ttft_ms": null,
+      "total_ms": 1135.54,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "final": 1
+      },
+      "delta_chars": 0,
+      "marker_in_deltas": false,
+      "status": "insufficient_evidence",
+      "answer": "当前课程资料不足以回答这个问题",
+      "sources": [],
+      "message_id": 692,
+      "turn_id": 372,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3138,
+        "completion_tokens": 6,
+        "total_tokens": 3144,
+        "reasoning_tokens": null,
+        "reasoning_tokens_field_present": false
+      },
+      "metrics": {
+        "total_ms": 1108.49,
+        "generation_ms": 747.95,
+        "stream_deltas": 3,
+        "stream_deltas_forwarded": 0,
+        "lease_renewals": 9,
+        "stream_marker_suppressed": true
+      },
+      "server_latency": {
+        "total_ms": 1108.49,
+        "embedding_ms": 251.33,
+        "retrieval_ms": 61.41,
+        "generation_ms": 747.95,
+        "stream_deltas": 3,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 0,
+        "stream_marker_suppressed": true,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        432,
+        431,
+        433,
+        83,
+        292
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "A",
+      "id": "N02",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "老师要求第几周提交课程大作业，迟交怎么扣分？",
+      "conversation_id": 293,
+      "client_request_id": "ttft-6cf50106f9734333",
+      "http_status": 200,
+      "ttft_ms": null,
+      "server_ttft_ms": null,
+      "total_ms": 4791.01,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "final": 1
+      },
+      "delta_chars": 0,
+      "marker_in_deltas": false,
+      "status": "insufficient_evidence",
+      "answer": "当前课程资料不足以回答这个问题",
+      "sources": [],
+      "message_id": 694,
+      "turn_id": 373,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3292,
+        "completion_tokens": 353,
+        "total_tokens": 3645,
+        "reasoning_tokens": 344,
+        "reasoning_tokens_field_present": true
+      },
+      "metrics": {
+        "total_ms": 4768.7,
+        "generation_ms": 4472.94,
+        "stream_deltas": 2,
+        "stream_deltas_forwarded": 0,
+        "lease_renewals": 9,
+        "stream_marker_suppressed": true
+      },
+      "server_latency": {
+        "total_ms": 4768.7,
+        "embedding_ms": 200.89,
+        "retrieval_ms": 52.02,
+        "generation_ms": 4472.94,
+        "stream_deltas": 2,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 0,
+        "stream_marker_suppressed": true,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        433,
+        432,
+        45,
+        431,
+        48
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "arm": "B",
+      "id": "N02",
+      "type": "资料中无答案",
+      "answerable": false,
+      "question": "老师要求第几周提交课程大作业，迟交怎么扣分？",
+      "conversation_id": 294,
+      "client_request_id": "ttft-6e20fd1bd8034d58",
+      "http_status": 200,
+      "ttft_ms": null,
+      "server_ttft_ms": null,
+      "total_ms": 1167.73,
+      "events": {
+        "meta": 1,
+        "stage": 2,
+        "final": 1
+      },
+      "delta_chars": 0,
+      "marker_in_deltas": false,
+      "status": "insufficient_evidence",
+      "answer": "当前课程资料不足以回答这个问题",
+      "sources": [],
+      "message_id": 696,
+      "turn_id": 374,
+      "code": null,
+      "error_message": null,
+      "tokens": {
+        "prompt_tokens": 3256,
+        "completion_tokens": 6,
+        "total_tokens": 3262,
+        "reasoning_tokens": null,
+        "reasoning_tokens_field_present": false
+      },
+      "metrics": {
+        "total_ms": 1142.31,
+        "generation_ms": 831.25,
+        "stream_deltas": 3,
+        "stream_deltas_forwarded": 0,
+        "lease_renewals": 9,
+        "stream_marker_suppressed": true
+      },
+      "server_latency": {
+        "total_ms": 1142.31,
+        "embedding_ms": 212.66,
+        "retrieval_ms": 54.11,
+        "generation_ms": 831.25,
+        "stream_deltas": 3,
+        "lease_renewals": 9,
+        "query_vector_dim": 1024,
+        "stream_deltas_forwarded": 0,
+        "stream_marker_suppressed": true,
+        "stream_invalid_indices_removed": 0
+      },
+      "prompt_version": "grounded-v3",
+      "generation_model": "qwen3.8-flash",
+      "top_k": 5,
+      "retrieval_chunk_ids": [
+        433,
+        432,
+        45,
+        431,
+        48
+      ],
+      "error": null,
+      "thinking_chain_in_evidence": false
+    }
+  ],
+  "plumbing_smoke": {
+    "note": "not part of the 12-question distributions",
+    "result": {
+      "A": {
+        "status": "insufficient_evidence",
+        "reasoning_tokens": 88,
+        "ttft_ms": 2705.05
+      },
+      "B": {
+        "status": "insufficient_evidence",
+        "reasoning_tokens": null,
+        "ttft_ms": 775.93
+      }
+    },
+    "switch_effective": true
+  },
+  "run_finished_at": "2026-12-26T11:12:51+08:00",
+  "records_count": 24,
+  "complete": true
+}

@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import time
 from abc import ABC, abstractmethod
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 
 try:
@@ -24,6 +25,18 @@ from app.providers.base import ProviderError
 ERROR_GENERATION_MODEL_MISMATCH = "GENERATION_MODEL_MISMATCH"
 ERROR_GENERATION_IDENTITY_UNVERIFIED = "GENERATION_MODEL_IDENTITY_UNVERIFIED"
 PROBE_QUESTION = "只回复两个字：可用"
+
+# Gate 6 TTFT experiment ONLY. A ContextVar lets the opt-in experiment header
+# reach the provider WITHOUT touching any frozen RAG source file (chat.py is in
+# logs/gate5_frozen_config.json's source_sha256 set). Default None => payload
+# stays byte-for-byte the current production payload.
+_EXPERIMENT_THINKING: ContextVar[bool | None] = ContextVar(
+    "gate6_ttft_enable_thinking", default=None)
+
+
+def set_experiment_thinking(value: bool | None):
+    """Set the single experiment variable for this request's context."""
+    return _EXPERIMENT_THINKING.set(value)
 
 
 @dataclass(frozen=True)
@@ -97,11 +110,18 @@ class OpenAICompatibleChatProvider(GenerationProvider):
             f"Generation provider failed after retries: {type(last_error).__name__}"
         )
 
-    def generate_stream(self, messages: list[dict], prompt_version: str) -> "GenerationStream":
-        """Gate 6 A2: real stream:true call, exposing delta.content as an iterator."""
+    def generate_stream(self, messages: list[dict], prompt_version: str,
+                        *, enable_thinking: bool | None = None) -> "GenerationStream":
+        """Gate 6 A2: real stream:true call, exposing delta.content as an iterator.
+
+        ``enable_thinking`` is the Gate 6 TTFT experiment's ONLY variable: the
+        vendor's official hybrid-thinking switch (qwen3.8-flash defaults ON).
+        None means the payload is byte-for-byte the current production payload.
+        """
         if not messages:
             raise ProviderError("generate_stream() requires at least one message")
-        return GenerationStream(self, messages, prompt_version)
+        return GenerationStream(self, messages, prompt_version,
+                                enable_thinking=enable_thinking)
 
     def _parse(self, body: dict, prompt_version: str, latency_ms: float) -> GenerationResult:
         if not isinstance(body, dict):
@@ -160,10 +180,13 @@ class GenerationStream:
     """
 
     def __init__(self, provider: OpenAICompatibleChatProvider,
-                 messages: list[dict], prompt_version: str):
+                 messages: list[dict], prompt_version: str,
+                 *, enable_thinking: bool | None = None):
         self.provider = provider
         self.messages = messages
         self.prompt_version = prompt_version
+        self.enable_thinking = (enable_thinking if enable_thinking is not None
+                               else _EXPERIMENT_THINKING.get())
         self.result: GenerationResult | None = None
         self.delta_count = 0
         self.started_at: float | None = None
@@ -194,6 +217,7 @@ class GenerationStream:
                       "finish_reason": finish_reason,
                       "reasoning_content_present": reasoning_seen,
                       "reasoning_content_forwarded": False,
+                      "enable_thinking": self.enable_thinking,
                       "stream_retry_policy": "no_partial_replay"},
         )
 
@@ -207,6 +231,10 @@ class GenerationStream:
             "stream": True,
             "stream_options": {"include_usage": True},
         }
+        if self.enable_thinking is not None:
+            # Official vendor extension (non-OpenAI-standard), passed as a
+            # top-level HTTP body field - see "深度思考" docs for qwen3.8-flash.
+            payload["enable_thinking"] = self.enable_thinking
         self.started_at = started = time.perf_counter()
         parts: list[str] = []
         response_model: str | None = None

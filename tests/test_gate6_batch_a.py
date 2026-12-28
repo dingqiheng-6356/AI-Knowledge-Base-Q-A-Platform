@@ -168,9 +168,11 @@ class StreamingProvider(StubGenerationProvider):
         self.stream_result = result or generation_result('根据本次课程资料整理 [1]')
         self.pieces, self.error = pieces, error
         self.stream_calls = 0
+        self.enable_thinking_kw = None
 
-    def generate_stream(self, messages, prompt_version):
+    def generate_stream(self, messages, prompt_version, *, enable_thinking=None):
         self.stream_calls += 1
+        self.enable_thinking_kw = enable_thinking
         return FakeGenerationStream(self.stream_result, self.pieces, self.error)
 
     def generate(self, messages, prompt_version):

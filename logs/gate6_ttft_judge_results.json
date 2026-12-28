@@ -1,0 +1,330 @@
+{
+  "judge_model": "qwen3.7-plus",
+  "generation_model_under_test": "qwen3.8-flash",
+  "note": "第二模型要点评审（同供应商，非独立第三方）；只表示参考要点覆盖，不检查引用语义、不做事实审计；只评审 10 道可回答题",
+  "results": {
+    "A:B01": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 4961.74,
+      "covered": [
+        "B01-1",
+        "B01-2",
+        "B01-3",
+        "B01-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "学生回答完整覆盖了所有参考要点，准确描述了算法的定义及其四个特性。",
+      "raw": "{\"covered\":[\"B01-1\",\"B01-2\",\"B01-3\",\"B01-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"学生回答完整覆盖了所有参考要点，准确描述了算法的定义及其四个特性。\"}"
+    },
+    "B:B01": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 5349.53,
+      "covered": [
+        "B01-1",
+        "B01-2",
+        "B01-3",
+        "B01-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "学生回答完整覆盖了算法的定义及所有特性要点，内容准确无误。",
+      "raw": "{\"covered\":[\"B01-1\",\"B01-2\",\"B01-3\",\"B01-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"学生回答完整覆盖了算法的定义及所有特性要点，内容准确无误。\"}"
+    },
+    "A:B03": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 4577.93,
+      "covered": [
+        "B03-1",
+        "B03-2",
+        "B03-3"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答完整覆盖了所有参考要点，准确指出了两种评估方法及实际测试的两大局限性。",
+      "raw": "{\"covered\":[\"B03-1\",\"B03-2\",\"B03-3\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答完整覆盖了所有参考要点，准确指出了两种评估方法及实际测试的两大局限性。\"}"
+    },
+    "B:B03": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 4498.78,
+      "covered": [
+        "B03-1",
+        "B03-2",
+        "B03-3"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答完整覆盖了所有参考要点，准确指出了两种评估方法及实际测试的两大局限性。",
+      "raw": "{\"covered\":[\"B03-1\",\"B03-2\",\"B03-3\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答完整覆盖了所有参考要点，准确指出了两种评估方法及实际测试的两大局限性。\"}"
+    },
+    "A:B09": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 6344.97,
+      "covered": [
+        "B09-1",
+        "B09-2",
+        "B09-3",
+        "B09-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "学生回答完整覆盖了所有参考要点，包括连续内存与偏移量、O(1)随机访问、插入删除搬移元素及O(n)复杂度、长度不可变导致的丢失与浪费。",
+      "raw": "{\"covered\":[\"B09-1\",\"B09-2\",\"B09-3\",\"B09-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"学生回答完整覆盖了所有参考要点，包括连续内存与偏移量、O(1)随机访问、插入删除搬移元素及O(n)复杂度、长度不可变导致的丢失与浪费。\"}"
+    },
+    "B:B09": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 7001.89,
+      "covered": [
+        "B09-1",
+        "B09-2",
+        "B09-3",
+        "B09-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答完整覆盖了所有参考要点，包括连续内存与地址计算、O(1)随机访问、插入删除需搬移元素且O(n)、长度不可变导致丢失或浪费。",
+      "raw": "{\"covered\":[\"B09-1\",\"B09-2\",\"B09-3\",\"B09-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答完整覆盖了所有参考要点，包括连续内存与地址计算、O(1)随机访问、插入删除需搬移元素且O(n)、长度不可变导致丢失或浪费。\"}"
+    },
+    "A:B20": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 6222.98,
+      "covered": [
+        "B20-1",
+        "B20-2",
+        "B20-3",
+        "B20-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "学生回答完整覆盖了所有参考要点，包括基本流程、算法特性及优化方法。",
+      "raw": "{\"covered\":[\"B20-1\",\"B20-2\",\"B20-3\",\"B20-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"学生回答完整覆盖了所有参考要点，包括基本流程、算法特性及优化方法。\"}"
+    },
+    "B:B20": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 5527.84,
+      "covered": [
+        "B20-1",
+        "B20-2",
+        "B20-3",
+        "B20-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答完整覆盖了所有参考要点，包括基本流程、算法特性及优化方法，内容准确无误。",
+      "raw": "{\"covered\":[\"B20-1\",\"B20-2\",\"B20-3\",\"B20-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答完整覆盖了所有参考要点，包括基本流程、算法特性及优化方法，内容准确无误。\"}"
+    },
+    "A:C01": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 17882.17,
+      "covered": [
+        "C01-1",
+        "C01-4"
+      ],
+      "missing": [
+        "C01-2",
+        "C01-3"
+      ],
+      "verdict": "partially_correct",
+      "comment": "回答覆盖了存储方式和长度扩展要点，但未明确提及访问和增删的具体时间复杂度O(1)和O(n)。",
+      "raw": "{\"covered\":[\"C01-1\",\"C01-4\"],\"missing\":[\"C01-2\",\"C01-3\"],\"verdict\":\"partially_correct\",\"comment\":\"回答覆盖了存储方式和长度扩展要点，但未明确提及访问和增删的具体时间复杂度O(1)和O(n)。\"}"
+    },
+    "B:C01": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 17670.09,
+      "covered": [
+        "C01-1",
+        "C01-4"
+      ],
+      "missing": [
+        "C01-2",
+        "C01-3"
+      ],
+      "verdict": "partially_correct",
+      "comment": "回答覆盖了存储方式和长度变化，但未提及访问和增删的具体时间复杂度O(1)和O(n)。",
+      "raw": "{\"covered\":[\"C01-1\",\"C01-4\"],\"missing\":[\"C01-2\",\"C01-3\"],\"verdict\":\"partially_correct\",\"comment\":\"回答覆盖了存储方式和长度变化，但未提及访问和增删的具体时间复杂度O(1)和O(n)。\"}"
+    },
+    "A:C03": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 5906.41,
+      "covered": [
+        "C03-1",
+        "C03-2",
+        "C03-3"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答详细阐述了时间与空间复杂度的定义及权衡策略，完全覆盖所有参考要点。",
+      "raw": "{\"covered\":[\"C03-1\",\"C03-2\",\"C03-3\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答详细阐述了时间与空间复杂度的定义及权衡策略，完全覆盖所有参考要点。\"}"
+    },
+    "B:C03": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 6009.29,
+      "covered": [
+        "C03-1",
+        "C03-2",
+        "C03-3"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答准确覆盖了所有参考要点，包括两者的定义区别、权衡策略及时间更宝贵的结论。",
+      "raw": "{\"covered\":[\"C03-1\",\"C03-2\",\"C03-3\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答准确覆盖了所有参考要点，包括两者的定义区别、权衡策略及时间更宝贵的结论。\"}"
+    },
+    "A:C05": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 16784.71,
+      "covered": [
+        "C05-1",
+        "C05-3"
+      ],
+      "missing": [
+        "C05-2",
+        "C05-4"
+      ],
+      "verdict": "partially_correct",
+      "comment": "覆盖了选择排序的非稳定性和O(n^2)复杂度，但未确认冒泡排序的稳定性，且未提及部分有序下冒泡优于选择。",
+      "raw": "{\"covered\":[\"C05-1\",\"C05-3\"],\"missing\":[\"C05-2\",\"C05-4\"],\"verdict\":\"partially_correct\",\"comment\":\"覆盖了选择排序的非稳定性和O(n^2)复杂度，但未确认冒泡排序的稳定性，且未提及部分有序下冒泡优于选择。\"}"
+    },
+    "B:C05": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 11317.13,
+      "covered": [
+        "C05-1",
+        "C05-2",
+        "C05-3",
+        "C05-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答完整覆盖了选择排序的非稳定性、冒泡排序的稳定性与自适应优化、选择排序的时间复杂度以及部分有序数据下的效率对比。",
+      "raw": "{\"covered\":[\"C05-1\",\"C05-2\",\"C05-3\",\"C05-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答完整覆盖了选择排序的非稳定性、冒泡排序的稳定性与自适应优化、选择排序的时间复杂度以及部分有序数据下的效率对比。\"}"
+    },
+    "A:X01": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 16553.27,
+      "covered": [
+        "X01-1",
+        "X01-2",
+        "X01-3"
+      ],
+      "missing": [
+        "X01-4"
+      ],
+      "verdict": "partially_correct",
+      "comment": "覆盖了复杂度概念、对应算法及分治策略原因，但未提及基于比较的排序理论最优为O(n log n)。",
+      "raw": "{\"covered\":[\"X01-1\",\"X01-2\",\"X01-3\"],\"missing\":[\"X01-4\"],\"verdict\":\"partially_correct\",\"comment\":\"覆盖了复杂度概念、对应算法及分治策略原因，但未提及基于比较的排序理论最优为O(n log n)。\"}"
+    },
+    "B:X01": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 11510.85,
+      "covered": [
+        "X01-1",
+        "X01-2"
+      ],
+      "missing": [
+        "X01-3",
+        "X01-4"
+      ],
+      "verdict": "partially_correct",
+      "comment": "覆盖了常见复杂度及对应算法，但未提及比基础排序更快及基于比较排序的理论最优下限。",
+      "raw": "{\"covered\":[\"X01-1\",\"X01-2\"],\"missing\":[\"X01-3\",\"X01-4\"],\"verdict\":\"partially_correct\",\"comment\":\"覆盖了常见复杂度及对应算法，但未提及比基础排序更快及基于比较排序的理论最优下限。\"}"
+    },
+    "A:X03": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 6991.24,
+      "covered": [
+        "X03-1",
+        "X03-2",
+        "X03-3",
+        "X03-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答完整覆盖了所有参考要点，逻辑清晰，准确解释了二叉搜索树中序遍历得到有序序列的原因及时间复杂度。",
+      "raw": "{\"covered\":[\"X03-1\",\"X03-2\",\"X03-3\",\"X03-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答完整覆盖了所有参考要点，逻辑清晰，准确解释了二叉搜索树中序遍历得到有序序列的原因及时间复杂度。\"}"
+    },
+    "B:X03": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 6415.05,
+      "covered": [
+        "X03-1",
+        "X03-2",
+        "X03-3"
+      ],
+      "missing": [
+        "X03-4"
+      ],
+      "verdict": "partially_correct",
+      "comment": "回答覆盖了中序遍历顺序、BST大小关系及升序结论，但未提及获取有序数据仅需O(n)及无须额外排序的要点。",
+      "raw": "{\"covered\":[\"X03-1\",\"X03-2\",\"X03-3\"],\"missing\":[\"X03-4\"],\"verdict\":\"partially_correct\",\"comment\":\"回答覆盖了中序遍历顺序、BST大小关系及升序结论，但未提及获取有序数据仅需O(n)及无须额外排序的要点。\"}"
+    },
+    "A:X10": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 7572.88,
+      "covered": [
+        "X10-1",
+        "X10-2",
+        "X10-3"
+      ],
+      "missing": [
+        "X10-4"
+      ],
+      "verdict": "partially_correct",
+      "comment": "学生回答覆盖了要点1、2、3，但未提及演示文档不是任课教师发布的真实考试范围（要点4）。",
+      "raw": "{\"covered\":[\"X10-1\",\"X10-2\",\"X10-3\"],\"missing\":[\"X10-4\"],\"verdict\":\"partially_correct\",\"comment\":\"学生回答覆盖了要点1、2、3，但未提及演示文档不是任课教师发布的真实考试范围（要点4）。\"}"
+    },
+    "B:X10": {
+      "ok": true,
+      "model": "qwen3.7-plus",
+      "response_model": "qwen3.7-plus",
+      "latency_ms": 5970.8,
+      "covered": [
+        "X10-1",
+        "X10-2",
+        "X10-3",
+        "X10-4"
+      ],
+      "missing": [],
+      "verdict": "fully_correct",
+      "comment": "回答完整覆盖了所有参考要点，包括演示文档的定位、非真实考试范围说明，以及教材中的空间复杂度和稳定性。",
+      "raw": "{\"covered\":[\"X10-1\",\"X10-2\",\"X10-3\",\"X10-4\"],\"missing\":[],\"verdict\":\"fully_correct\",\"comment\":\"回答完整覆盖了所有参考要点，包括演示文档的定位、非真实考试范围说明，以及教材中的空间复杂度和稳定性。\"}"
+    }
+  }
+}

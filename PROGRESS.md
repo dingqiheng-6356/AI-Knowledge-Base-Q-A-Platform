@@ -535,3 +535,28 @@ HTTP E2E 重跑在展示账号 `gate2_demo` 产生的 7 条测试对话已由 `t
 **TTFT 未在本轮处理**：按复审要求不改模型、不做 `enable_thinking=false` 实验、不展示内部思维链。重采证据里 HTTP `ttft_ms=4753.64` / `total_ms=8904.72`、浏览器首字 7578ms，与上一轮 13359ms / 5281ms 差异说明**波动很大**，不能据此宣称提速；下一轮单独做"先记录 reasoning_tokens/TTFT、再单变量测非思考模式"的对照实验，质量退化明显则回退。当前仍如实标注 TTFT 慢。
 
 **状态**：修完 1–2（阻断项与证据复验）后等待用户确认再 git commit；**未进入批次 B**，未做 TTFT 实验，未改模型/检索/prompt/chunk/TopK/50 题题集/冻结配置。
+
+## 11.10 第 6 关 TTFT 单变量实验（2026-12-26，12 题 A/B，仅复审不做长期改动）
+
+**问题**：`qwen3.8-flash` 的隐藏推理是否是首字慢的主因？只关思考、不动其余任何配置。未进入批次 B；未改 prompt、TopK、chunk、embedding、模型、资料、UI、`.env`。
+
+**能力确认**：官方文档（`help.aliyun.com/zh/model-studio/deep-thinking`、`.../3016808.html`）列 `qwen3.8-flash` 为**混合思考模式、默认开启**，支持 `enable_thinking=false`（等价档位 `reasoning_effort=none`）。真实 API 探测：无额外参数时 delta 含 `reasoning_content`、`usage.completion_tokens_details.reasoning_tokens=31`；传 `enable_thinking=false` 后 HTTP 200、delta 无 `reasoning_content`、无独立推理 token（`logs/gate6_ttft_capability.json`）。**无需换模型、未硬造参数。**
+
+**预注册**：`eval/gate6_ttft_preregistration.json`（运行前固定，含判据与样本）：50 题中固定 10 道可回答题 `B01 B03 B09 B20 C01 C03 C05 X01 X03 X10`（基础概念/概念比较/跨章节跨文档，含跨文档 X10）+ 2 道无答案题 `N01 N02`；每题两臂各自新建会话、按固定顺序 A/B 交错；同一组题、同一问题文本。判据：TTFT 中位数降≥30%、总耗时中位数降≥20%（"明显下降"的预注册量化解释，待复审确认）、质量无明显退化；达标也**只交证据**，不做 50 题确认、不改 `.env`。
+
+**单变量实现**：仅新增 opt-in 实验通道 `X-Gate6-Thinking: off`，且只在后端进程带 `GATE6_TTFT_EXPERIMENT=1` 时生效（进程环境变量，`.env` 中无此项，实验后进程恢复默认）；用 `ContextVar` 把开关传给 provider，**不修改任何冻结 RAG 源文件**（`chat.py` 哈希等于 `09c6402`；其 Gate5 冻结哈希差异来自批次 A 的 `ask_stream`，两臂完全相同）。A 臂无该头部、payload 与生产逐字节相同；B 臂 payload 仅多顶层 `enable_thinking=false`。冻结检查（`logs/gate6_ttft_raw_results.json.freeze`）：prompt/retriever/chunker/citations/config/constants/openai_compatible 七个哈希不变，配置 `grounded-v3`/TopK5/800-120/v4-1024/`qwen3.8-flash`/space_id 不变，corpus 不变。
+
+**真实运行**：`tests/gate6_ttft_run.py` 对运行中 `/chat/stream` 跑 24 次真实请求（12 题 × 两臂），逐题落盘 `logs/gate6_ttft_raw_results.json`；`tests/gate6_ttft_score.py` 用第 5 关同一 `any_of` 关键词覆盖与 `qwen3.7-plus` 第二模型要点评审算质量。**不记录、不展示内部思维链**，只记 `reasoning_tokens` 计数与可见答案。
+
+| 指标（主口径：10 道可回答题） | A thinking-on | B thinking-off | 变化 |
+| --- | --- | --- | --- |
+| TTFT 中位数 / p95 / 均值 ms | 10991.96 / 21565.77 / 11776.90 | 1016.73 / 1643.70 / 1112.71 | **-90.75%**（p95 -92.4%） |
+| TTFT 全分布 ms | 4063, 4376, 8209, 8704, 9002, 12981, 13896, 15194, 19777, 21566 | 860, 862, 871, 877, 984, 1050, 1173, 1189, 1619, 1644 | 两臂几乎不重叠 |
+| 总耗时中位数 / p95 ms | 13688.30 / 28044.02 | 4368.83 / 6553.46 | **-68.08%** |
+| 总耗时（12 题全量）中位数 ms | 10822.19 | 3991.14 | -63.1% |
+| `reasoning_tokens` 中位数 / 字段出现 | 861 / 12 | 无字段 / 0 | 供应商 `usage.completion_tokens_details` 提供该计数 |
+| `completion_tokens` / `prompt_tokens` 中位数 | 1085.5 / 3152 | 327 / 3116 | 输出 token 大幅下降，输入近乎相同 |
+
+2 道无答案题按设计**无可见正文 delta（TTFT 为 null）**，两臂均 `insufficient_evidence` + 固定拒答文案 + `sources=[]`，正确拒答 2/2；24 次运行 `http_status=200`、无 error、无 marker 闪现、无失效引用/编造引用、无错误拒答/无答案误答（错误标签 12/12 `clean`）。质量：参考要点关键词覆盖逐题均值 **0.925 → 0.925**、微平均 **0.9211 → 0.9211**（same `any_of` 自动指标，非正确率）；第二模型要点评审 A = 6 fully / 4 partially，B = **7 fully / 3 partially**，无 incorrect（`logs/gate6_ttft_judge_results.json`；同供应商非独立第三方）。C05、X10 在 B 更好，X03 在 B 从 fully 降为 partially，属小样本逐题波动，未见系统性退化。
+
+**判定**：预注册 4 项质量检查全 true、两项降幅远超门槛 → **达标**（`logs/gate6_ttft_comparison.json`、`logs/gate6_ttft_report.md`）。但按指令**仅提交证据复审**：未改 `.env`、未做完整 50 题确认、未进入批次 B、未长期启用该开关。运行态已恢复默认 thinking-on，`logs/gate6_ttft_postrun_guard.json` 验证无进程开关时实验头被忽略（仍返回 `reasoning_tokens=388`）。边界：12 题小样本、n=10 时 p95 等于最大值，应看全分布；第二模型同供应商；关键词覆盖非正确率；不把本次 12 题当整体质量重评；上一轮 13.36s / 4.75s 的波动正是必须看分布的原因。回归：pytest 158 passed + 353 subtests；密钥扫描 302 文件 0 命中、`env_in_diff=false`。
