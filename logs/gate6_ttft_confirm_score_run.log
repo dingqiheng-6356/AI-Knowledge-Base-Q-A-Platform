@@ -1,0 +1,95 @@
+{
+  "comparison": {
+    "ttft_median_A_ms": 20079.34,
+    "ttft_median_B_ms": 10246.33,
+    "ttft_median_reduction": 0.4897,
+    "ttft_mean_A_ms": 22119.83,
+    "ttft_mean_B_ms": 10097.38,
+    "ttft_p95_A_ms": 46424.69,
+    "ttft_p95_B_ms": 14711.37,
+    "total_median_A_ms_answerable_40": 23121.42,
+    "total_median_B_ms_answerable_40": 13449.93,
+    "total_median_reduction_answerable_40": 0.4183,
+    "total_median_A_ms_all_50": 22172.97,
+    "total_median_B_ms_all_50": 13345.05,
+    "total_median_reduction_all_50": 0.3981,
+    "keyword_coverage_macro_A": 0.8979,
+    "keyword_coverage_macro_B": 0.9146,
+    "keyword_coverage_macro_drop_A_minus_B": -0.0167,
+    "keyword_coverage_micro_A": 0.902,
+    "keyword_coverage_micro_B": 0.915,
+    "hit_at_5_A": 0.875,
+    "hit_at_5_B": 0.875,
+    "page_hit_at_5_A": 0.875,
+    "page_hit_at_5_B": 0.875,
+    "second_model_verdicts_A": {
+      "fully_correct": 27,
+      "partially_correct": 13
+    },
+    "second_model_verdicts_B": {
+      "fully_correct": 23,
+      "partially_correct": 17
+    }
+  },
+  "heldout": {
+    "A": {
+      "correct_refusals": 9,
+      "status_distribution": {
+        "insufficient_evidence": 9,
+        "completed": 1
+      },
+      "total_sources": 1
+    },
+    "B": {
+      "correct_refusals": 10,
+      "status_distribution": {
+        "insufficient_evidence": 10
+      },
+      "total_sources": 0
+    }
+  },
+  "gate": {
+    "thresholds": {
+      "ttft_median_reduction_at_least": 0.3,
+      "total_median_reduction_at_least": 0.2,
+      "keyword_coverage_macro_drop_at_most": 0.02,
+      "primary_population": "40 道可回答题；总耗时同时报告 40/50 两种分母"
+    },
+    "forbidden_error_label_counts": {
+      "A": {
+        "generation_error": 0,
+        "answer_false_refusal": 0,
+        "false_answer_on_no_answer_question": 0,
+        "citation_marker_without_source": 0,
+        "marker_flashed": 0,
+        "citation_invalid_index_removed": 0
+      },
+      "B": {
+        "generation_error": 0,
+        "answer_false_refusal": 0,
+        "false_answer_on_no_answer_question": 0,
+        "citation_marker_without_source": 0,
+        "marker_flashed": 0,
+        "citation_invalid_index_removed": 0
+      }
+    },
+    "checks": {
+      "ttft_median_reduction_ge_0.30": true,
+      "total_median_reduction_ge_0.20_answerable_40": true,
+      "no_incorrect_second_model": true,
+      "second_model_fully_not_lower": false,
+      "coverage_macro_drop_le_0.02": true,
+      "no_forbidden_error_labels_both_arms": true,
+      "no_answer_50_refusal_10_of_10_both_arms": true,
+      "heldout_refusal_10_of_10_both_arms": false,
+      "citation_locatability_no_unconfirmed": true
+    },
+    "passed": false,
+    "failure_reasons": [
+      "第二模型要点评审 fully_correct 下降：A=27 → B=23（预注册要求不减少；incorrect 两臂均为 0）",
+      "held-out 无答案题未达两臂 10/10：A=9/10、B=10/10；未正确拒答记录=['H07']"
+    ]
+  },
+  "decision": "未达标：保持 thinking-on 运行态（已恢复普通后端并验证实验头被忽略），如实保留负结果，不启用该开关、不改 .env、不进入批次 B"
+}
+GATE6_TTFT_CONFIRM_SCORE -> D:\AI Knowledge Base Q&A Platform\logs\gate6_ttft_confirm_comparison.json D:\AI Knowledge Base Q&A Platform\logs\gate6_ttft_confirm_report.md

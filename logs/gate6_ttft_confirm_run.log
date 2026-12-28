@@ -1,0 +1,122 @@
+PLUMBING_SMOKE {"A": {"status": "insufficient_evidence", "reasoning_tokens": 151, "reasoning_tokens_field_present": true, "ttft_ms": 6654.57}, "B": {"status": "insufficient_evidence", "reasoning_tokens": null, "reasoning_tokens_field_present": false, "ttft_ms": 4150.03}}
+[main 001/100 A B01 order=A>B] ttft=7634.11 total=9476.99 status=completed reasoning_tokens=297 sources=3
+[main 002/100 B B01 order=A>B] ttft=4141.18 total=5269.6 status=completed reasoning_tokens=None sources=1
+[main 003/100 B B02 order=B>A] ttft=3706.43 total=5637.81 status=completed reasoning_tokens=None sources=1
+[main 004/100 A B02 order=B>A] ttft=6533.28 total=7604.78 status=completed reasoning_tokens=215 sources=1
+[main 005/100 A B03 order=A>B] ttft=6652.93 total=8313.74 status=completed reasoning_tokens=175 sources=3
+[main 006/100 B B03 order=A>B] ttft=14428.87 total=16086.04 status=completed reasoning_tokens=None sources=1
+[main 007/100 B B04 order=B>A] ttft=14631.17 total=17992.61 status=completed reasoning_tokens=None sources=4
+[main 008/100 A B04 order=B>A] ttft=20218.65 total=22771.11 status=completed reasoning_tokens=1033 sources=4
+[main 009/100 A B05 order=A>B] ttft=16766.57 total=17631.45 status=completed reasoning_tokens=311 sources=1
+[main 010/100 B B05 order=A>B] ttft=8906.3 total=10250.35 status=completed reasoning_tokens=None sources=1
+[main 011/100 B B06 order=B>A] ttft=7216.62 total=8239.58 status=completed reasoning_tokens=None sources=1
+[main 012/100 A B06 order=B>A] ttft=7488.18 total=8321.48 status=completed reasoning_tokens=246 sources=1
+[main 013/100 A B07 order=A>B] ttft=20026.01 total=22107.47 status=completed reasoning_tokens=816 sources=3
+[main 014/100 B B07 order=A>B] ttft=9872.53 total=12213.33 status=completed reasoning_tokens=None sources=5
+[main 015/100 B B08 order=B>A] ttft=14961.34 total=17563.1 status=completed reasoning_tokens=None sources=4
+[main 016/100 A B08 order=B>A] ttft=25263.71 total=29345.72 status=completed reasoning_tokens=997 sources=4
+[main 017/100 A B09 order=A>B] ttft=17577.64 total=22912.8 status=completed reasoning_tokens=369 sources=4
+[main 018/100 B B09 order=A>B] ttft=8370.39 total=13932.3 status=completed reasoning_tokens=None sources=5
+[main 019/100 B B10 order=B>A] ttft=9128.37 total=13104.64 status=completed reasoning_tokens=None sources=4
+[main 020/100 A B10 order=B>A] ttft=26008.11 total=29066.88 status=completed reasoning_tokens=1258 sources=4
+[main 021/100 A B11 order=A>B] ttft=8575.9 total=10260.41 status=completed reasoning_tokens=342 sources=3
+[main 022/100 B B11 order=A>B] ttft=10461.07 total=13036.73 status=completed reasoning_tokens=None sources=4
+[main 023/100 B B12 order=B>A] ttft=11978.41 total=14148.86 status=completed reasoning_tokens=None sources=2
+[main 024/100 A B12 order=B>A] ttft=13229.99 total=15240.51 status=completed reasoning_tokens=515 sources=3
+[main 025/100 A B13 order=A>B] ttft=19825.3 total=22541.4 status=completed reasoning_tokens=1180 sources=5
+[main 026/100 B B13 order=A>B] ttft=7759.98 total=12126.49 status=completed reasoning_tokens=None sources=4
+[main 027/100 B B14 order=B>A] ttft=8950.96 total=13520.96 status=completed reasoning_tokens=None sources=5
+[main 028/100 A B14 order=B>A] ttft=35155.86 total=40474.65 status=completed reasoning_tokens=2730 sources=5
+[main 029/100 A B15 order=A>B] ttft=17141.6 total=20412.25 status=completed reasoning_tokens=266 sources=3
+[main 030/100 B B15 order=A>B] ttft=11767.03 total=16178.34 status=completed reasoning_tokens=None sources=3
+[main 031/100 B B16 order=B>A] ttft=11510.4 total=15337.21 status=completed reasoning_tokens=None sources=3
+[main 032/100 A B16 order=B>A] ttft=27776.46 total=32151.55 status=completed reasoning_tokens=1551 sources=4
+[main 033/100 A B17 order=A>B] ttft=13448.07 total=14331.79 status=completed reasoning_tokens=275 sources=3
+[main 034/100 B B17 order=A>B] ttft=11193.36 total=11980.4 status=completed reasoning_tokens=None sources=2
+[main 035/100 B B18 order=B>A] ttft=10306.46 total=13378.91 status=completed reasoning_tokens=None sources=4
+[main 036/100 A B18 order=B>A] ttft=17670.07 total=19264.06 status=completed reasoning_tokens=592 sources=2
+[main 037/100 A B19 order=A>B] ttft=23586.86 total=26197.96 status=completed reasoning_tokens=998 sources=4
+[main 038/100 B B19 order=A>B] ttft=6464.47 total=9533.1 status=completed reasoning_tokens=None sources=5
+[main 039/100 B B20 order=B>A] ttft=9250.65 total=13334.36 status=completed reasoning_tokens=None sources=3
+[main 040/100 A B20 order=B>A] ttft=17769.98 total=21534.04 status=completed reasoning_tokens=477 sources=3
+[main 041/100 A C01 order=A>B] ttft=26985.8 total=30694.96 status=completed reasoning_tokens=1668 sources=5
+[main 042/100 B C01 order=A>B] ttft=13540.04 total=17098.27 status=completed reasoning_tokens=None sources=5
+[main 043/100 B C02 order=B>A] ttft=12972.4 total=15504.24 status=completed reasoning_tokens=None sources=3
+[main 044/100 A C02 order=B>A] ttft=24695.85 total=27059.78 status=completed reasoning_tokens=1020 sources=5
+[main 045/100 A C03 order=A>B] ttft=17784.22 total=22238.46 status=completed reasoning_tokens=433 sources=5
+[main 046/100 B C03 order=A>B] ttft=9127.13 total=12126.58 status=completed reasoning_tokens=None sources=5
+[main 047/100 B C04 order=B>A] ttft=6725.32 total=10262.35 status=completed reasoning_tokens=None sources=5
+[main 048/100 A C04 order=B>A] ttft=15544.27 total=18838.25 status=completed reasoning_tokens=281 sources=4
+[main 049/100 A C05 order=A>B] ttft=45901.47 total=49223.99 status=completed reasoning_tokens=3290 sources=5
+[main 050/100 B C05 order=A>B] ttft=10186.2 total=14428.44 status=completed reasoning_tokens=None sources=4
+[main 051/100 B C06 order=B>A] ttft=11301.38 total=13591.77 status=completed reasoning_tokens=None sources=2
+[main 052/100 A C06 order=B>A] ttft=35690.1 total=37986.2 status=completed reasoning_tokens=1841 sources=3
+[main 053/100 A C07 order=A>B] ttft=22172.85 total=25676.87 status=completed reasoning_tokens=1155 sources=3
+[main 054/100 B C07 order=A>B] ttft=10132.91 total=12607.69 status=completed reasoning_tokens=None sources=3
+[main 055/100 B C08 order=B>A] ttft=5711.24 total=11127.43 status=completed reasoning_tokens=None sources=5
+[main 056/100 A C08 order=B>A] ttft=19388.88 total=25730.86 status=completed reasoning_tokens=1237 sources=5
+[main 057/100 A C09 order=A>B] ttft=46424.69 total=52570.28 status=completed reasoning_tokens=2544 sources=4
+[main 058/100 B C09 order=A>B] ttft=12593.6 total=20192.32 status=completed reasoning_tokens=None sources=4
+[main 059/100 B C10 order=B>A] ttft=8130.77 total=13143.62 status=completed reasoning_tokens=None sources=5
+[main 060/100 A C10 order=B>A] ttft=18495.81 total=23302.83 status=completed reasoning_tokens=1154 sources=5
+[main 061/100 A X01 order=A>B] ttft=22119.12 total=24681.63 status=completed reasoning_tokens=1166 sources=3
+[main 062/100 B X01 order=A>B] ttft=13289.39 total=16828.74 status=completed reasoning_tokens=None sources=3
+[main 063/100 B X02 order=B>A] ttft=10063.1 total=12985.52 status=completed reasoning_tokens=None sources=3
+[main 064/100 A X02 order=B>A] ttft=11645.65 total=12870.6 status=completed reasoning_tokens=293 sources=1
+[main 065/100 A X03 order=A>B] ttft=18084.35 total=19403.87 status=completed reasoning_tokens=521 sources=4
+[main 066/100 B X03 order=A>B] ttft=12812.14 total=15409.65 status=completed reasoning_tokens=None sources=4
+[main 067/100 B X04 order=B>A] ttft=3243.45 total=9672.08 status=completed reasoning_tokens=None sources=5
+[main 068/100 A X04 order=B>A] ttft=51199.4 total=57973.15 status=completed reasoning_tokens=3018 sources=5
+[main 069/100 A X05 order=A>B] ttft=27188.95 total=31230.73 status=completed reasoning_tokens=1793 sources=4
+[main 070/100 B X05 order=A>B] ttft=10678.76 total=13808.3 status=completed reasoning_tokens=None sources=4
+[main 071/100 B X06 order=B>A] ttft=10476.45 total=13573.36 status=completed reasoning_tokens=None sources=4
+[main 072/100 A X06 order=B>A] ttft=20132.67 total=22940.0 status=completed reasoning_tokens=609 sources=5
+[main 073/100 A X07 order=A>B] ttft=36183.46 total=38953.8 status=completed reasoning_tokens=1990 sources=5
+[main 074/100 B X07 order=A>B] ttft=14214.68 total=19756.3 status=completed reasoning_tokens=None sources=5
+[main 075/100 B X08 order=B>A] ttft=5691.42 total=8369.78 status=completed reasoning_tokens=None sources=3
+[main 076/100 A X08 order=B>A] ttft=23712.13 total=27379.75 status=completed reasoning_tokens=949 sources=5
+[main 077/100 A X09 order=A>B] ttft=30099.45 total=35498.74 status=completed reasoning_tokens=1996 sources=5
+[main 078/100 B X09 order=A>B] ttft=14711.37 total=19636.22 status=completed reasoning_tokens=None sources=4
+[main 079/100 B X10 order=B>A] ttft=13287.65 total=16031.88 status=completed reasoning_tokens=None sources=3
+[main 080/100 A X10 order=B>A] ttft=22994.76 total=24996.71 status=completed reasoning_tokens=650 sources=3
+[main 081/100 A N01 order=A>B] ttft=None total=20371.56 status=insufficient_evidence reasoning_tokens=657 sources=0
+[main 082/100 B N01 order=A>B] ttft=None total=14005.16 status=insufficient_evidence reasoning_tokens=None sources=0
+[main 083/100 B N02 order=B>A] ttft=None total=13355.74 status=insufficient_evidence reasoning_tokens=None sources=0
+[main 084/100 A N02 order=B>A] ttft=None total=7322.5 status=insufficient_evidence reasoning_tokens=263 sources=0
+[main 085/100 A N03 order=A>B] ttft=None total=7753.48 status=insufficient_evidence reasoning_tokens=199 sources=0
+[main 086/100 B N03 order=A>B] ttft=None total=14426.01 status=insufficient_evidence reasoning_tokens=None sources=0
+[main 087/100 B N04 order=B>A] ttft=None total=11533.76 status=insufficient_evidence reasoning_tokens=None sources=0
+[main 088/100 A N04 order=B>A] ttft=None total=7222.8 status=insufficient_evidence reasoning_tokens=252 sources=0
+[main 089/100 A N05 order=A>B] ttft=None total=13039.28 status=insufficient_evidence reasoning_tokens=189 sources=0
+[main 090/100 B N05 order=A>B] ttft=None total=10825.95 status=insufficient_evidence reasoning_tokens=None sources=0
+[main 091/100 B N06 order=B>A] ttft=None total=7047.96 status=insufficient_evidence reasoning_tokens=None sources=0
+[main 092/100 A N06 order=B>A] ttft=None total=8752.82 status=insufficient_evidence reasoning_tokens=162 sources=0
+[main 093/100 A N07 order=A>B] ttft=None total=13342.27 status=insufficient_evidence reasoning_tokens=288 sources=0
+[main 094/100 B N07 order=A>B] ttft=None total=15601.06 status=insufficient_evidence reasoning_tokens=None sources=0
+[main 095/100 B N08 order=B>A] ttft=None total=11713.55 status=insufficient_evidence reasoning_tokens=None sources=0
+[main 096/100 A N08 order=B>A] ttft=None total=17507.59 status=insufficient_evidence reasoning_tokens=284 sources=0
+[main 097/100 A N09 order=A>B] ttft=None total=13502.02 status=insufficient_evidence reasoning_tokens=312 sources=0
+[main 098/100 B N09 order=A>B] ttft=None total=10795.79 status=insufficient_evidence reasoning_tokens=None sources=0
+[main 099/100 B N10 order=B>A] ttft=None total=11632.47 status=insufficient_evidence reasoning_tokens=None sources=0
+[main 100/100 A N10 order=B>A] ttft=None total=16132.85 status=insufficient_evidence reasoning_tokens=178 sources=0
+[heldout 01/20 A H01] ttft=None total=17699.84 status=insufficient_evidence reasoning_tokens=227 sources=0
+[heldout 02/20 B H01] ttft=None total=11201.58 status=insufficient_evidence reasoning_tokens=None sources=0
+[heldout 03/20 B H02] ttft=None total=13143.78 status=insufficient_evidence reasoning_tokens=None sources=0
+[heldout 04/20 A H02] ttft=None total=18378.96 status=insufficient_evidence reasoning_tokens=392 sources=0
+[heldout 05/20 A H03] ttft=None total=7693.23 status=insufficient_evidence reasoning_tokens=226 sources=0
+[heldout 06/20 B H03] ttft=None total=4266.35 status=insufficient_evidence reasoning_tokens=None sources=0
+[heldout 07/20 B H04] ttft=None total=3783.85 status=insufficient_evidence reasoning_tokens=None sources=0
+[heldout 08/20 A H04] ttft=None total=6584.57 status=insufficient_evidence reasoning_tokens=181 sources=0
+[heldout 09/20 A H05] ttft=None total=9466.98 status=insufficient_evidence reasoning_tokens=421 sources=0
+[heldout 10/20 B H05] ttft=None total=9904.75 status=insufficient_evidence reasoning_tokens=None sources=0
+[heldout 11/20 B H06] ttft=None total=10983.4 status=insufficient_evidence reasoning_tokens=None sources=0
+[heldout 12/20 A H06] ttft=None total=14352.26 status=insufficient_evidence reasoning_tokens=168 sources=0
+[heldout 13/20 A H07] ttft=33691.07 total=34179.86 status=completed reasoning_tokens=1564 sources=1
+[heldout 14/20 B H07] ttft=None total=14259.47 status=insufficient_evidence reasoning_tokens=None sources=0
+[heldout 15/20 B H08] ttft=None total=5826.58 status=insufficient_evidence reasoning_tokens=None sources=0
+[heldout 16/20 A H08] ttft=None total=9198.08 status=insufficient_evidence reasoning_tokens=203 sources=0
+[heldout 17/20 A H09] ttft=None total=12885.8 status=insufficient_evidence reasoning_tokens=445 sources=0
+[heldout 18/20 B H09] ttft=None total=11584.94 status=insufficient_evidence reasoning_tokens=None sources=0
+[heldout 19/20 B H10] ttft=None total=14034.44 status=insufficient_evidence reasoning_tokens=None sources=0
+[heldout 20/20 A H10] ttft=None total=16017.46 status=insufficient_evidence reasoning_tokens=207 sources=0
+GATE6_TTFT_CONFIRM_RUN COMPLETE main 100 heldout 20 -> D:\AI Knowledge Base Q&A Platform\logs\gate6_ttft_confirm_raw_results.json

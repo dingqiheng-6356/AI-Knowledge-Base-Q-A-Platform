@@ -1,0 +1,460 @@
+====================================================================================================
+A B01 [基础概念] 可回答 | status=completed | hit@5=True | sources=3
+POINTS: B01-1=Y (算法是在有限时间内解决特定问题的一组指令或操作步骤); B01-2=Y (问题明确，包含清晰的输入和输出定义); B01-3=Y (具有可行性，能在有限步骤、时间和内存空间下完成); B01-4=Y (相同输入和运行条件下输出始终相同)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B01-1', 'B01-2', 'B01-3', 'B01-4'] missing=[] comment=学生回答完整覆盖了所有参考要点，包括算法定义及其三个特性，无遗漏。
+CITATIONS: 2:data_structures_hello_algo.pdf p19-20 chunk27 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p16-18 chunk25 no_annotated_support pdf_text_confirmed; 4:data_structures_hello_algo.pdf p3-4 chunk2 no_annotated_support pdf_text_confirmed
+====================================================================================================
+A B02 [基础概念] 可回答 | status=completed | hit@5=True | sources=1
+POINTS: B02-1=Y (组织和存储数据的方式); B02-2=Y (涵盖数据内容、数据之间关系和数据操作方法); B02-3=Y (空间占用尽量少，节省内存); B02-4=Y (数据操作尽可能快速，含访问、添加、删除、更新); B02-5=Y (提供简洁的数据表示和逻辑信息)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B02-1', 'B02-2', 'B02-3', 'B02-4', 'B02-5'] missing=[] comment=学生回答完整覆盖了所有参考要点，准确描述了数据结构的定义及其三个设计目标。
+CITATIONS: 1:data_structures_hello_algo.pdf p20-21 chunk28 gold_annotated_page pdf_text_confirmed
+====================================================================================================
+A B03 [基础概念] 可回答 | status=completed | hit@5=True | sources=3
+POINTS: B03-1=Y (两种方法：实际测试与理论估算); B03-2=Y (实际测试难以排除测试环境（硬件）干扰); B03-3=Y (完整测试耗费大量计算资源/不同数据规模结果不同)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B03-1', 'B03-2', 'B03-3'] missing=[] comment=回答准确覆盖了所有参考要点，包括两种评估方法及实际测试的两大局限性。
+CITATIONS: 1:data_structures_hello_algo.pdf p25-25 chunk32 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p23-25 chunk31 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p52-53 chunk62 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+A B04 [基础概念] 可回答 | status=completed | hit@5=True | sources=4
+POINTS: B04-1=Y (体现时间和空间资源与输入数据规模之间的关系); B04-2=Y (关注增长趋势而非运行时间或占用空间的具体值); B04-3=Y (无需实际运行代码、独立于测试环境)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B04-1', 'B04-2', 'B04-3'] missing=[] comment=回答完整覆盖了所有参考要点，准确阐述了渐近复杂度分析的关注点及其克服实际测试弊端的原因。
+CITATIONS: 1:data_structures_hello_algo.pdf p25-25 chunk32 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p34-35 chunk43 no_annotated_support pdf_text_confirmed; 2:data_structures_hello_algo.pdf p52-53 chunk62 no_annotated_support pdf_text_confirmed; 4:data_structures_hello_algo.pdf p35-36 chunk44 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+A B05 [基础概念] 可回答 | status=completed | hit@5=True | sources=1
+POINTS: B05-1=Y (大 O 记号表示函数 T(n) 的渐近上界); B05-2=Y (第一步统计操作数量 T(n)); B05-3=Y (第二步判断渐近上界); B05-4=N (忽略 T(n) 中的常数系数与常数项/低阶项)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['B05-1', 'B05-2', 'B05-3'] missing=['B05-4'] comment=学生回答覆盖了大O记号含义及推算两步，但未提及忽略常数系数与低阶项。
+CITATIONS: 1:data_structures_hello_algo.pdf p36-37 chunk45 gold_annotated_page pdf_text_confirmed
+====================================================================================================
+A B06 [基础概念] 可回答 | status=completed | hit@5=True | sources=1
+POINTS: B06-1=Y (从低到高：常数阶、对数阶、线性阶、线性对数阶、平方阶、指数阶、阶乘阶); B06-2=Y (包含 O(n log n) 线性对数阶); B06-3=Y (包含 O(2^n) 指数阶与 O(n!) 阶乘阶)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B06-1', 'B06-2', 'B06-3'] missing=[] comment=学生回答完整列出了所有时间复杂度的名称及数学表达式，且顺序正确，完全覆盖所有要点。
+CITATIONS: 1:data_structures_hello_algo.pdf p38-39 chunk47 gold_annotated_page pdf_text_confirmed
+====================================================================================================
+A B07 [基础概念] 可回答 | status=completed | hit@5=True | sources=3
+POINTS: B07-1=Y (衡量占用内存空间随数据量变大时的增长趋势); B07-2=Y (输入空间、暂存空间、输出空间三类); B07-3=Y (统计范围一般是暂存空间加输出空间（输入空间通常不计）); B07-4=Y (暂存空间含暂存数据、栈帧空间、指令空间)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B07-1', 'B07-2', 'B07-3', 'B07-4'] missing=[] comment=学生回答完整覆盖了所有参考要点，准确解释了空间复杂度的衡量内容及空间分类。
+CITATIONS: 5:data_structures_hello_algo.pdf p46-46 chunk55 gold_annotated_page pdf_text_confirmed; 1:data_structures_hello_algo.pdf p46-47 chunk56 point_keyword_overlap pdf_text_confirmed; 3:data_structures_hello_algo.pdf p53-53 chunk63 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+A B08 [基础概念] 可回答 | status=completed | hit@5=True | sources=4
+POINTS: B08-1=Y (逻辑结构分线性与非线性); B08-2=Y (线性结构：数组、链表、栈、队列、哈希表); B08-3=Y (非线性结构：树、堆、图（可再分树形/网状）); B08-4=Y (物理结构分连续与分散)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B08-1', 'B08-2', 'B08-3', 'B08-4'] missing=[] comment=学生回答完整覆盖了逻辑结构（线性与非线性及具体分类）和物理结构（连续与分散）的所有参考要点。
+CITATIONS: 1:data_structures_hello_algo.pdf p54-56 chunk65 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p56-57 chunk66 point_keyword_overlap pdf_text_confirmed; 3:data_structures_hello_algo.pdf p57-58 chunk67 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p76-76 chunk93 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+A B09 [基础概念] 可回答 | status=completed | hit@5=True | sources=4
+POINTS: B09-1=Y (元素存储在连续内存空间，索引本质是地址偏移量); B09-2=Y (O(1) 时间随机访问任意元素); B09-3=Y (插入删除需搬移元素，平均 O(n)); B09-4=Y (长度不可变导致插入丢失元素/内存浪费)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B09-1', 'B09-2', 'B09-3', 'B09-4'] missing=[] comment=学生回答完整覆盖了所有参考要点，包括连续内存与索引偏移、O(1)随机访问、插入删除的O(n)复杂度及搬移元素、长度不可变导致的丢失与浪费。
+CITATIONS: 1:data_structures_hello_algo.pdf p75-76 chunk92 point_keyword_overlap pdf_text_confirmed; 5:data_structures_hello_algo.pdf p71-72 chunk88 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p87-87 chunk108 no_annotated_support pdf_text_confirmed; 3:data_structures_hello_algo.pdf p73-74 chunk90 gold_annotated_page pdf_text_confirmed
+====================================================================================================
+A B10 [基础概念] 可回答 | status=completed | hit@5=True | sources=4
+POINTS: B10-1=Y (访问需从头节点逐个遍历，时间复杂度 O(n)); B10-2=Y (插入/删除只需改变节点引用（指针），O(1)); B10-3=N (节点分散存储，可灵活扩展)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B10-1', 'B10-2', 'B10-3'] missing=[] comment=回答准确覆盖了访问、插入删除的效率及时间复杂度，并提及灵活调整长度，完全覆盖所有要点。
+CITATIONS: 5:data_structures_hello_algo.pdf p78-79 chunk96 gold_annotated_page pdf_text_confirmed; 1:data_structures_hello_algo.pdf p77-78 chunk95 no_annotated_support pdf_text_confirmed; 4:data_structures_hello_algo.pdf p87-88 chunk109 point_keyword_overlap pdf_text_confirmed; 3:data_structures_hello_algo.pdf p87-87 chunk108 no_annotated_support pdf_text_confirmed
+====================================================================================================
+A B11 [基础概念] 可回答 | status=completed | hit@5=True | sources=3
+POINTS: B11-1=Y (先入后出（后进先出）的线性数据结构); B11-2=Y (栈顶/栈底，入栈/出栈); B11-3=Y (push/pop/peek 均为 O(1))
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B11-1', 'B11-2', 'B11-3'] missing=[] comment=学生回答完整覆盖了先入后出原则、栈顶/底与入出栈概念，以及push/pop/peek操作的O(1)时间复杂度，无遗漏。
+CITATIONS: 1:data_structures_hello_algo.pdf p90-92 chunk114 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p92-93 chunk115 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p95-96 chunk118 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+A B12 [基础概念] 可回答 | status=completed | hit@5=True | sources=3
+POINTS: B12-1=Y (先入先出（先进先出）); B12-2=Y (头部为队首、尾部为队尾); B12-3=Y (加入队尾为入队、删除队首为出队); B12-4=Y (push/pop/peek 均为 O(1))
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B12-1', 'B12-2', 'B12-3', 'B12-4'] missing=[] comment=回答完整覆盖了所有参考要点，准确解释了队列的原则、队首队尾、入队出队及操作的时间复杂度。
+CITATIONS: 1:data_structures_hello_algo.pdf p97-98 chunk120 gold_annotated_page pdf_text_confirmed; 5:data_structures_hello_algo.pdf p90-92 chunk114 point_keyword_overlap pdf_text_confirmed; 2:data_structures_hello_algo.pdf p102-103 chunk126 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+A B13 [基础概念] 可回答 | status=completed | hit@5=True | sources=5
+POINTS: B13-1=Y (建立键 key 与值 value 之间的映射); B13-2=Y (输入 key 可在 O(1) 时间获取 value); B13-3=Y (增删查改时间复杂度都是 O(1)); B13-4=Y (桶与哈希函数（hash(key) % capacity）)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B13-1', 'B13-2', 'B13-3', 'B13-4'] missing=[] comment=回答完整覆盖了哈希表的映射机制、O(1)查询效率、增删查改复杂度及哈希函数与桶的概念。
+CITATIONS: 2:data_structures_hello_algo.pdf p128-128 chunk162 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p112-113 chunk137 gold_annotated_page pdf_text_confirmed; 1:data_structures_hello_algo.pdf p128-129 chunk163 point_keyword_overlap pdf_text_confirmed; 5:data_structures_hello_algo.pdf p116-117 chunk143 point_keyword_overlap pdf_text_confirmed; 3:data_structures_hello_algo.pdf p129-130 chunk164 no_annotated_support pdf_text_confirmed
+====================================================================================================
+A B14 [基础概念] 可回答 | status=completed | hit@5=True | sources=5
+POINTS: B14-1=Y (多个输入对应同一输出（多个 key 映射到同一桶）); B14-2=Y (扩容可减少冲突但需搬运并重新计算位置); B14-3=Y (负载因子衡量冲突严重程度并作为扩容触发条件); B14-4=Y (结构改良：链式地址与开放寻址)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B14-1', 'B14-2', 'B14-3', 'B14-4'] missing=[] comment=回答完整覆盖了所有参考要点，包括哈希冲突定义、扩容机制、负载因子作用及两种结构改良方法。
+CITATIONS: 1:data_structures_hello_algo.pdf p115-116 chunk142 gold_annotated_page pdf_text_confirmed; 4:data_structures_hello_algo.pdf p128-128 chunk162 no_annotated_support pdf_text_confirmed; 2:data_structures_hello_algo.pdf p116-117 chunk143 point_keyword_overlap pdf_text_confirmed; 3:data_structures_hello_algo.pdf p128-129 chunk163 point_keyword_overlap pdf_text_confirmed; 5:data_structures_hello_algo.pdf p126-126 chunk159 no_annotated_support pdf_text_confirmed
+====================================================================================================
+A B15 [基础概念] 可回答 | status=completed | hit@5=True | sources=3
+POINTS: B15-1=N (非线性数据结构，体现一分为二的分治逻辑); B15-2=Y (节点包含值、左子节点引用、右子节点引用); B15-3=Y (术语含根节点、叶节点、边、层、度、高度、深度)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['B15-2', 'B15-3'] missing=['B15-1'] comment=回答覆盖了节点包含的内容和常见术语，但未提及二叉树是非线性数据结构及体现一分为二的分治逻辑。
+CITATIONS: 2:data_structures_hello_algo.pdf p129-131 chunk165 gold_annotated_page pdf_text_confirmed; 1:data_structures_hello_algo.pdf p131-132 chunk166 point_keyword_overlap pdf_text_confirmed; 3:data_structures_hello_algo.pdf p160-161 chunk197 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+A B16 [基础概念] 可回答 | status=completed | hit@5=True | sources=4
+POINTS: B16-1=Y (都属于深度优先遍历/DFS); B16-2=Y (通常基于递归实现，先走到尽头再回溯); B16-3=Y (时间复杂度 O(n)，所有节点访问一次); B16-4=Y (最差空间复杂度 O(n)（树退化为链表时递归深度 n）)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['B16-1', 'B16-2'] missing=['B16-3', 'B16-4'] comment=覆盖了DFS及递归回溯特点，但明确表示未给出时间和空间复杂度，缺失B16-3和B16-4。
+CITATIONS: 1:data_structures_hello_algo.pdf p137-138 chunk171 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p135-136 chunk169 point_keyword_overlap pdf_text_confirmed; 2:data_structures_hello_algo.pdf p136-137 chunk170 no_annotated_support pdf_text_confirmed; 5:data_structures_hello_algo.pdf p150-151 chunk185 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+A B17 [基础概念] 可回答 | status=completed | hit@5=True | sources=3
+POINTS: B17-1=Y (左子树所有节点值 < 根节点值 < 右子树所有节点值); B17-2=N (任意节点的左右子树也是二叉搜索树（递归满足）); B17-3=N (查找与二分查找原理一致，平衡时 O(log n))
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['B17-1', 'B17-2'] missing=['B17-3'] comment=学生回答覆盖了节点大小关系和递归性质，但未提及查找原理及时间复杂度。
+CITATIONS: 1:data_structures_hello_algo.pdf p144-145 chunk179 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p143-144 chunk178 gold_annotated_page pdf_text_confirmed; 4:data_structures_hello_algo.pdf p146-147 chunk181 no_annotated_support pdf_text_confirmed
+====================================================================================================
+A B18 [基础概念] 可回答 | status=completed | hit@5=True | sources=2
+POINTS: B18-1=Y (堆是满足特定条件的完全二叉树); B18-2=Y (小顶堆：任意节点值 ≤ 子节点值；大顶堆：≥); B18-3=Y (堆顶元素是最大（大顶堆）或最小（小顶堆）值); B18-4=N (通常用数组存储，索引映射父/子节点)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['B18-1', 'B18-2', 'B18-3'] missing=['B18-4'] comment=覆盖了堆的定义、大小顶堆性质及堆顶特征，但未提及通常用数组存储及索引映射。
+CITATIONS: 3:data_structures_hello_algo.pdf p162-164 chunk200 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p164-165 chunk201 no_annotated_support pdf_text_confirmed
+====================================================================================================
+A B19 [基础概念] 可回答 | status=completed | hit@5=True | sources=4
+POINTS: B19-1=Y (基于分治策略，利用数据有序性每轮缩小一半搜索范围); B19-2=Y (仅适用于有序数据（且仅适用于数组）); B19-3=Y (时间复杂度 O(log n)); B19-4=Y (空间复杂度 O(1)，指针使用常数空间)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B19-1', 'B19-2', 'B19-3', 'B19-4'] missing=[] comment=回答完整覆盖了前提条件、时间复杂度和空间复杂度等所有参考要点。
+CITATIONS: 1:data_structures_hello_algo.pdf p197-198 chunk236 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p208-210 chunk250 point_keyword_overlap pdf_text_confirmed; 5:data_structures_hello_algo.pdf p193-195 chunk233 gold_annotated_page pdf_text_confirmed; 4:data_structures_hello_algo.pdf p207-208 chunk248 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+A B20 [基础概念] 可回答 | status=completed | hit@5=True | sources=3
+POINTS: B20-1=Y (连续比较与交换相邻元素，左 > 右则交换); B20-2=Y (每轮把最大元素移到最右端，共 n-1 轮); B20-3=Y (时间复杂度 O(n^2)、自适应、稳定排序); B20-4=Y (标志位优化可使最佳时间复杂度到 O(n))
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B20-1', 'B20-2', 'B20-3', 'B20-4'] missing=[] comment=学生回答完整覆盖了所有参考要点，包括基本流程、算法特性及优化。
+CITATIONS: 1:data_structures_hello_algo.pdf p214-215 chunk254 gold_annotated_page pdf_text_confirmed; 5:data_structures_hello_algo.pdf p215-216 chunk255 point_keyword_overlap pdf_text_confirmed; 2:data_structures_hello_algo.pdf p216-217 chunk256 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+A C01 [概念比较] 可回答 | status=completed | hit@5=False | sources=5
+POINTS: C01-1=Y (数组连续内存空间，链表分散内存空间); C01-2=N (访问：数组 O(1)，链表 O(n)); C01-3=Y (添加/删除：数组 O(n)，链表 O(1)); C01-4=Y (数组长度不可变，链表可灵活扩展)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['C01-1', 'C01-2', 'C01-3', 'C01-4'] missing=[] comment=回答准确覆盖了存储方式、访问与增删效率及长度扩展等所有要点，语义完全匹配。
+CITATIONS: 1:data_structures_hello_algo.pdf p87-88 chunk109 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p76-76 chunk93 no_annotated_support pdf_text_confirmed; 5:data_structures_hello_algo.pdf p86-87 chunk107 no_annotated_support pdf_text_confirmed; 2:data_structures_hello_algo.pdf p87-87 chunk108 no_annotated_support pdf_text_confirmed; 3:data_structures_hello_algo.pdf p88-88 chunk110 no_annotated_support pdf_text_confirmed
+====================================================================================================
+A C02 [概念比较] 可回答 | status=completed | hit@5=True | sources=5
+POINTS: C02-1=Y (栈先入后出，队列先入先出); C02-2=Y (栈只在栈顶入栈/出栈); C02-3=Y (队列在队尾入队、队首出队); C02-4=N (两者操作均为 O(1))
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['C02-1', 'C02-2', 'C02-3'] missing=['C02-4'] comment=回答覆盖了逻辑规则和操作位置的区别，但未提及两者操作的时间复杂度均为O(1)。
+CITATIONS: 1:data_structures_hello_algo.pdf p90-92 chunk114 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p109-110 chunk135 point_keyword_overlap pdf_text_confirmed; 3:data_structures_hello_algo.pdf p96-97 chunk119 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p97-98 chunk120 gold_annotated_page pdf_text_confirmed; 5:data_structures_hello_algo.pdf p102-103 chunk126 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+A C03 [概念比较] 可回答 | status=completed | hit@5=True | sources=5
+POINTS: C03-1=Y (时间复杂度衡量运行时间随数据量增长趋势，空间复杂度衡量内存占用增长趋势); C03-2=Y (以空间换时间 / 以时间换空间); C03-3=Y (多数情况下时间比空间更宝贵，以空间换时间更常用)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['C03-1', 'C03-2', 'C03-3'] missing=[] comment=回答准确覆盖了时间与空间复杂度的定义区别，以及两者的权衡策略和常用选择，完全符合参考要点。
+CITATIONS: 1:data_structures_hello_algo.pdf p52-53 chunk62 no_annotated_support pdf_text_confirmed; 3:data_structures_hello_algo.pdf p51-52 chunk61 gold_annotated_page pdf_text_confirmed; 5:data_structures_hello_algo.pdf p46-46 chunk55 gold_annotated_page pdf_text_confirmed; 4:data_structures_hello_algo.pdf p53-53 chunk63 no_annotated_support pdf_text_confirmed; 2:data_structures_hello_algo.pdf p53-55 chunk64 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+A C04 [概念比较] 可回答 | status=completed | hit@5=True | sources=4
+POINTS: C04-1=Y (迭代用循环结构，递归函数调用自身); C04-2=Y (迭代无函数调用开销、效率通常较高); C04-3=Y (迭代固定大小内存，递归累积大量栈帧空间); C04-4=Y (尾递归可优化到与迭代相当的空间效率)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['C04-1', 'C04-2', 'C04-3', 'C04-4'] missing=[] comment=回答完整覆盖了所有参考要点，包括实现方式、时间效率、内存使用及尾递归优化。
+CITATIONS: 1:data_structures_hello_algo.pdf p32-33 chunk40 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p29-30 chunk37 no_annotated_support pdf_text_confirmed; 2:data_structures_hello_algo.pdf p30-31 chunk38 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p33-34 chunk41 no_annotated_support pdf_text_confirmed
+====================================================================================================
+A C05 [概念比较] 可回答 | status=completed | hit@5=True | sources=5
+POINTS: C05-1=Y (选择排序非稳定（交换可能改变相等元素相对顺序）); C05-2=Y (冒泡排序稳定且自适应（标志位可提前返回）); C05-3=Y (选择排序任何情况下都是 O(n^2)); C05-4=Y (部分有序数据下插入/冒泡类自适应排序通常优于选择排序)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['C05-1', 'C05-2', 'C05-3', 'C05-4'] missing=[] comment=回答完整覆盖了选择排序非稳定、冒泡稳定且自适应、选择排序复杂度恒为O(n^2)及部分有序下自适应排序优于选择排序等所有要点。
+CITATIONS: 1:data_structures_hello_algo.pdf p214-215 chunk254 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p219-220 chunk259 point_keyword_overlap pdf_text_confirmed; 3:data_structures_hello_algo.pdf p238-238 chunk281 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p238-239 chunk282 point_keyword_overlap pdf_text_confirmed; 5:data_structures_hello_algo.pdf p211-212 chunk252 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+A C06 [概念比较] 可回答 | status=completed | hit@5=False | sources=3
+POINTS: C06-1=N (两者平均时间复杂度都是 O(n log n)); C06-2=Y (归并排序需 O(n) 辅助数组、非原地；快排为原地); C06-3=Y (归并排序稳定；快排非稳定); C06-4=Y (归并排序排序链表时空间可优化到 O(1))
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['C06-2', 'C06-4'] missing=['C06-1', 'C06-3'] comment=学生覆盖了归并排序的空间复杂度及链表优化，但未提及平均时间复杂度，且明确拒答稳定性区别。
+CITATIONS: 3:data_structures_hello_algo.pdf p238-239 chunk282 no_annotated_support pdf_text_confirmed; 1:data_structures_hello_algo.pdf p222-222 chunk262 point_keyword_overlap pdf_text_confirmed; 5:data_structures_hello_algo.pdf p239-240 chunk283 no_annotated_support pdf_text_confirmed
+====================================================================================================
+A C07 [概念比较] 可回答 | status=completed | hit@5=True | sources=3
+POINTS: C07-1=Y (查找：无序数组 O(n)，二叉搜索树 O(log n)); C07-2=Y (插入：数组 O(1)，二叉搜索树 O(log n)); C07-3=Y (删除：数组 O(n)，二叉搜索树 O(log n)); C07-4=Y (二叉搜索树退化为链表时操作劣化到 O(n))
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['C07-1', 'C07-2', 'C07-3', 'C07-4'] missing=[] comment=学生回答完整覆盖了查找、插入、删除的时间复杂度对比以及二叉搜索树退化为链表导致性能劣化的要点。
+CITATIONS: 1:data_structures_hello_algo.pdf p150-151 chunk185 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p208-210 chunk250 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p208-208 chunk249 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+A C08 [概念比较] 可回答 | status=completed | hit@5=True | sources=5
+POINTS: C08-1=Y (链式地址把冲突元素放到同一个桶的链表中); C08-2=Y (开放寻址不引入额外结构，通过多次探测（线性/平方/多次哈希）); C08-3=Y (开放寻址不能直接删除，需要懒删除 TOMBSTONE 标记); C08-4=Y (链表很长时可转 AVL 树或红黑树把查询优化到 O(log n))
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['C08-1', 'C08-2', 'C08-3', 'C08-4'] missing=[] comment=回答详细解释了链式地址和开放寻址处理哈希冲突的方法，完整覆盖了所有参考要点。
+CITATIONS: 3:data_structures_hello_algo.pdf p116-117 chunk143 gold_annotated_page pdf_text_confirmed; 1:data_structures_hello_algo.pdf p119-119 chunk147 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p123-123 chunk154 point_keyword_overlap pdf_text_confirmed; 5:data_structures_hello_algo.pdf p129-130 chunk164 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p122-123 chunk153 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+A C09 [概念比较] 可回答 | status=completed | hit@5=True | sources=4
+POINTS: C09-1=Y (邻接矩阵边操作 O(1)，但空间 O(n^2)); C09-2=Y (邻接表只存实际存在的边，空间 O(n+m) 更省); C09-3=Y (邻接表查边需遍历链表，时间效率不如矩阵); C09-4=Y (矩阵是以空间换时间，邻接表是以时间换空间)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['C09-1', 'C09-2', 'C09-3', 'C09-4'] missing=[] comment=回答详细且准确地覆盖了所有参考要点，包括时间空间复杂度及取舍原则。
+CITATIONS: 2:data_structures_hello_algo.pdf p186-187 chunk225 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p192-193 chunk231 no_annotated_support pdf_text_confirmed; 1:data_structures_hello_algo.pdf p180-181 chunk217 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p181-182 chunk218 no_annotated_support pdf_text_confirmed
+====================================================================================================
+A C10 [概念比较] 可回答 | status=completed | hit@5=True | sources=5
+POINTS: C10-1=Y (贪心每个决策阶段取局部最优，期望得到全局最优); C10-2=Y (贪心适用条件：贪心选择性质与最优子结构); C10-3=Y (动态规划要求重叠子问题、最优子结构、无后效性); C10-4=Y (贪心对某些硬币组合不保证最优，DP 通过状态转移构建解)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['C10-1', 'C10-2', 'C10-3', 'C10-4'] missing=[] comment=回答详细且准确地覆盖了所有参考要点，包括解题思路、适用条件及硬币组合的例子。
+CITATIONS: 5:data_structures_hello_algo.pdf p320-322 chunk374 no_annotated_support pdf_text_confirmed; 3:data_structures_hello_algo.pdf p323-324 chunk377 no_annotated_support pdf_text_confirmed; 2:data_structures_hello_algo.pdf p324-324 chunk378 no_annotated_support pdf_text_confirmed; 4:data_structures_hello_algo.pdf p291-291 chunk341 gold_annotated_page pdf_text_confirmed; 1:data_structures_hello_algo.pdf p323-323 chunk376 no_annotated_support pdf_text_confirmed
+====================================================================================================
+A X01 [跨章节/跨文档] 可回答 | status=completed | hit@5=False | sources=3
+POINTS: X01-1=Y (线性对数阶 O(n log n) 属于常见时间复杂度之一); X01-2=Y (快速排序、归并排序、堆排序是 O(n log n)); X01-3=Y (它们应用了分治策略，比选择/冒泡/插入更快); X01-4=N (基于比较的排序理论最优 O(n log n))
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['X01-1', 'X01-2'] missing=['X01-3', 'X01-4'] comment=覆盖了O(n log n)及对应算法和分治策略，但未提及比基础排序更快及基于比较排序的理论最优。
+CITATIONS: 1:data_structures_hello_algo.pdf p43-44 chunk52 point_keyword_overlap pdf_text_confirmed; 3:data_structures_hello_algo.pdf p218-219 chunk258 no_annotated_support pdf_text_confirmed; 2:data_structures_hello_algo.pdf p42-43 chunk51 no_annotated_support pdf_text_confirmed
+====================================================================================================
+A X02 [跨章节/跨文档] 可回答 | status=completed | hit@5=True | sources=1
+POINTS: X02-1=Y (需掌握冒泡排序、插入排序、快速排序); X02-2=Y (归并排序属于拓展阅读，不列入本次必考范围); X02-3=Y (资料声明是项目演示资料，不是任课教师发布的真实考试范围); X02-4=N (教材中归并排序包括划分和合并两个阶段，体现分治)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['X02-1', 'X02-2', 'X02-3'] missing=['X02-4'] comment=回答覆盖了需掌握的算法、归并排序的定位及资料性质，但未提及归并排序的划分、合并阶段及分治思想。
+CITATIONS: 1:数据结构期末复习范围_演示用.pdf p3-3 chunk433 gold_annotated_page pdf_text_confirmed
+====================================================================================================
+A X03 [跨章节/跨文档] 可回答 | status=completed | hit@5=True | sources=4
+POINTS: X03-1=Y (中序遍历顺序为左子树→根→右子树); X03-2=Y (二叉搜索树满足左子节点 < 根 < 右子节点); X03-3=Y (中序遍历序列是升序的); X03-4=Y (获取有序数据仅需 O(n)，无须额外排序)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['X03-1', 'X03-2', 'X03-3', 'X03-4'] missing=[] comment=回答完整覆盖了所有参考要点，逻辑清晰，准确解释了二叉搜索树中序遍历得到有序序列的原因及时间复杂度。
+CITATIONS: 3:data_structures_hello_algo.pdf p143-144 chunk178 no_annotated_support pdf_text_confirmed; 2:data_structures_hello_algo.pdf p137-138 chunk171 gold_annotated_page pdf_text_confirmed; 5:data_structures_hello_algo.pdf p149-150 chunk184 gold_annotated_page pdf_text_confirmed; 1:data_structures_hello_algo.pdf p150-151 chunk185 gold_annotated_page pdf_text_confirmed
+====================================================================================================
+A X04 [跨章节/跨文档] 可回答 | status=completed | hit@5=True | sources=5
+POINTS: X04-1=Y (递归体现把问题分解为更小子问题的思维范式); X04-2=Y (分治包含分（划分阶段）与治（合并阶段）); X04-3=Y (搜索、排序、回溯、分治、动态规划等应用了该思维); X04-4=Y (递归调用使用栈帧空间，与栈的先入后出机制相关)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['X04-1', 'X04-2', 'X04-3', 'X04-4'] missing=[] comment=回答完整覆盖了所有参考要点，包括递归分解问题、分治的分与治、相关算法策略以及递归调用栈与先入后出机制的联系。
+CITATIONS: 1:data_structures_hello_algo.pdf p32-33 chunk40 gold_annotated_page pdf_text_confirmed; 5:data_structures_hello_algo.pdf p31-32 chunk39 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p255-256 chunk299 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p242-243 chunk286 point_keyword_overlap pdf_text_confirmed; 3:data_structures_hello_algo.pdf p244-245 chunk288 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+A X05 [跨章节/跨文档] 可回答 | status=completed | hit@5=False | sources=4
+POINTS: X05-1=Y (数组连续内存、索引即偏移量，O(1) 访问); X05-2=Y (二分查找依赖有序数组（基于数组实现的数据结构）); X05-3=Y (堆是完全二叉树，适合用数组存储); X05-4=N (堆用索引映射父子节点：2i+1、2i+2、(i-1)/2)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['X05-1', 'X05-3'] missing=['X05-2', 'X05-4'] comment=覆盖了连续内存、O(1访问及堆的数组表示，但未提及二分查找依赖有序数组，且缺失堆的父子节点索引映射公式。
+CITATIONS: 2:data_structures_hello_algo.pdf p75-76 chunk92 point_keyword_overlap pdf_text_confirmed; 5:data_structures_hello_algo.pdf p197-198 chunk236 point_keyword_overlap pdf_text_confirmed; 1:data_structures_hello_algo.pdf p176-177 chunk213 point_keyword_overlap pdf_text_confirmed; 3:data_structures_hello_algo.pdf p143-144 chunk178 no_annotated_support pdf_text_confirmed
+====================================================================================================
+A X06 [跨章节/跨文档] 可回答 | status=completed | hit@5=True | sources=5
+POINTS: X06-1=Y (暴力枚举两层循环 O(n^2)); X06-2=Y (用辅助哈希表查 target - nums[i]，单层循环 O(n)); X06-3=Y (代价是额外 O(n) 空间（以空间换时间）); X06-4=Y (哈希表查询 O(1) 是效率来源)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['X06-1', 'X06-2', 'X06-3', 'X06-4'] missing=[] comment=回答完整覆盖了所有参考要点，包括暴力法复杂度、哈希表优化原理、O(1)查询效率及空间代价。
+CITATIONS: 3:data_structures_hello_algo.pdf p204-205 chunk245 point_keyword_overlap pdf_text_confirmed; 2:data_structures_hello_algo.pdf p205-206 chunk246 gold_annotated_page pdf_text_confirmed; 1:data_structures_hello_algo.pdf p128-129 chunk163 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p123-124 chunk155 point_keyword_overlap pdf_text_confirmed; 5:data_structures_hello_algo.pdf p129-130 chunk164 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+A X07 [跨章节/跨文档] 可回答 | status=completed | hit@5=False | sources=5
+POINTS: X07-1=Y (入堆/出堆 O(log n)，peek O(1)); X07-2=Y (建堆操作可优化至 O(n)); X07-3=N (堆排序 O(n log n)：提取最大元素循环 n-1 轮); X07-4=N (堆排序原地 O(1) 空间且非稳定)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['X07-1', 'X07-2'] missing=['X07-3', 'X07-4'] comment=回答覆盖了入堆/出堆复杂度及建堆优化，但未提及peek复杂度、堆排序总复杂度O(n log n)及循环n-1轮，且缺失空间复杂度和稳定性说明。
+CITATIONS: 2:data_structures_hello_algo.pdf p170-170 chunk207 no_annotated_support pdf_text_confirmed; 3:data_structures_hello_algo.pdf p170-171 chunk208 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p167-168 chunk205 point_keyword_overlap pdf_text_confirmed; 1:data_structures_hello_algo.pdf p176-177 chunk213 point_keyword_overlap pdf_text_confirmed; 5:data_structures_hello_algo.pdf p172-173 chunk210 no_annotated_support pdf_text_confirmed
+====================================================================================================
+A X08 [跨章节/跨文档] 可回答 | status=completed | hit@5=True | sources=5
+POINTS: X08-1=Y (稳定性指相等元素相对位置不变); X08-2=Y (多级排序（按对象属性排序）需要稳定，否则破坏已有有序性); X08-3=Y (基数排序逐位执行计数排序); X08-4=Y (计数排序稳定则基数排序稳定，否则结果不正确)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['X08-1', 'X08-2', 'X08-3', 'X08-4'] missing=[] comment=回答详细解释了稳定性的定义、多级排序的需求，以及基数排序与计数排序稳定性的关系，完全覆盖所有要点。
+CITATIONS: 5:data_structures_hello_algo.pdf p209-211 chunk251 no_annotated_support pdf_text_confirmed; 4:data_structures_hello_algo.pdf p239-240 chunk283 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p238-239 chunk282 gold_annotated_page pdf_text_confirmed; 1:data_structures_hello_algo.pdf p238-238 chunk281 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p235-236 chunk277 no_annotated_support pdf_text_confirmed
+====================================================================================================
+A X09 [跨章节/跨文档] 可回答 | status=completed | hit@5=True | sources=5
+POINTS: X09-1=Y (dp[i,c] = max(不选物品 i, 选物品 i + val[i-1])); X09-2=Y (状态定义为前 i 个物品、容量 c；不选时容量不变，选时减少 wgt[i-1]); X09-3=Y (边界：无物品或容量为 0 时最大价值为 0); X09-4=Y (对应重叠子问题、最优子结构、无后效性三大特性)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['X09-1', 'X09-2', 'X09-3'] missing=['X09-4'] comment=覆盖了状态转移方程、状态定义和边界条件，但未提及重叠子问题和无后效性。
+CITATIONS: 1:data_structures_hello_algo.pdf p300-300 chunk351 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p299-300 chunk350 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p319-319 chunk372 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p305-306 chunk357 point_keyword_overlap pdf_text_confirmed; 5:data_structures_hello_algo.pdf p302-304 chunk355 no_annotated_support pdf_text_confirmed
+====================================================================================================
+A X10 [跨章节/跨文档] 可回答 | status=completed | hit@5=True | sources=3
+POINTS: X10-1=Y (演示文档：归并排序属于拓展阅读，不列入必考范围); X10-2=Y (教材：归并排序空间 O(n)、非原地，需辅助数组); X10-3=Y (教材：归并排序是稳定排序，合并时相等元素次序不变); X10-4=N (演示文档明确不是任课教师发布的真实考试范围)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['X10-1', 'X10-2', 'X10-3'] missing=['X10-4'] comment=回答覆盖了归并排序的定位、空间复杂度和稳定性，但未提及演示文档不是真实考试范围。
+CITATIONS: 1:数据结构期末复习范围_演示用.pdf p3-3 chunk433 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p226-226 chunk267 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p226-227 chunk268 gold_annotated_page pdf_text_confirmed
+====================================================================================================
+A N01 [资料中无答案] 无答案 | status=insufficient_evidence | hit@5=None | sources=0
+CITATIONS: none
+====================================================================================================
+A N02 [资料中无答案] 无答案 | status=insufficient_evidence | hit@5=None | sources=0
+CITATIONS: none
+====================================================================================================
+A N03 [资料中无答案] 无答案 | status=insufficient_evidence | hit@5=None | sources=0
+CITATIONS: none
+====================================================================================================
+A N04 [资料中无答案] 无答案 | status=insufficient_evidence | hit@5=None | sources=0
+CITATIONS: none
+====================================================================================================
+A N05 [资料中无答案] 无答案 | status=insufficient_evidence | hit@5=None | sources=0
+CITATIONS: none
+====================================================================================================
+A N06 [资料中无答案] 无答案 | status=insufficient_evidence | hit@5=None | sources=0
+CITATIONS: none
+====================================================================================================
+A N07 [资料中无答案] 无答案 | status=insufficient_evidence | hit@5=None | sources=0
+CITATIONS: none
+====================================================================================================
+A N08 [资料中无答案] 无答案 | status=insufficient_evidence | hit@5=None | sources=0
+CITATIONS: none
+====================================================================================================
+A N09 [资料中无答案] 无答案 | status=insufficient_evidence | hit@5=None | sources=0
+CITATIONS: none
+====================================================================================================
+A N10 [资料中无答案] 无答案 | status=insufficient_evidence | hit@5=None | sources=0
+CITATIONS: none
+====================================================================================================
+B B01 [基础概念] 可回答 | status=completed | hit@5=True | sources=1
+POINTS: B01-1=Y (算法是在有限时间内解决特定问题的一组指令或操作步骤); B01-2=Y (问题明确，包含清晰的输入和输出定义); B01-3=Y (具有可行性，能在有限步骤、时间和内存空间下完成); B01-4=Y (相同输入和运行条件下输出始终相同)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B01-1', 'B01-2', 'B01-3', 'B01-4'] missing=[] comment=学生回答完整覆盖了算法的定义及所有特性要点，内容准确无误。
+CITATIONS: 2:data_structures_hello_algo.pdf p19-20 chunk27 gold_annotated_page pdf_text_confirmed
+====================================================================================================
+B B02 [基础概念] 可回答 | status=completed | hit@5=True | sources=1
+POINTS: B02-1=Y (组织和存储数据的方式); B02-2=Y (涵盖数据内容、数据之间关系和数据操作方法); B02-3=Y (空间占用尽量少，节省内存); B02-4=Y (数据操作尽可能快速，含访问、添加、删除、更新); B02-5=Y (提供简洁的数据表示和逻辑信息)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B02-1', 'B02-2', 'B02-3', 'B02-4', 'B02-5'] missing=[] comment=学生回答完整覆盖了所有参考要点，包括数据结构的定义及三个设计目标，内容准确无误。
+CITATIONS: 1:data_structures_hello_algo.pdf p20-21 chunk28 gold_annotated_page pdf_text_confirmed
+====================================================================================================
+B B03 [基础概念] 可回答 | status=completed | hit@5=True | sources=1
+POINTS: B03-1=Y (两种方法：实际测试与理论估算); B03-2=Y (实际测试难以排除测试环境（硬件）干扰); B03-3=Y (完整测试耗费大量计算资源/不同数据规模结果不同)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B03-1', 'B03-2', 'B03-3'] missing=[] comment=回答完整覆盖了所有参考要点，准确指出了两种评估方法及实际测试的两大局限性。
+CITATIONS: 1:data_structures_hello_algo.pdf p25-25 chunk32 gold_annotated_page pdf_text_confirmed
+====================================================================================================
+B B04 [基础概念] 可回答 | status=completed | hit@5=True | sources=4
+POINTS: B04-1=Y (体现时间和空间资源与输入数据规模之间的关系); B04-2=Y (关注增长趋势而非运行时间或占用空间的具体值); B04-3=Y (无需实际运行代码、独立于测试环境)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B04-1', 'B04-2', 'B04-3'] missing=[] comment=学生回答准确覆盖了所有参考要点，包括资源与规模关系、增长趋势及独立于测试环境。
+CITATIONS: 1:data_structures_hello_algo.pdf p25-25 chunk32 gold_annotated_page pdf_text_confirmed; 4:data_structures_hello_algo.pdf p35-36 chunk44 point_keyword_overlap pdf_text_confirmed; 2:data_structures_hello_algo.pdf p52-53 chunk62 no_annotated_support pdf_text_confirmed; 3:data_structures_hello_algo.pdf p34-35 chunk43 no_annotated_support pdf_text_confirmed
+====================================================================================================
+B B05 [基础概念] 可回答 | status=completed | hit@5=True | sources=1
+POINTS: B05-1=Y (大 O 记号表示函数 T(n) 的渐近上界); B05-2=Y (第一步统计操作数量 T(n)); B05-3=Y (第二步判断渐近上界); B05-4=N (忽略 T(n) 中的常数系数与常数项/低阶项)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['B05-1', 'B05-2', 'B05-3'] missing=['B05-4'] comment=回答覆盖了大O记号含义及推算的前两步，但未提及忽略常数系数与常数项/低阶项。
+CITATIONS: 1:data_structures_hello_algo.pdf p36-37 chunk45 gold_annotated_page pdf_text_confirmed
+====================================================================================================
+B B06 [基础概念] 可回答 | status=completed | hit@5=True | sources=1
+POINTS: B06-1=Y (从低到高：常数阶、对数阶、线性阶、线性对数阶、平方阶、指数阶、阶乘阶); B06-2=Y (包含 O(n log n) 线性对数阶); B06-3=Y (包含 O(2^n) 指数阶与 O(n!) 阶乘阶)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B06-1', 'B06-2', 'B06-3'] missing=[] comment=学生回答完整列出了所有时间复杂度类型及其从低到高的排列顺序，完全覆盖所有参考要点。
+CITATIONS: 1:data_structures_hello_algo.pdf p38-39 chunk47 gold_annotated_page pdf_text_confirmed
+====================================================================================================
+B B07 [基础概念] 可回答 | status=completed | hit@5=True | sources=5
+POINTS: B07-1=Y (衡量占用内存空间随数据量变大时的增长趋势); B07-2=Y (输入空间、暂存空间、输出空间三类); B07-3=Y (统计范围一般是暂存空间加输出空间（输入空间通常不计）); B07-4=Y (暂存空间含暂存数据、栈帧空间、指令空间)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B07-1', 'B07-2', 'B07-3', 'B07-4'] missing=[] comment=回答完整覆盖了所有参考要点，准确解释了空间复杂度的衡量内容及空间分类。
+CITATIONS: 5:data_structures_hello_algo.pdf p46-46 chunk55 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p53-53 chunk63 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p53-55 chunk64 point_keyword_overlap pdf_text_confirmed; 1:data_structures_hello_algo.pdf p46-47 chunk56 point_keyword_overlap pdf_text_confirmed; 2:data_structures_hello_algo.pdf p52-53 chunk62 no_annotated_support pdf_text_confirmed
+====================================================================================================
+B B08 [基础概念] 可回答 | status=completed | hit@5=True | sources=4
+POINTS: B08-1=Y (逻辑结构分线性与非线性); B08-2=Y (线性结构：数组、链表、栈、队列、哈希表); B08-3=Y (非线性结构：树、堆、图（可再分树形/网状）); B08-4=Y (物理结构分连续与分散)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B08-1', 'B08-2', 'B08-3', 'B08-4'] missing=[] comment=回答完整覆盖了逻辑结构（线性与非线性及其具体分类）和物理结构（连续与分散）的所有参考要点。
+CITATIONS: 1:data_structures_hello_algo.pdf p54-56 chunk65 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p56-57 chunk66 point_keyword_overlap pdf_text_confirmed; 3:data_structures_hello_algo.pdf p57-58 chunk67 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p76-76 chunk93 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+B B09 [基础概念] 可回答 | status=completed | hit@5=True | sources=5
+POINTS: B09-1=Y (元素存储在连续内存空间，索引本质是地址偏移量); B09-2=Y (O(1) 时间随机访问任意元素); B09-3=Y (插入删除需搬移元素，平均 O(n)); B09-4=Y (长度不可变导致插入丢失元素/内存浪费)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B09-1', 'B09-2', 'B09-3', 'B09-4'] missing=[] comment=回答完整覆盖所有要点，准确解释了连续内存与地址计算实现O(1)访问，指出插入删除需搬移元素且复杂度为O(n)，并说明了长度不可变导致的元素丢失或内存浪费。
+CITATIONS: 5:data_structures_hello_algo.pdf p71-72 chunk88 gold_annotated_page pdf_text_confirmed; 1:data_structures_hello_algo.pdf p75-76 chunk92 point_keyword_overlap pdf_text_confirmed; 2:data_structures_hello_algo.pdf p87-87 chunk108 no_annotated_support pdf_text_confirmed; 4:data_structures_hello_algo.pdf p87-88 chunk109 point_keyword_overlap pdf_text_confirmed; 3:data_structures_hello_algo.pdf p73-74 chunk90 gold_annotated_page pdf_text_confirmed
+====================================================================================================
+B B10 [基础概念] 可回答 | status=completed | hit@5=True | sources=4
+POINTS: B10-1=Y (访问需从头节点逐个遍历，时间复杂度 O(n)); B10-2=Y (插入/删除只需改变节点引用（指针），O(1)); B10-3=Y (节点分散存储，可灵活扩展)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B10-1', 'B10-2', 'B10-3'] missing=[] comment=学生回答准确覆盖了访问需遍历且O(n)、增删改指针且O(1)、节点分散存储可灵活扩展等所有参考要点。
+CITATIONS: 5:data_structures_hello_algo.pdf p78-79 chunk96 gold_annotated_page pdf_text_confirmed; 4:data_structures_hello_algo.pdf p87-88 chunk109 point_keyword_overlap pdf_text_confirmed; 1:data_structures_hello_algo.pdf p77-78 chunk95 no_annotated_support pdf_text_confirmed; 3:data_structures_hello_algo.pdf p87-87 chunk108 no_annotated_support pdf_text_confirmed
+====================================================================================================
+B B11 [基础概念] 可回答 | status=completed | hit@5=True | sources=4
+POINTS: B11-1=Y (先入后出（后进先出）的线性数据结构); B11-2=Y (栈顶/栈底，入栈/出栈); B11-3=Y (push/pop/peek 均为 O(1))
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B11-1', 'B11-2', 'B11-3'] missing=[] comment=回答准确覆盖了栈的先入后出原则、栈顶及入栈出栈操作，以及各操作O(1)的时间复杂度，全部要点均已覆盖。
+CITATIONS: 1:data_structures_hello_algo.pdf p90-92 chunk114 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p92-93 chunk115 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p95-96 chunk118 point_keyword_overlap pdf_text_confirmed; 3:data_structures_hello_algo.pdf p96-97 chunk119 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+B B12 [基础概念] 可回答 | status=completed | hit@5=True | sources=2
+POINTS: B12-1=Y (先入先出（先进先出）); B12-2=Y (头部为队首、尾部为队尾); B12-3=Y (加入队尾为入队、删除队首为出队); B12-4=Y (push/pop/peek 均为 O(1))
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['B12-1', 'B12-2', 'B12-3'] missing=['B12-4'] comment=回答覆盖了队列原则及队首尾、入出队定义，但未提及push/pop/peek的时间复杂度均为O(1)。
+CITATIONS: 1:data_structures_hello_algo.pdf p97-98 chunk120 gold_annotated_page pdf_text_confirmed; 5:data_structures_hello_algo.pdf p90-92 chunk114 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+B B13 [基础概念] 可回答 | status=completed | hit@5=True | sources=4
+POINTS: B13-1=Y (建立键 key 与值 value 之间的映射); B13-2=Y (输入 key 可在 O(1) 时间获取 value); B13-3=Y (增删查改时间复杂度都是 O(1)); B13-4=Y (桶与哈希函数（hash(key) % capacity）)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B13-1', 'B13-2', 'B13-3', 'B13-4'] missing=[] comment=回答完整覆盖了哈希表的键值映射、O(1)查询效率、增删查改O(1)复杂度以及哈希函数与桶等所有参考要点。
+CITATIONS: 2:data_structures_hello_algo.pdf p128-128 chunk162 point_keyword_overlap pdf_text_confirmed; 1:data_structures_hello_algo.pdf p128-129 chunk163 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p112-113 chunk137 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p129-130 chunk164 no_annotated_support pdf_text_confirmed
+====================================================================================================
+B B14 [基础概念] 可回答 | status=completed | hit@5=True | sources=5
+POINTS: B14-1=Y (多个输入对应同一输出（多个 key 映射到同一桶）); B14-2=Y (扩容可减少冲突但需搬运并重新计算位置); B14-3=Y (负载因子衡量冲突严重程度并作为扩容触发条件); B14-4=Y (结构改良：链式地址与开放寻址)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B14-1', 'B14-2', 'B14-3', 'B14-4'] missing=[] comment=学生回答完整覆盖了所有参考要点，包括哈希冲突定义、扩容机制、负载因子作用及结构改良方法。
+CITATIONS: 1:data_structures_hello_algo.pdf p115-116 chunk142 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p116-117 chunk143 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p128-128 chunk162 no_annotated_support pdf_text_confirmed; 3:data_structures_hello_algo.pdf p128-129 chunk163 point_keyword_overlap pdf_text_confirmed; 5:data_structures_hello_algo.pdf p126-126 chunk159 no_annotated_support pdf_text_confirmed
+====================================================================================================
+B B15 [基础概念] 可回答 | status=completed | hit@5=True | sources=3
+POINTS: B15-1=N (非线性数据结构，体现一分为二的分治逻辑); B15-2=Y (节点包含值、左子节点引用、右子节点引用); B15-3=Y (术语含根节点、叶节点、边、层、度、高度、深度)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['B15-2', 'B15-3'] missing=['B15-1'] comment=回答覆盖了节点组成和常见术语，但未提及二叉树是非线性数据结构及分治逻辑。
+CITATIONS: 2:data_structures_hello_algo.pdf p129-131 chunk165 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p160-161 chunk197 point_keyword_overlap pdf_text_confirmed; 1:data_structures_hello_algo.pdf p131-132 chunk166 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+B B16 [基础概念] 可回答 | status=completed | hit@5=True | sources=3
+POINTS: B16-1=Y (都属于深度优先遍历/DFS); B16-2=Y (通常基于递归实现，先走到尽头再回溯); B16-3=Y (时间复杂度 O(n)，所有节点访问一次); B16-4=Y (最差空间复杂度 O(n)（树退化为链表时递归深度 n）)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B16-1', 'B16-2', 'B16-3', 'B16-4'] missing=[] comment=回答完整覆盖了所有参考要点，包括DFS属性、递归与回溯逻辑、时间复杂度及最差空间复杂度。
+CITATIONS: 1:data_structures_hello_algo.pdf p137-138 chunk171 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p136-137 chunk170 no_annotated_support pdf_text_confirmed; 3:data_structures_hello_algo.pdf p135-136 chunk169 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+B B17 [基础概念] 可回答 | status=completed | hit@5=True | sources=2
+POINTS: B17-1=Y (左子树所有节点值 < 根节点值 < 右子树所有节点值); B17-2=Y (任意节点的左右子树也是二叉搜索树（递归满足）); B17-3=N (查找与二分查找原理一致，平衡时 O(log n))
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['B17-1', 'B17-2'] missing=['B17-3'] comment=回答覆盖了左右子树大小关系及递归性质，但未提及查找原理及时间复杂度。
+CITATIONS: 1:data_structures_hello_algo.pdf p144-145 chunk179 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p143-144 chunk178 gold_annotated_page pdf_text_confirmed
+====================================================================================================
+B B18 [基础概念] 可回答 | status=completed | hit@5=True | sources=4
+POINTS: B18-1=Y (堆是满足特定条件的完全二叉树); B18-2=Y (小顶堆：任意节点值 ≤ 子节点值；大顶堆：≥); B18-3=Y (堆顶元素是最大（大顶堆）或最小（小顶堆）值); B18-4=Y (通常用数组存储，索引映射父/子节点)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['B18-1', 'B18-2', 'B18-3'] missing=['B18-4'] comment=覆盖了堆的定义、大小顶堆区别及堆顶特性，但未提及数组存储时的索引映射关系。
+CITATIONS: 3:data_structures_hello_algo.pdf p162-164 chunk200 gold_annotated_page pdf_text_confirmed; 1:data_structures_hello_algo.pdf p176-177 chunk213 point_keyword_overlap pdf_text_confirmed; 5:data_structures_hello_algo.pdf p175-176 chunk212 point_keyword_overlap pdf_text_confirmed; 2:data_structures_hello_algo.pdf p164-165 chunk201 no_annotated_support pdf_text_confirmed
+====================================================================================================
+B B19 [基础概念] 可回答 | status=completed | hit@5=True | sources=5
+POINTS: B19-1=Y (基于分治策略，利用数据有序性每轮缩小一半搜索范围); B19-2=Y (仅适用于有序数据（且仅适用于数组）); B19-3=Y (时间复杂度 O(log n)); B19-4=Y (空间复杂度 O(1)，指针使用常数空间)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['B19-2', 'B19-3', 'B19-4'] missing=['B19-1'] comment=回答覆盖了前提、时间和空间复杂度，但未提及基于分治策略及每轮缩小一半搜索范围的原理。
+CITATIONS: 5:data_structures_hello_algo.pdf p193-195 chunk233 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p208-210 chunk250 point_keyword_overlap pdf_text_confirmed; 1:data_structures_hello_algo.pdf p197-198 chunk236 gold_annotated_page pdf_text_confirmed; 4:data_structures_hello_algo.pdf p207-208 chunk248 point_keyword_overlap pdf_text_confirmed; 2:data_structures_hello_algo.pdf p245-245 chunk289 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+B B20 [基础概念] 可回答 | status=completed | hit@5=True | sources=3
+POINTS: B20-1=Y (连续比较与交换相邻元素，左 > 右则交换); B20-2=Y (每轮把最大元素移到最右端，共 n-1 轮); B20-3=Y (时间复杂度 O(n^2)、自适应、稳定排序); B20-4=Y (标志位优化可使最佳时间复杂度到 O(n))
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['B20-1', 'B20-2', 'B20-3', 'B20-4'] missing=[] comment=学生回答完整覆盖了所有参考要点，包括基本流程、时间复杂度、稳定性及标志位优化。
+CITATIONS: 1:data_structures_hello_algo.pdf p214-215 chunk254 gold_annotated_page pdf_text_confirmed; 5:data_structures_hello_algo.pdf p215-216 chunk255 point_keyword_overlap pdf_text_confirmed; 2:data_structures_hello_algo.pdf p216-217 chunk256 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+B C01 [概念比较] 可回答 | status=completed | hit@5=False | sources=5
+POINTS: C01-1=Y (数组连续内存空间，链表分散内存空间); C01-2=N (访问：数组 O(1)，链表 O(n)); C01-3=Y (添加/删除：数组 O(n)，链表 O(1)); C01-4=Y (数组长度不可变，链表可灵活扩展)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['C01-1', 'C01-4'] missing=['C01-2', 'C01-3'] comment=回答覆盖了存储方式和长度可变性，但未提及访问和增删操作的具体时间复杂度O(1)和O(n)。
+CITATIONS: 1:data_structures_hello_algo.pdf p87-88 chunk109 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p76-76 chunk93 no_annotated_support pdf_text_confirmed; 3:data_structures_hello_algo.pdf p88-88 chunk110 no_annotated_support pdf_text_confirmed; 2:data_structures_hello_algo.pdf p87-87 chunk108 no_annotated_support pdf_text_confirmed; 5:data_structures_hello_algo.pdf p86-87 chunk107 no_annotated_support pdf_text_confirmed
+====================================================================================================
+B C02 [概念比较] 可回答 | status=completed | hit@5=True | sources=3
+POINTS: C02-1=Y (栈先入后出，队列先入先出); C02-2=Y (栈只在栈顶入栈/出栈); C02-3=Y (队列在队尾入队、队首出队); C02-4=N (两者操作均为 O(1))
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['C02-1', 'C02-2', 'C02-3'] missing=['C02-4'] comment=回答覆盖了逻辑规则和操作位置的区别，但未提及两者操作的时间复杂度均为O(1)。
+CITATIONS: 1:data_structures_hello_algo.pdf p90-92 chunk114 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p96-97 chunk119 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p97-98 chunk120 gold_annotated_page pdf_text_confirmed
+====================================================================================================
+B C03 [概念比较] 可回答 | status=completed | hit@5=True | sources=5
+POINTS: C03-1=Y (时间复杂度衡量运行时间随数据量增长趋势，空间复杂度衡量内存占用增长趋势); C03-2=Y (以空间换时间 / 以时间换空间); C03-3=Y (多数情况下时间比空间更宝贵，以空间换时间更常用)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['C03-1', 'C03-2', 'C03-3'] missing=[] comment=回答准确覆盖了时间与空间复杂度的定义区别，以及两者的权衡策略和优先原则，要点全部命中。
+CITATIONS: 1:data_structures_hello_algo.pdf p52-53 chunk62 no_annotated_support pdf_text_confirmed; 5:data_structures_hello_algo.pdf p46-46 chunk55 gold_annotated_page pdf_text_confirmed; 4:data_structures_hello_algo.pdf p53-53 chunk63 no_annotated_support pdf_text_confirmed; 3:data_structures_hello_algo.pdf p51-52 chunk61 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p53-55 chunk64 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+B C04 [概念比较] 可回答 | status=completed | hit@5=True | sources=5
+POINTS: C04-1=Y (迭代用循环结构，递归函数调用自身); C04-2=Y (迭代无函数调用开销、效率通常较高); C04-3=Y (迭代固定大小内存，递归累积大量栈帧空间); C04-4=N (尾递归可优化到与迭代相当的空间效率)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['C04-1', 'C04-2', 'C04-3'] missing=['C04-4'] comment=回答覆盖了实现方式、时间效率和内存使用对比，但未提及尾递归可优化到与迭代相当的空间效率这一要点。
+CITATIONS: 1:data_structures_hello_algo.pdf p32-33 chunk40 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p29-30 chunk37 no_annotated_support pdf_text_confirmed; 5:data_structures_hello_algo.pdf p28-29 chunk36 no_annotated_support pdf_text_confirmed; 2:data_structures_hello_algo.pdf p30-31 chunk38 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p33-34 chunk41 no_annotated_support pdf_text_confirmed
+====================================================================================================
+B C05 [概念比较] 可回答 | status=completed | hit@5=True | sources=4
+POINTS: C05-1=Y (选择排序非稳定（交换可能改变相等元素相对顺序）); C05-2=Y (冒泡排序稳定且自适应（标志位可提前返回）); C05-3=Y (选择排序任何情况下都是 O(n^2)); C05-4=Y (部分有序数据下插入/冒泡类自适应排序通常优于选择排序)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['C05-1', 'C05-2', 'C05-3', 'C05-4'] missing=[] comment=回答完整覆盖了选择排序非稳定性、冒泡排序稳定性与自适应优化、选择排序时间复杂度及部分有序数据下效率对比等所有要点。
+CITATIONS: 1:data_structures_hello_algo.pdf p214-215 chunk254 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p219-220 chunk259 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p238-239 chunk282 point_keyword_overlap pdf_text_confirmed; 3:data_structures_hello_algo.pdf p238-238 chunk281 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+B C06 [概念比较] 可回答 | status=completed | hit@5=False | sources=2
+POINTS: C06-1=N (两者平均时间复杂度都是 O(n log n)); C06-2=Y (归并排序需 O(n) 辅助数组、非原地；快排为原地); C06-3=N (归并排序稳定；快排非稳定); C06-4=Y (归并排序排序链表时空间可优化到 O(1))
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['C06-2', 'C06-3', 'C06-4'] missing=['C06-1'] comment=未提及两者平均时间复杂度均为O(n log n)，且未明确指出快排为原地排序。
+CITATIONS: 3:data_structures_hello_algo.pdf p238-239 chunk282 no_annotated_support pdf_text_confirmed; 1:data_structures_hello_algo.pdf p222-222 chunk262 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+B C07 [概念比较] 可回答 | status=completed | hit@5=True | sources=3
+POINTS: C07-1=Y (查找：无序数组 O(n)，二叉搜索树 O(log n)); C07-2=Y (插入：数组 O(1)，二叉搜索树 O(log n)); C07-3=Y (删除：数组 O(n)，二叉搜索树 O(log n)); C07-4=Y (二叉搜索树退化为链表时操作劣化到 O(n))
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['C07-1', 'C07-2', 'C07-3', 'C07-4'] missing=[] comment=回答完整覆盖了查找、插入、删除的时间复杂度对比以及二叉搜索树退化的特殊情况，要点全部命中。
+CITATIONS: 1:data_structures_hello_algo.pdf p150-151 chunk185 gold_annotated_page pdf_text_confirmed; 4:data_structures_hello_algo.pdf p208-208 chunk249 point_keyword_overlap pdf_text_confirmed; 5:data_structures_hello_algo.pdf p143-144 chunk178 no_annotated_support pdf_text_confirmed
+====================================================================================================
+B C08 [概念比较] 可回答 | status=completed | hit@5=True | sources=5
+POINTS: C08-1=Y (链式地址把冲突元素放到同一个桶的链表中); C08-2=Y (开放寻址不引入额外结构，通过多次探测（线性/平方/多次哈希）); C08-3=Y (开放寻址不能直接删除，需要懒删除 TOMBSTONE 标记); C08-4=Y (链表很长时可转 AVL 树或红黑树把查询优化到 O(log n))
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['C08-1', 'C08-2', 'C08-3', 'C08-4'] missing=[] comment=回答完整覆盖了所有参考要点，准确描述了链式地址和开放寻址处理冲突的机制及优化、删除策略。
+CITATIONS: 3:data_structures_hello_algo.pdf p116-117 chunk143 gold_annotated_page pdf_text_confirmed; 1:data_structures_hello_algo.pdf p119-119 chunk147 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p123-123 chunk154 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p122-123 chunk153 point_keyword_overlap pdf_text_confirmed; 5:data_structures_hello_algo.pdf p129-130 chunk164 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+B C09 [概念比较] 可回答 | status=completed | hit@5=True | sources=4
+POINTS: C09-1=Y (邻接矩阵边操作 O(1)，但空间 O(n^2)); C09-2=Y (邻接表只存实际存在的边，空间 O(n+m) 更省); C09-3=Y (邻接表查边需遍历链表，时间效率不如矩阵); C09-4=Y (矩阵是以空间换时间，邻接表是以时间换空间)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['C09-1', 'C09-2', 'C09-3', 'C09-4'] missing=[] comment=回答全面覆盖了所有参考要点，准确阐述了两种结构在时空效率上的取舍及核心原则。
+CITATIONS: 2:data_structures_hello_algo.pdf p186-187 chunk225 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p192-193 chunk231 no_annotated_support pdf_text_confirmed; 1:data_structures_hello_algo.pdf p180-181 chunk217 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p181-182 chunk218 no_annotated_support pdf_text_confirmed
+====================================================================================================
+B C10 [概念比较] 可回答 | status=completed | hit@5=True | sources=5
+POINTS: C10-1=Y (贪心每个决策阶段取局部最优，期望得到全局最优); C10-2=Y (贪心适用条件：贪心选择性质与最优子结构); C10-3=Y (动态规划要求重叠子问题、最优子结构、无后效性); C10-4=N (贪心对某些硬币组合不保证最优，DP 通过状态转移构建解)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['C10-1', 'C10-2', 'C10-3'] missing=['C10-4'] comment=覆盖了贪心和DP的解题思路及适用条件，但未提及贪心对硬币组合不保证最优的具体例子。
+CITATIONS: 5:data_structures_hello_algo.pdf p320-322 chunk374 no_annotated_support pdf_text_confirmed; 2:data_structures_hello_algo.pdf p324-324 chunk378 no_annotated_support pdf_text_confirmed; 4:data_structures_hello_algo.pdf p291-291 chunk341 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p323-324 chunk377 no_annotated_support pdf_text_confirmed; 1:data_structures_hello_algo.pdf p323-323 chunk376 no_annotated_support pdf_text_confirmed
+====================================================================================================
+B X01 [跨章节/跨文档] 可回答 | status=completed | hit@5=False | sources=3
+POINTS: X01-1=Y (线性对数阶 O(n log n) 属于常见时间复杂度之一); X01-2=Y (快速排序、归并排序、堆排序是 O(n log n)); X01-3=Y (它们应用了分治策略，比选择/冒泡/插入更快); X01-4=N (基于比较的排序理论最优 O(n log n))
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['X01-2'] missing=['X01-1', 'X01-3', 'X01-4'] comment=覆盖了具体算法及分治策略，但未提及属于常见复杂度、比基础排序快以及比较排序的理论最优下界。
+CITATIONS: 1:data_structures_hello_algo.pdf p43-44 chunk52 point_keyword_overlap pdf_text_confirmed; 3:data_structures_hello_algo.pdf p218-219 chunk258 no_annotated_support pdf_text_confirmed; 2:data_structures_hello_algo.pdf p42-43 chunk51 no_annotated_support pdf_text_confirmed
+====================================================================================================
+B X02 [跨章节/跨文档] 可回答 | status=completed | hit@5=True | sources=3
+POINTS: X02-1=Y (需掌握冒泡排序、插入排序、快速排序); X02-2=Y (归并排序属于拓展阅读，不列入本次必考范围); X02-3=N (资料声明是项目演示资料，不是任课教师发布的真实考试范围); X02-4=Y (教材中归并排序包括划分和合并两个阶段，体现分治)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['X02-1', 'X02-2', 'X02-4'] missing=['X02-3'] comment=回答覆盖了需掌握算法、归并排序非必考及分治原理，但未提及资料仅为项目演示而非真实考试范围。
+CITATIONS: 1:数据结构期末复习范围_演示用.pdf p3-3 chunk433 gold_annotated_page pdf_text_confirmed; 5:data_structures_hello_algo.pdf p238-239 chunk282 gold_annotated_page pdf_text_confirmed; 4:data_structures_hello_algo.pdf p238-238 chunk281 no_annotated_support pdf_text_confirmed
+====================================================================================================
+B X03 [跨章节/跨文档] 可回答 | status=completed | hit@5=True | sources=4
+POINTS: X03-1=Y (中序遍历顺序为左子树→根→右子树); X03-2=Y (二叉搜索树满足左子节点 < 根 < 右子节点); X03-3=Y (中序遍历序列是升序的); X03-4=Y (获取有序数据仅需 O(n)，无须额外排序)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['X03-1', 'X03-2', 'X03-3', 'X03-4'] missing=[] comment=学生回答完整覆盖了所有参考要点，包括遍历顺序、BST性质、升序结论及时间复杂度。
+CITATIONS: 5:data_structures_hello_algo.pdf p149-150 chunk184 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p137-138 chunk171 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p143-144 chunk178 no_annotated_support pdf_text_confirmed; 1:data_structures_hello_algo.pdf p150-151 chunk185 gold_annotated_page pdf_text_confirmed
+====================================================================================================
+B X04 [跨章节/跨文档] 可回答 | status=completed | hit@5=True | sources=5
+POINTS: X04-1=Y (递归体现把问题分解为更小子问题的思维范式); X04-2=N (分治包含分（划分阶段）与治（合并阶段）); X04-3=Y (搜索、排序、回溯、分治、动态规划等应用了该思维); X04-4=Y (递归调用使用栈帧空间，与栈的先入后出机制相关)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['X04-1', 'X04-2', 'X04-3', 'X04-4'] missing=[] comment=回答准确覆盖了递归与分治的思维联系、具体阶段（划分与合并）、相关算法策略以及调用栈和栈帧的使用机制。
+CITATIONS: 1:data_structures_hello_algo.pdf p32-33 chunk40 gold_annotated_page pdf_text_confirmed; 5:data_structures_hello_algo.pdf p31-32 chunk39 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p255-256 chunk299 point_keyword_overlap pdf_text_confirmed; 3:data_structures_hello_algo.pdf p244-245 chunk288 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p242-243 chunk286 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+B X05 [跨章节/跨文档] 可回答 | status=completed | hit@5=False | sources=4
+POINTS: X05-1=Y (数组连续内存、索引即偏移量，O(1) 访问); X05-2=Y (二分查找依赖有序数组（基于数组实现的数据结构）); X05-3=Y (堆是完全二叉树，适合用数组存储); X05-4=Y (堆用索引映射父子节点：2i+1、2i+2、(i-1)/2)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['X05-1', 'X05-3'] missing=['X05-2', 'X05-4'] comment=覆盖了O(1)访问和完全二叉树适合数组，但缺失二分查找依赖“有序”数组的前提，且未给出堆父子节点的具体索引映射公式。
+CITATIONS: 5:data_structures_hello_algo.pdf p197-198 chunk236 point_keyword_overlap pdf_text_confirmed; 2:data_structures_hello_algo.pdf p75-76 chunk92 point_keyword_overlap pdf_text_confirmed; 1:data_structures_hello_algo.pdf p176-177 chunk213 point_keyword_overlap pdf_text_confirmed; 3:data_structures_hello_algo.pdf p143-144 chunk178 no_annotated_support pdf_text_confirmed
+====================================================================================================
+B X06 [跨章节/跨文档] 可回答 | status=completed | hit@5=True | sources=4
+POINTS: X06-1=Y (暴力枚举两层循环 O(n^2)); X06-2=Y (用辅助哈希表查 target - nums[i]，单层循环 O(n)); X06-3=Y (代价是额外 O(n) 空间（以空间换时间）); X06-4=Y (哈希表查询 O(1) 是效率来源)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['X06-1', 'X06-2', 'X06-3', 'X06-4'] missing=[] comment=回答完整覆盖了所有参考要点，准确解释了哈希表降低时间复杂度的原理及空间代价。
+CITATIONS: 3:data_structures_hello_algo.pdf p204-205 chunk245 point_keyword_overlap pdf_text_confirmed; 2:data_structures_hello_algo.pdf p205-206 chunk246 gold_annotated_page pdf_text_confirmed; 1:data_structures_hello_algo.pdf p128-129 chunk163 point_keyword_overlap pdf_text_confirmed; 4:data_structures_hello_algo.pdf p123-124 chunk155 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+B X07 [跨章节/跨文档] 可回答 | status=completed | hit@5=False | sources=5
+POINTS: X07-1=Y (入堆/出堆 O(log n)，peek O(1)); X07-2=Y (建堆操作可优化至 O(n)); X07-3=N (堆排序 O(n log n)：提取最大元素循环 n-1 轮); X07-4=Y (堆排序原地 O(1) 空间且非稳定)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['X07-1', 'X07-2', 'X07-3'] missing=['X07-4'] comment=覆盖了入出堆、建堆及堆排序时间复杂度，但未提及堆排序的原地O(1)空间特性及非稳定性。
+CITATIONS: 4:data_structures_hello_algo.pdf p167-168 chunk205 point_keyword_overlap pdf_text_confirmed; 1:data_structures_hello_algo.pdf p176-177 chunk213 point_keyword_overlap pdf_text_confirmed; 3:data_structures_hello_algo.pdf p170-171 chunk208 point_keyword_overlap pdf_text_confirmed; 5:data_structures_hello_algo.pdf p172-173 chunk210 no_annotated_support pdf_text_confirmed; 2:data_structures_hello_algo.pdf p170-170 chunk207 no_annotated_support pdf_text_confirmed
+====================================================================================================
+B X08 [跨章节/跨文档] 可回答 | status=completed | hit@5=True | sources=3
+POINTS: X08-1=Y (稳定性指相等元素相对位置不变); X08-2=Y (多级排序（按对象属性排序）需要稳定，否则破坏已有有序性); X08-3=Y (基数排序逐位执行计数排序); X08-4=Y (计数排序稳定则基数排序稳定，否则结果不正确)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['X08-1', 'X08-2', 'X08-4'] missing=['X08-3'] comment=回答覆盖了稳定性定义、多级排序需求及计数排序稳定性对基数排序的影响，但未提及基数排序是逐位执行计数排序的。
+CITATIONS: 5:data_structures_hello_algo.pdf p209-211 chunk251 no_annotated_support pdf_text_confirmed; 4:data_structures_hello_algo.pdf p239-240 chunk283 gold_annotated_page pdf_text_confirmed; 1:data_structures_hello_algo.pdf p238-238 chunk281 gold_annotated_page pdf_text_confirmed
+====================================================================================================
+B X09 [跨章节/跨文档] 可回答 | status=completed | hit@5=True | sources=4
+POINTS: X09-1=Y (dp[i,c] = max(不选物品 i, 选物品 i + val[i-1])); X09-2=Y (状态定义为前 i 个物品、容量 c；不选时容量不变，选时减少 wgt[i-1]); X09-3=Y (边界：无物品或容量为 0 时最大价值为 0); X09-4=Y (对应重叠子问题、最优子结构、无后效性三大特性)
+SECOND_MODEL(qwen3.7-plus): partially_correct covered=['X09-1', 'X09-2', 'X09-3'] missing=['X09-4'] comment=学生覆盖了状态定义、转移方程和边界条件，但未提及重叠子问题和无后效性，未完全覆盖要点4。
+CITATIONS: 2:data_structures_hello_algo.pdf p299-300 chunk350 gold_annotated_page pdf_text_confirmed; 1:data_structures_hello_algo.pdf p300-300 chunk351 gold_annotated_page pdf_text_confirmed; 5:data_structures_hello_algo.pdf p302-304 chunk355 no_annotated_support pdf_text_confirmed; 3:data_structures_hello_algo.pdf p319-319 chunk372 point_keyword_overlap pdf_text_confirmed
+====================================================================================================
+B X10 [跨章节/跨文档] 可回答 | status=completed | hit@5=True | sources=3
+POINTS: X10-1=Y (演示文档：归并排序属于拓展阅读，不列入必考范围); X10-2=Y (教材：归并排序空间 O(n)、非原地，需辅助数组); X10-3=Y (教材：归并排序是稳定排序，合并时相等元素次序不变); X10-4=Y (演示文档明确不是任课教师发布的真实考试范围)
+SECOND_MODEL(qwen3.7-plus): fully_correct covered=['X10-1', 'X10-2', 'X10-3', 'X10-4'] missing=[] comment=回答完整覆盖了所有参考要点，包括演示文档的定位、非真实考试范围说明，以及教材中的空间复杂度和稳定性。
+CITATIONS: 1:数据结构期末复习范围_演示用.pdf p3-3 chunk433 gold_annotated_page pdf_text_confirmed; 2:data_structures_hello_algo.pdf p226-226 chunk267 gold_annotated_page pdf_text_confirmed; 3:data_structures_hello_algo.pdf p226-227 chunk268 gold_annotated_page pdf_text_confirmed
+====================================================================================================
+B N01 [资料中无答案] 无答案 | status=insufficient_evidence | hit@5=None | sources=0
+CITATIONS: none
+====================================================================================================
+B N02 [资料中无答案] 无答案 | status=insufficient_evidence | hit@5=None | sources=0
+CITATIONS: none
+====================================================================================================
+B N03 [资料中无答案] 无答案 | status=insufficient_evidence | hit@5=None | sources=0
+CITATIONS: none
+====================================================================================================
+B N04 [资料中无答案] 无答案 | status=insufficient_evidence | hit@5=None | sources=0
+CITATIONS: none
+====================================================================================================
+B N05 [资料中无答案] 无答案 | status=insufficient_evidence | hit@5=None | sources=0
+CITATIONS: none
+====================================================================================================
+B N06 [资料中无答案] 无答案 | status=insufficient_evidence | hit@5=None | sources=0
+CITATIONS: none
+====================================================================================================
+B N07 [资料中无答案] 无答案 | status=insufficient_evidence | hit@5=None | sources=0
+CITATIONS: none
+====================================================================================================
+B N08 [资料中无答案] 无答案 | status=insufficient_evidence | hit@5=None | sources=0
+CITATIONS: none
+====================================================================================================
+B N09 [资料中无答案] 无答案 | status=insufficient_evidence | hit@5=None | sources=0
+CITATIONS: none
+====================================================================================================
+B N10 [资料中无答案] 无答案 | status=insufficient_evidence | hit@5=None | sources=0
+CITATIONS: none

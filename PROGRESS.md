@@ -560,3 +560,29 @@ HTTP E2E 重跑在展示账号 `gate2_demo` 产生的 7 条测试对话已由 `t
 2 道无答案题按设计**无可见正文 delta（TTFT 为 null）**，两臂均 `insufficient_evidence` + 固定拒答文案 + `sources=[]`，正确拒答 2/2；24 次运行 `http_status=200`、无 error、无 marker 闪现、无失效引用/编造引用、无错误拒答/无答案误答（错误标签 12/12 `clean`）。质量：参考要点关键词覆盖逐题均值 **0.925 → 0.925**、微平均 **0.9211 → 0.9211**（same `any_of` 自动指标，非正确率）；第二模型要点评审 A = 6 fully / 4 partially，B = **7 fully / 3 partially**，无 incorrect（`logs/gate6_ttft_judge_results.json`；同供应商非独立第三方）。C05、X10 在 B 更好，X03 在 B 从 fully 降为 partially，属小样本逐题波动，未见系统性退化。
 
 **判定**：预注册 4 项质量检查全 true、两项降幅远超门槛 → **达标**（`logs/gate6_ttft_comparison.json`、`logs/gate6_ttft_report.md`）。但按指令**仅提交证据复审**：未改 `.env`、未做完整 50 题确认、未进入批次 B、未长期启用该开关。运行态已恢复默认 thinking-on，`logs/gate6_ttft_postrun_guard.json` 验证无进程开关时实验头被忽略（仍返回 `reasoning_tokens=388`）。边界：12 题小样本、n=10 时 p95 等于最大值，应看全分布；第二模型同供应商；关键词覆盖非正确率；不把本次 12 题当整体质量重评；上一轮 13.36s / 4.75s 的波动正是必须看分布的原因。回归：pytest 158 passed + 353 subtests；密钥扫描 302 文件 0 命中、`env_in_diff=false`。
+
+## 11.11 第 6 关 TTFT 完整 50 题确认（2026-12-28，负结果：未达标，保持 thinking-on）
+
+**前置提交**：`bea8997`（docker-compose 仅回环 `127.0.0.1:5432:5432`）；`5ebab94`（README 迁移示例改为期望 `0003_message_sources_anchor`）；`1cd13ca`（确认预注册 + runner；预注册在**开始任何有效 /chat/stream 请求前**按复审要求把关键词覆盖下降门槛从 0.05 收紧到 0.02，`amendment` 字段记录 2026-12-28T09:16:00+08:00 与说明）。8:25 仅有 healthz 的旧 uvicorn/vite 日志保留并另存为 `logs/gate6_ttft_confirm_failed_attempt_0825_*.log`，不计入结果。
+
+**方案与校验**：原 `eval/gate5_question_set.json` 50 题（40 可回答 + 10 无答案）+ `eval/gate5_heldout_set.json` 10 道无答案题；A=thinking-on（不发实验头），B=同模型同配置仅 `enable_thinking=false`；奇数题 A→B、偶数题 B→A；每题每臂独立 `POST /conversations` 新会话（120 个会话 ID 全不同）。后端与 runner 进程均带 `GATE6_TTFT_EXPERIMENT=1`，真实 `/chat/stream`，冻结检查通过（grounded-v3 / TopK5 / chunk 800/120 / text-embedding-v4 1024 / qwen3.8-flash / 语料未变），smoke 生效（A reasoning_tokens=151，B 无该字段）。不记录/不展示思维链，仅记 `reasoning_tokens` 计数。100 主记录 + 20 held-out 全部完成，无传输错误、无 5xx、无 marker 闪现。
+
+**延迟（主口径 40 道可回答题，单位 ms）**：
+
+| 指标 | A thinking-on | B thinking-off | 变化 |
+| --- | --- | --- | --- |
+| TTFT 中位数 / 均值 / p95 | 20079.34 / 22119.83 / 46424.69 | 10246.33 / 10097.38 / 14711.37 | **-49.0%** |
+| 服务端 metrics TTFT 中位数 | 15139.90 | 4986.97 | - |
+| 总耗时中位数（40 可回答） | 23121.42 | 13449.93 | **-41.8%** |
+| 总耗时中位数（50 全量） | 22172.97 | 13345.05 | **-39.8%** |
+| 总耗时 p95（40 可回答） | 52570.28 | 19756.30 | - |
+
+tokens（50 题×2 臂）：A reasoning_tokens 字段 50/50（中位 600.5、均值 900.7），B 0/50；completion_tokens 中位 A=913 / B=316.5。
+
+**质量（原 Gate5 口径）**：Hit@5 与页码级 Hit@5 两臂均 35/40=0.875（与基线一致）；关键词覆盖 macro A=0.8979 / B=0.9146（下降 -0.0167，即 B 略高，满足 ≤0.02）、micro A=0.902 / B=0.915；50 题内 10 道无答案两臂均 10/10 正确拒答；无 incorrect、无错误拒答、无无答案误答（50 题内）、无无效引用（角标无 source=0、后端剔除无效编号=0）、引用原文可定位性两臂全部 `pdf_text_confirmed`（A 148 / B 141 条）。第二模型要点评审（qwen3.7-plus，同供应商非独立第三方）：**A=27 fully / 13 partially，B=23 fully / 17 partially，incorrect 两臂均 0**；逐题变化 8 题（B12/B19/C01/C04/C10/X08 fully→partially，B16/X10 partially→fully）。held-out 10 题单独报告：**A=9/10（H07 输出 completed + 1 条引用，回答文字称资料未给出该数值，按预注册口径计为无答案误答；Gate5 基线 10/10），B=10/10**。
+
+**判定**：预注册门槛中 TTFT 降幅、总耗时降幅、关键词覆盖、无 incorrect、无禁止错误标签、50 题无答案拒答、引用可定位性均通过；但两项未通过——①第二模型 fully_correct 由 27 降至 23（预注册要求不减少）；②held-out 两臂 10/10 未达成（A=9/10）。按 `action_if_fail`：**未达标，保持/回退 thinking-on，如实保留负结果，不启用该开关**。
+
+**回退与守门**：确认结束后已终止实验后端，重启为不带 `GATE6_TTFT_EXPERIMENT` 的普通后端（PID 30252），`tests/gate6_ttft_confirm_postrun_guard.py` 发送 `X-Gate6-Thinking: off` 探针，返回 `reasoning_tokens=195` → 实验头被忽略、thinking 仍开启（`logs/gate6_ttft_confirm_postrun_guard.json`）。未改 `.env`、未把实验头转正式配置、未进入批次 B。
+
+**证据**：`eval/gate6_ttft_confirm_preregistration.json`、`tests/gate6_ttft_confirm_run.py`、`tests/gate6_ttft_confirm_score.py`、`tests/gate6_ttft_confirm_postrun_guard.py`、`logs/gate6_ttft_confirm_raw_results.json`、`logs/gate6_ttft_confirm_judge_results.json`、`logs/gate6_ttft_confirm_pdf_check.json`、`logs/gate6_ttft_confirm_comparison.json`、`logs/gate6_ttft_confirm_report.md`、`logs/gate6_ttft_confirm_review_worksheet.txt`、运行日志与 `logs/gate6_ttft_confirm_secret_scan.log`（322 个文本文件 0 命中、`env_in_diff=false`，`.env` 未进入 diff/暂存/未跟踪清单）。

@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-28T09:51:31+08:00",
+  "server_started_without_GATE6_TTFT_EXPERIMENT": true,
+  "guard_process_env_has_experiment_switch": false,
+  "header_sent": "X-Gate6-Thinking: off",
+  "message_id": 944,
+  "status": "insufficient_evidence",
+  "reasoning_tokens": 195,
+  "reasoning_tokens_field_present": true,
+  "header_ignored_thinking_still_on": true,
+  "conclusion": "运行态已恢复默认 thinking-on；实验头在无进程开关时被忽略，未改 .env",
+  "not_part_of_50_questions": true,
+  "api_key_or_password_in_evidence": false
+}
