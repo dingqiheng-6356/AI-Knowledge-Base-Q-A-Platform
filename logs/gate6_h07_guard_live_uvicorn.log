@@ -7,3 +7,4 @@ INFO:     127.0.0.1:52249 - "POST /auth/login HTTP/1.1" 200 OK
 INFO:     127.0.0.1:52249 - "GET /courses HTTP/1.1" 200 OK
 INFO:     127.0.0.1:52249 - "POST /conversations HTTP/1.1" 200 OK
 INFO:     127.0.0.1:52249 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61926 - "GET /healthz HTTP/1.1" 200 OK
