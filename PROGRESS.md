@@ -662,3 +662,21 @@ tokens（50 题×2 臂）：A reasoning_tokens 字段 50/50（中位 600.5、均
 **回放**：`tests/gate6_h07_refusal_replay.py` 重跑 181 条 completed 历史记录：**命中 1 条（仅 Gate6 确认 A/H07，预期），可回答题误伤 0，`clean=true`**。
 
 **真实守门探针**（仅探针期间在工作区临时接入守门，不提交；探针后立即还原并重启撤下状态后端）：普通后端（无 `GATE6_TTFT_EXPERIMENT`）真实 `/chat/stream`、批次外无答案题、每题新会话。第 1 次 `logs/gate6_h07_guard_live_probe_round4_attempt1.json` 模型在 4 题中输出了含算法原理/复杂度结论的 partial answer（非纯缺料），保守守门正确保持 `completed`，无命中；第 2 次 `logs/gate6_h07_guard_live_probe.json` 中 PROBE-01 模型输出纯缺料答案（“本次提供的片段没有给出……数值。片段只涉及……时间复杂度/缓存/优化/哨兵划分/评估方法/比较”），守门转为 `status=insufficient_evidence`、`reason=absence_claim_without_answer`、固定拒答文案、`sources=[]`、`marker_in_deltas=false`、`guard_path_proven=true`，`thinking_chain_in_evidence=false`。探针后 `git checkout -- backend/app/rag/chat.py` 还原撤下状态并重启普通后端（`/healthz` 200、Vite 200）；未改 prompt/检索/TopK/chunk/embedding/模型/资料/.env，未重跑 50 题批次。
+
+## 11.17 H07 闭环：守门按第四轮复审通过结论接回（2026-12-29）
+
+**复审结论**：第四轮 `4fb6c18` 白名单实现通过，可原样接回；但“实现通过”不等于“已接回验收”，运行态需在接回并重跑证据后闭环。
+
+**最小接回**（`dbcf9c3`）：仅改 `backend/app/rag/chat.py`（+17 行）：恢复 `from app.rag.refusal import ABSENCE_ONLY_REASON, is_absence_only_answer`，在 `INSUFFICIENT_MARKER` 分支之后、`resolve_citations` 之前接入守门调用，命中时写 `status=insufficient_evidence`、`answer=FIXED_INSUFFICIENT`、`reason=absence_claim_without_answer`、`sources=[]`。未改判定逻辑（`refusal.py`）、prompt、检索、模型、TopK、chunk、embedding、资料或 `.env`。
+
+**测试与回放（接回后重跑）**：
+- H07 专项：`28 passed, 61 subtests passed`，原两个 `skipUnless(守门已接入)` 的正向流程测试实际执行并通过，**无 skip**。
+- 全量 `pytest -q`：**186 passed, 414 subtests passed**（原 184 passed + 2 skipped），无 skip。
+- 181 条历史 completed 回放：`total_hits=1`（仅 Gate6 确认 A/H07）、`false_positives=0`、`clean=true`；各来源 81/40/40/20 条全部零误伤。
+
+**真实守门探针**（普通后端、无 `GATE6_TTFT_EXPERIMENT`、真实 `/chat/stream`、批次外无答案题、每题新会话）：
+- 第 1 次（`logs/gate6_h07_guard_live_probe_reattached_attempt1.json`）：未命中；PROBE-02 走 `model_insufficient_evidence_marker`，其余带实质内容或新措辞（如“本次给定片段”“这一具体数值”，不在保守白名单内）保持 `completed`。按保守原则不做放宽。
+- 第 2 次（`logs/gate6_h07_guard_live_probe.json`）：PROBE-05 命中守门，`status=insufficient_evidence`、`reason=absence_claim_without_answer`、`answer=当前课程资料不足以回答这个问题`、`sources=[]`、`marker_in_deltas=false`、`guard_path_proven=true`、`thinking_chain_in_evidence=false`；其余 4 题保持 `completed`。
+- 接回后后端日志 `logs/gate6_h07_guard_reattached_uvicorn.log`；服务为普通后端（未带 `GATE6_TTFT_EXPERIMENT`），`/healthz` 200 `{"status":"ok","gate":2}`，Vite 200，PostgreSQL 5432 正常。
+
+**状态**：H07 运行态缺陷闭环（守门已接回并验证），证据见上；Gate6 TTFT 负结果不变：保持 thinking-on、不启用 thinking-off、不改 `.env`、不进入批次 B、未重跑 50 题。

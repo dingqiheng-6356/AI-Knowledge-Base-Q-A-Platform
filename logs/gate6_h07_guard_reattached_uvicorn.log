@@ -1,0 +1,30 @@
+INFO:     Started server process [41564]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50767 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50768 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58519 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58519 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58519 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58519 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58519 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58519 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58519 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58519 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58519 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58519 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58519 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58519 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54162 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54162 - "GET /courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54162 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54162 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54162 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54162 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54162 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54162 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54162 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54162 - "POST /chat/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54162 - "POST /conversations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54162 - "POST /chat/stream HTTP/1.1" 200 OK
