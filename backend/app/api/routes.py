@@ -58,23 +58,25 @@ def healthz():
     return {"status": "ok", "gate": 2}
 
 
-@router.post("/auth/login")
-def login(body: LoginRequest):
+def _verify_student_password(username: str, password: str):
+    """Return the active student row when the password matches, else None."""
     from argon2 import PasswordHasher
     from argon2.exceptions import VerifyMismatchError, VerificationError
     with get_engine().connect() as conn:
         row = conn.execute(text("""
             SELECT id, username, display_name, password_hash, is_active
               FROM students WHERE username=:u
-        """), {"u": body.username}).mappings().first()
+        """), {"u": username}).mappings().first()
     if row is None or not row["is_active"]:
-        raise ApiError(401, "UNAUTHENTICATED", "invalid credentials")
+        return None
     try:
-        ok = PasswordHasher().verify(row["password_hash"], body.password)
+        ok = PasswordHasher().verify(row["password_hash"], password)
     except (VerifyMismatchError, VerificationError, ValueError):
         ok = False
-    if not ok:
-        raise ApiError(401, "UNAUTHENTICATED", "invalid credentials")
+    return row if ok else None
+
+
+def _session_response(row) -> JSONResponse:
     cfg = auth_config()
     token = issue_token(row["id"], row["username"])
     response = JSONResponse({"ok": True, "username": row["username"],
@@ -83,6 +85,34 @@ def login(body: LoginRequest):
                         secure=cfg["secure"], samesite="lax",
                         max_age=cfg["ttl"], path="/")
     return response
+
+
+@router.post("/auth/login")
+def login(body: LoginRequest):
+    row = _verify_student_password(body.username, body.password)
+    if row is None:
+        raise ApiError(401, "UNAUTHENTICATED", "invalid credentials")
+    return _session_response(row)
+
+
+@router.post("/auth/demo-login")
+def demo_login():
+    """Enter the showcase student without showing an account/password UI.
+
+    Credentials stay on the server: the demo password comes from the local
+    .env (DEMO_STUDENT_PASSWORD), never from the browser or the response. The
+    issued session is the same signed HttpOnly cookie as /auth/login, so all
+    resource endpoints keep requiring a verified token.
+    """
+    auth_config()  # ensures .env is loaded before reading demo variables
+    username = os.environ.get("DEMO_STUDENT_USERNAME", "gate2_demo").strip() or "gate2_demo"
+    password = os.environ.get("DEMO_STUDENT_PASSWORD", "")
+    if not password:
+        raise ApiError(503, "DEMO_LOGIN_UNAVAILABLE", "demo session is not configured")
+    row = _verify_student_password(username, password)
+    if row is None:
+        raise ApiError(503, "DEMO_LOGIN_UNAVAILABLE", "demo session is not configured")
+    return _session_response(row)
 
 
 @router.post("/auth/logout")

@@ -680,3 +680,23 @@ tokens（50 题×2 臂）：A reasoning_tokens 字段 50/50（中位 600.5、均
 - 接回后后端日志 `logs/gate6_h07_guard_reattached_uvicorn.log`；服务为普通后端（未带 `GATE6_TTFT_EXPERIMENT`），`/healthz` 200 `{"status":"ok","gate":2}`，Vite 200，PostgreSQL 5432 正常。
 
 **状态**：H07 运行态缺陷闭环（守门已接回并验证），证据见上；Gate6 TTFT 负结果不变：保持 thinking-on、不启用 thinking-off、不改 `.env`、不进入批次 B、未重跑 50 题。
+
+## 12. 学生端移除账号密码登录界面（2026-12-29）
+
+**需求**：学生端不要账号密码登录界面；打开即直接进入（演示账号自动建立会话），顶栏移除“登出”按钮。不改变后端对未认证请求的 401 合同、不把演示密码下发到浏览器、不改 `.env`、不改 Gate6 任何结论与参数。
+
+**后端**（`backend/app/api/routes.py`）：
+- 新增 `POST /auth/demo-login`（无请求体）：服务端读取本机 `.env` 的 `DEMO_STUDENT_USERNAME`（默认 `gate2_demo`）与 `DEMO_STUDENT_PASSWORD`，校验 Argon2id 哈希后签发与 `/auth/login` 完全相同的 JWT + HttpOnly Cookie；凭据不出服务端、不写日志。未配置或校验失败返回 `503 DEMO_LOGIN_UNAVAILABLE` 且不种 Cookie。
+- 保留 `POST /auth/login` 供脚本与历史 E2E 使用；`current_student` 鉴权、401 行为、`student_id` 只取自 token 的契约不变。抽公共 `_verify_student_password` / `_session_response`。
+
+**前端**（`web/src`）：
+- 删除 `LoginView.vue` 与 `/login` 表单路由（`/login` 重定向 `/courses`）。
+- `api.client.ts` 新增 `demoLogin()`（`/auth/demo-login`），401 处理器排除该路径避免递归；`session.load()` 在 `/auth/me` 401 时自动调用 `demoLogin()` 再读 `/auth/me`。
+- 路由守卫只等待 `session.load()`，不再跳登录；全局 401 处理器清会话后静默重建演示会话（不跳登录页）；`App.vue` 移除登出按钮与登出逻辑，未建立会话时显示提示条而非登录表单。
+
+**验证**：
+- `web` TypeScript 类型检查通过；`vite build` 通过（`LoginView` 不再进入构建产物）。
+- 无头 Chrome 实测 `http://127.0.0.1:5173/`：自动落到 `/courses`，页面无 `input[type=password]`、无 `.login-card`，顶栏显示 `gate2_demo`，课程列表正常渲染（截图 `logs/demo_autologin_ui.png`）。
+- 接口：未登录 `GET /courses` 仍 401；`POST /auth/demo-login` 200 并种 HttpOnly `session` Cookie；随后 `/auth/me` 200、`/courses` 200。普通后端（无 `GATE6_TTFT_EXPERIMENT`）运行于 8000，PID 见 `logs/demo_autologin_uvicorn.log`，`/healthz` 200。
+- 新增单测 `test_demo_login_unavailable_without_configured_password`（未配置密码时 503 且无 Set-Cookie）；全量 `pytest -q` **187 passed, 414 subtests passed**。
+- 文档同步更新 `README.md`、`ARCHITECTURE.md` §6.1/路由说明、`web/.env.example`。Gate6 TTFT 仍保持 thinking-on、不启用 thinking-off、不改 `.env`、不进入批次 B；H07 守门保持已接回闭环状态。

@@ -367,6 +367,7 @@ v3 只改 System 提示词条款与 `PROMPT_VERSION`；检索 SQL、Top K、租�
 
 - 本地学生账号由维护者 CLI 预置（Argon2id 哈希），**不做注册、不做 SSO**。
 - `POST /auth/login {username, password}` → 校验 `is_active`，签发 JWT 并写入 `HttpOnly; Secure(生产); SameSite=Lax` Cookie；`POST /auth/logout` 清除；`GET /auth/me` 返回当前学生基本信息。
+- `POST /auth/demo-login`（无请求体）→ 演示模式自动进入：后端读取本机 `.env` 的 `DEMO_STUDENT_USERNAME`（默认 `gate2_demo`）与 `DEMO_STUDENT_PASSWORD`，校验通过后签发与 `/auth/login` 相同的 JWT + HttpOnly Cookie；凭据不出服务端，未配置或校验失败返回 `503 DEMO_LOGIN_UNAVAILABLE` 且不种 Cookie。学生端不再显示账号密码界面，打开即调用该接口；`/auth/login` 保留供脚本与历史 E2E 使用。
 - `student_id` **只从已验证的 token 派生**，请求体中的任何学生标识一律忽略。未登录或 token 失效 → `401`。
 - **跨学生访问按不存在处理**：`conversations` / `chat_turns` / `messages` / `message_sources` / `feedback` 的所有查询都带 `student_id = :current` 过滤，命中不到返回 `404`，不返回 `403`，避免资源存在性泄露。
 
@@ -386,7 +387,7 @@ v3 只改 System 提示词条款与 `PROMPT_VERSION`；检索 SQL、Top K、租�
 
 | 接口 | 必要性 |
 | --- | --- |
-| `POST /auth/login`、`POST /auth/logout`、`GET /auth/me` | 启动提示词要求"先实现最小本地学生账号与登录" |
+| `POST /auth/login`、`POST /auth/demo-login`、`POST /auth/logout`、`GET /auth/me` | 启动提示词要求"先实现最小本地学生账号与登录"；`/auth/demo-login` 为后续"去掉账号密码登录界面"的演示入口 |
 | `GET /courses/{id}/documents` | S01 要求"页面展示课程名称和可用资料"、§4 状态表要求状态可见；只返回当前可用版本的文件名、版本、解析限制说明，不返回内部错误细节 |
 | `GET /healthz` | Compose 健康检查，非业务接口 |
 
@@ -435,11 +436,11 @@ v3 只改 System 提示词条款与 `PROMPT_VERSION`；检索 SQL、Top K、租�
 第 2 关二次复审 PASS 后新增 `web/`（Vue 3 + Vite + TypeScript），**只消费 §6 已冻结的 12 条接口**，不重写、不绕开 RAG 服务，不改数据库、迁移或提示词。
 
 - 同源代理：浏览器只访问 `VITE_API_BASE`（默认 `/api`）；Vite 开发代理把 `/api` 重写到 `VITE_PROXY_TARGET`（默认 `http://127.0.0.1:8000`），容器路径由 `web/nginx.conf` 的 `proxy_pass http://api:8000/` 去前缀。因此 HttpOnly/SameSite=Lax Cookie 始终同源，不发生跨域失败。
-- 路由：`/login`、`/courses`、`/chat/:courseId/:conversationId?`；`beforeEach` 用 `/auth/me` 判定会话；任一接口 401 触发 `setUnauthorizedHandler` 清会话并跳登录。
+- 路由：`/login`、`/courses`、`/chat/:courseId/:conversationId?`；`/login` 仅重定向到 `/courses`，不再渲染登录表单；`beforeEach` 调 `session.load()`（`/auth/me` 失败时自动 `POST /auth/demo-login` 再读 `/auth/me`）；任一接口 401 触发 `setUnauthorizedHandler` 清会话并静默重建演示会话，不跳登录页。
 - 页面职责：课程页读 `/courses` + `/courses/{id}/documents`（含 `parse_limitations`）；问答页左侧读 `/conversations`、点「新建对话」写 `POST /conversations`；消息由 `GET /conversations/{id}` 的 `turns` 装配（不重新检索）；提问走 `POST /chat`（同步等待，期间显示生成中）。
 - 引用渲染：`AnswerText.vue` 把回答正文里的 `[n]` 转成按钮，用 `sources[].id → source_id` 调 `GET /sources/{id}`；`SourcePanel.vue` 仅在 `pdf_available=true` 时给出 `/sources/{id}/file#page=<pdf_page>` 与内嵌预览，TXT 保留 snippet 但显示"无物理页码（TXT）"、不给 PDF 按钮。
-- 反馈与错误：`POST /feedback` 后重新拉历史接口读 `feedback_type`；404/409/422/502/503（及 400）映射中文提示，401 跳登录；失败把问题留在输入框并用**同一 `client_request_id`** 重试（对应 §2.3 的 failed/stale 接管分支），rid 与问题文本存在 sessionStorage，不存任何凭据。
-- 边界：无教师端、上传页、PPT/习题/统计/OCR/混合检索；密码只在登录表单内存中读取，不写日志/URL/前端配置。
+- 反馈与错误：`POST /feedback` 后重新拉历史接口读 `feedback_type`；404/409/422/502/503（及 400）映射中文提示，401 清理会话并静默重建演示会话；失败把问题留在输入框并用**同一 `client_request_id`** 重试（对应 §2.3 的 failed/stale 接管分支），rid 与问题文本存在 sessionStorage，不存任何凭据。
+- 边界：无教师端、上传页、PPT/习题/统计/OCR/混合检索；当前版本无账号密码登录界面，演示凭据只从后端 `.env` 读取，不写日志/URL/前端配置/响应。
 
 ### 6.6 第 3 关 UI 改版的前端渲染与布局约定（纯前端，接口不变）
 

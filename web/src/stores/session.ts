@@ -18,7 +18,14 @@ export const session = {
       try {
         state.user = await api.me()
       } catch {
-        state.user = null // 401 handler also routes to /login
+        // No login screen: open a demo-student session automatically once,
+        // then read the profile. Credentials never reach the browser.
+        try {
+          await api.demoLogin()
+          state.user = await api.me()
+        } catch {
+          state.user = null
+        }
       } finally {
         state.ready = true
         pending = null

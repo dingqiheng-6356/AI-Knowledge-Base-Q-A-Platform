@@ -1,10 +1,11 @@
-import { createRouter, createWebHistory, type RouteLocationNormalized } from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
 import { session } from './stores/session'
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
-    { path: '/login', name: 'login', component: () => import('./views/LoginView.vue') },
+    // No account/password screen: old /login links land on the course list.
+    { path: '/login', redirect: '/courses' },
     { path: '/courses', name: 'courses', component: () => import('./views/CoursesView.vue'), meta: { auth: true } },
     { path: '/chat/:courseId/:conversationId?', name: 'chat',
       component: () => import('./views/ChatView.vue'), meta: { auth: true } },
@@ -13,14 +14,10 @@ const router = createRouter({
   ],
 })
 
-router.beforeEach(async (to: RouteLocationNormalized) => {
+router.beforeEach(async () => {
+  // session.load() silently opens the demo-student session when no cookie is
+  // present, so every page is reachable without an account/password screen.
   await session.load()
-  if (to.meta.auth && !session.state.user) {
-    return { name: 'login', query: { redirect: to.fullPath } }
-  }
-  if (to.name === 'login' && session.state.user) {
-    return { name: 'courses' }
-  }
   return true
 })
 

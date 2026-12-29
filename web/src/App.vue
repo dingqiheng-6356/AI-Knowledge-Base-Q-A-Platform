@@ -1,26 +1,8 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
-import { api, describeError } from './api/client'
 import { session } from './stores/session'
-import { ref } from 'vue'
 
 const router = useRouter()
-const busy = ref(false)
-const error = ref('')
-
-async function logout(): Promise<void> {
-  busy.value = true
-  error.value = ''
-  try {
-    await api.logout()
-    session.clear()
-    await router.push({ name: 'login' })
-  } catch (err) {
-    error.value = describeError(err)
-  } finally {
-    busy.value = false
-  }
-}
 </script>
 
 <template>
@@ -35,14 +17,14 @@ async function logout(): Promise<void> {
         <router-link :to="{ name: 'courses' }">课程</router-link>
       </nav>
       <div class="topbar-right">
-        <template v-if="session.state.user">
-          <span class="user-chip">{{ session.state.user.display_name }}</span>
-          <button class="btn btn-ghost" :disabled="busy" @click="logout">登出</button>
-        </template>
-        <span v-else class="user-chip muted">未登录</span>
+        <span v-if="session.state.user" class="user-chip">{{ session.state.user.display_name }}</span>
+        <span v-else-if="!session.state.ready" class="user-chip muted">连接中…</span>
+        <span v-else class="user-chip muted">演示会话未建立</span>
       </div>
     </header>
-    <div v-if="error" class="global-error">{{ error }}</div>
+    <div v-if="session.state.ready && !session.state.user" class="global-error" role="alert">
+      无法建立演示会话，请确认后端服务已启动并已配置演示账号。
+    </div>
     <router-view />
   </div>
 </template>

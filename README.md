@@ -14,7 +14,7 @@ V1 的定位是「能把一节课的资料变成可核对的问答」，不是�
 
 | 入口 | 地址 |
 | --- | --- |
-| **学生端页面**（登录 → 课程 → 带引用问答） | **http://127.0.0.1:5173/** |
+| **学生端页面**（打开即自动进入演示会话 → 课程 → 带引用问答，无账号密码登录界面） | **http://127.0.0.1:5173/** |
 | FastAPI 接口文档（Swagger UI） | http://127.0.0.1:8000/docs |
 | 健康检查 | http://127.0.0.1:8000/healthz |
 
@@ -26,6 +26,8 @@ V1 的定位是「能把一节课的资料变成可核对的问答」，不是�
 | 跨学生隔离验证 | `gate2_other` | `<从本机 .env 读取>`（`DEMO_STUDENT_PASSWORD`） |
 | 独立 QA 账号（浏览器 E2E 专用） | `gate3_ui_qa` | `<从本机 .env 读取>`（`GATE3_QA_PASSWORD`） |
 
+> 学生端已取消账号密码登录界面：前端打开时自动调用 `POST /auth/demo-login`，由后端用本机 `.env` 的 `DEMO_STUDENT_USERNAME`（默认 `gate2_demo`）/ `DEMO_STUDENT_PASSWORD` 校验并签发同样的 HttpOnly 会话 Cookie；密码不下发到浏览器，其他接口的鉴权与 401 行为不变。顶栏无登出按钮。
+>
 > 交付文本**不包含任何可登录凭据**：账号名可公开，密码只保存在本机 `.env`（已被 `.gitignore` 排除），登录与 E2E 脚本均在运行时从 `.env` 读取，不写日志、不进证据文件。首次部署请用 `create-student` 自行设置密码（§4.5）；若账号密码曾随文本外发，应立即用 `create-student` 重置。生产环境还应置 `COOKIE_SECURE=true`。
 
 ---
@@ -48,9 +50,9 @@ V1 的定位是「能把一节课的资料变成可核对的问答」，不是�
 
 截图均为第 3 关 UI 改版后用真实浏览器（本机 Chrome + playwright-core）对运行中系统拍摄，位于 `logs/gate3_ui_screenshots/`，19 张截图哈希互不相同（证据见 `logs/gate3_ui_evidence.json`）。
 
-**登录与课程列表**
+**课程列表**（下方登录页截图为 Gate 3 历史证据；当前版本已取消账号密码登录界面，打开即自动进入演示会话）
 
-![登录页](logs/gate3_ui_screenshots/01_login.png)
+![登录页（历史）](logs/gate3_ui_screenshots/01_login.png)
 ![课程列表](logs/gate3_ui_screenshots/02_courses.png)
 
 **Markdown 回答与引用来源抽屉**
@@ -217,7 +219,7 @@ PYTHONPATH=backend python -m uvicorn app.api.main:app --host 127.0.0.1 --port 80
 cd web && npm run dev
 ```
 
-打开 `http://127.0.0.1:5173/`，用 4.4 创建的学生账号登录。`npm run build` 可产出静态构建；`VITE_API_BASE` 默认 `/api`，`VITE_PROXY_TARGET` 默认 `http://127.0.0.1:8000`。
+打开 `http://127.0.0.1:5173/`，前端会自动以 `.env` 中的演示学生（`gate2_demo`）建立会话，直接进入课程页，无需输入账号密码。`npm run build` 可产出静态构建；`VITE_API_BASE` 默认 `/api`，`VITE_PROXY_TARGET` 默认 `http://127.0.0.1:8000`。
 
 ---
 

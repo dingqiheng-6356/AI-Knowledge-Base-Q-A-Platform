@@ -179,6 +179,16 @@ class TestAppContract(unittest.TestCase):
         self.assertEqual(r.status_code, 401)
         self.assertNotIn("set-cookie", r.headers)
 
+    def test_demo_login_unavailable_without_configured_password(self):
+        # No account/password UI: the demo endpoint reads server-side .env
+        # credentials only; when absent it fails closed without a cookie.
+        with patch.dict(os.environ, {k: v for k, v in ENV.items()
+                                     if k != "DEMO_STUDENT_PASSWORD"}, clear=True):
+            r = self.client.post("/auth/demo-login")
+        self.assertEqual(r.status_code, 503)
+        self.assertEqual(r.json()["code"], "DEMO_LOGIN_UNAVAILABLE")
+        self.assertNotIn("set-cookie", r.headers)
+
 
 class TestRouteSet(unittest.TestCase):
     def test_only_frozen_routes_exist(self):

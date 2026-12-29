@@ -5,15 +5,14 @@ import { setUnauthorizedHandler } from './api/client'
 import { session } from './stores/session'
 import './styles.css'
 
-// Any 401 from any endpoint expires the local session and jumps to login.
+// Any 401 expires the local session; silently re-establish the demo session
+// instead of jumping to a login screen (there is no account/password page).
+let reloggingIn = false
 setUnauthorizedHandler(() => {
-  const current = router.currentRoute.value
   session.clear()
-  // /auth/me on the login page itself returns 401 by design; no redirect loop
-  // and no misleading "session expired" notice for a first-time visitor.
-  if (current.name !== 'login') {
-    void router.push({ name: 'login', query: { redirect: current.fullPath } })
-  }
+  if (reloggingIn) return
+  reloggingIn = true
+  void session.load(true).finally(() => { reloggingIn = false })
 })
 
 createApp(App).use(router).mount('#app')

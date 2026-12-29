@@ -77,7 +77,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     // /auth/me is an expected session probe: its 401 is handled by the router
     // guard, not by the global "any 401 expires the session" handler. This
     // avoids a fake "session expired" notice on a first-time /login visit.
-    if (response.status === 401 && path !== '/auth/me') onUnauthorized()
+    if (response.status === 401 && path !== '/auth/me' && path !== '/auth/demo-login') onUnauthorized()
     throw new ApiFailure(
       response.status,
       String(body.code || `HTTP_${response.status}`),
@@ -158,6 +158,10 @@ export const api = {
   // persisted, put in a URL or included in any evidence file.
   login: (username: string, password: string) =>
     post<{ ok: boolean; username: string; display_name: string }>('/auth/login', { username, password }),
+  // No account/password UI: the server signs in the local demo student using
+  // its own .env credentials and returns the same HttpOnly session cookie.
+  demoLogin: () =>
+    post<{ ok: boolean; username: string; display_name: string }>('/auth/demo-login'),
   logout: () => post<{ ok: boolean }>('/auth/logout'),
   me: () => request<Student>('/auth/me'),
   courses: () => request<{ courses: Course[] }>('/courses'),
