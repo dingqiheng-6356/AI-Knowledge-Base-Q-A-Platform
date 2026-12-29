@@ -70,6 +70,16 @@ ROUND2_PROBE05_ANSWER = (
     "并给出快速排序的基本定义和哨兵划分步骤 [2]；另外提到算法效率评估可以通过"
     "实际测试进行 [4]，但没有列出 1000 万条数据的具体秒数。"
 )
+# Live-generation variant observed after the second-review follow-up (round 3):
+# absence-only answer ending with a summary sentence "因此……不能确认……".
+ROUND3_PROBE01_ANSWER = (
+    "根据本次课程资料整理：\n\n"
+    "- 资料提到算法效率包括“空间效率”，即算法占用内存空间的大小 [4]。\n"
+    "- 资料也提到效率评估方法包括“实际测试” [4]。\n"
+    "- 但本次检索到的片段 [1][2][3][4][5] 没有给出“快速排序在 100 万条数据上的"
+    "实测内存峰值（MB）”这一具体数值。\n\n"
+    "因此，依据本次提供的教材片段，不能确认教材给出了该实测内存峰值。"
+)
 
 
 class FakeGenerationStream:
@@ -136,6 +146,13 @@ class TestAbsenceOnlyDetector(unittest.TestCase):
         self.assertTrue(is_absence_only_answer(ROUND2_PROBE01_ANSWER, (H07_QUESTION,)))
         self.assertTrue(is_absence_only_answer(
             ROUND2_PROBE05_ANSWER, (ROUND2_PROBE05_QUESTION, ROUND2_PROBE05_QUESTION)))
+        self.assertTrue(is_absence_only_answer(
+            ROUND3_PROBE01_ANSWER, (H07_QUESTION, H07_QUESTION)))
+
+    def test_second_review_followup_summary_cannot_confirm_is_detected(self):
+        answer = ("本次片段没有给出快速排序在 100 万条数据上的实测内存峰值 [1]。"
+                  "因此，依据本次提供的教材片段，不能确认教材给出了该实测内存峰值。")
+        self.assertTrue(is_absence_only_answer(answer, (H07_QUESTION,)))
 
     def test_second_review_same_sentence_contrast_conclusion_is_not_converted(self):
         answer = ("本次资料没有给出快速排序的实测内存峰值 [4]，"
@@ -150,6 +167,33 @@ class TestAbsenceOnlyDetector(unittest.TestCase):
     def test_second_review_bold_heading_with_conclusion_is_not_converted(self):
         answer = "**快速排序不稳定**\n本次片段没有给出快速排序的内存峰值。"
         self.assertFalse(is_absence_only_answer(answer, (H07_QUESTION,)))
+
+    def test_second_review_followup_contrast_without_comma_is_not_converted(self):
+        for answer in (
+            "本次资料没有给出快速排序的实测内存峰值但快速排序的平均时间复杂度为 O(n log n)。",
+            "本次资料没有给出快速排序的实测内存峰值 [1] 但快速排序采用分治策略 [1]。",
+            "本次资料没有给出快速排序的实测内存峰值但快速排序是稳定的。",
+        ):
+            with self.subTest(answer=answer):
+                self.assertFalse(is_absence_only_answer(answer, (H07_QUESTION,)))
+
+    def test_second_review_followup_continuation_claim_is_not_converted(self):
+        for answer in (
+            "本次资料没有给出快速排序的实测内存峰值 [1]，且快速排序采用分治策略 [1]。",
+            "本次资料没有给出快速排序的实测内存峰值 [1]，同时快速排序采用分治策略 [1]。",
+            "本次资料没有给出快速排序的实测内存峰值 [1]，且快速排序是稳定的 [1]。",
+        ):
+            with self.subTest(answer=answer):
+                self.assertFalse(is_absence_only_answer(answer, (H07_QUESTION,)))
+
+    def test_second_review_followup_conclusion_headings_are_not_converted(self):
+        for answer in (
+            "**快速排序采用分治策略** [1]\n本次片段没有给出快速排序的内存峰值 [1]。",
+            "### 快速排序不稳定 [1]\n本次片段没有给出快速排序的内存峰值 [1]。",
+            "- 快速排序采用分治策略 [1]\n- 本次片段没有给出快速排序的内存峰值 [1]",
+        ):
+            with self.subTest(answer=answer):
+                self.assertFalse(is_absence_only_answer(answer, (H07_QUESTION,)))
 
     def test_single_generic_overlap_with_substantive_steps_is_not_converted(self):
         answer = "片段没有给出完整代码。算法步骤如下：先选基准再分区，递归处理左右区间 [1]。"
@@ -253,6 +297,19 @@ class TestH07RefusalContractFlow(unittest.TestCase):
                 "- 快速排序不稳定 [1]\n"),
             "CE3_bold_heading_conclusion": (
                 "**快速排序不稳定** [1]\n本次片段没有给出快速排序的内存峰值 [1]。"),
+            "CE4_contrast_no_comma": (
+                "本次资料没有给出快速排序的实测内存峰值但快速排序的平均时间复杂度为 "
+                "O(n log n) [1]。"),
+            "CE5_contrast_adopts": (
+                "本次资料没有给出快速排序的实测内存峰值 [1]，但快速排序采用分治策略 [1]。"),
+            "CE6_continuation_adopts": (
+                "本次资料没有给出快速排序的实测内存峰值 [1]，同时快速排序采用分治策略 [1]。"),
+            "CE7_continuation_is": (
+                "本次资料没有给出快速排序的实测内存峰值 [1]，且快速排序是稳定的 [1]。"),
+            "CE8_bold_heading_adopts": (
+                "**快速排序采用分治策略** [1]\n本次片段没有给出快速排序的内存峰值 [1]。"),
+            "CE9_markdown_heading_conclusion": (
+                "### 快速排序不稳定 [1]\n本次片段没有给出快速排序的内存峰值 [1]。"),
         }
         for name, answer in cited_variants.items():
             with self.subTest(case=name):

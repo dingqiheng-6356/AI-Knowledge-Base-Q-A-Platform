@@ -142,6 +142,66 @@
       "raw_model_answer": "**快速排序不稳定**\n本次片段没有给出快速排序的内存峰值。"
     },
     {
+      "source": "second_review_followup_counterexample",
+      "arm": "single",
+      "id": "CE4",
+      "status": "completed",
+      "answerable": true,
+      "question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "retrieval_question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "raw_model_answer": "本次资料没有给出快速排序的实测内存峰值但快速排序的平均时间复杂度为 O(n log n)。"
+    },
+    {
+      "source": "second_review_followup_counterexample",
+      "arm": "single",
+      "id": "CE5",
+      "status": "completed",
+      "answerable": true,
+      "question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "retrieval_question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "raw_model_answer": "本次资料没有给出快速排序的实测内存峰值 [1]，但快速排序采用分治策略 [1]。"
+    },
+    {
+      "source": "second_review_followup_counterexample",
+      "arm": "single",
+      "id": "CE6",
+      "status": "completed",
+      "answerable": true,
+      "question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "retrieval_question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "raw_model_answer": "本次资料没有给出快速排序的实测内存峰值 [1]，同时快速排序采用分治策略 [1]。"
+    },
+    {
+      "source": "second_review_followup_counterexample",
+      "arm": "single",
+      "id": "CE7",
+      "status": "completed",
+      "answerable": true,
+      "question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "retrieval_question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "raw_model_answer": "本次资料没有给出快速排序的实测内存峰值 [1]，且快速排序是稳定的 [1]。"
+    },
+    {
+      "source": "second_review_followup_counterexample",
+      "arm": "single",
+      "id": "CE8",
+      "status": "completed",
+      "answerable": true,
+      "question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "retrieval_question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "raw_model_answer": "**快速排序采用分治策略** [1]\n本次片段没有给出快速排序的内存峰值 [1]。"
+    },
+    {
+      "source": "second_review_followup_counterexample",
+      "arm": "single",
+      "id": "CE9",
+      "status": "completed",
+      "answerable": true,
+      "question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "retrieval_question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "raw_model_answer": "### 快速排序不稳定 [1]\n本次片段没有给出快速排序的内存峰值 [1]。"
+    },
+    {
       "source": "live_probe_round2",
       "arm": "single",
       "id": "PROBE-02",

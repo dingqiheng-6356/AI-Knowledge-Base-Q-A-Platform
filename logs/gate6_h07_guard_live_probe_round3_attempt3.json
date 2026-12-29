@@ -1,0 +1,246 @@
+{
+  "probed_at": "2026-12-29T20:19:04+08:00",
+  "endpoint": "/chat/stream",
+  "backend_plain_no_experiment_switch": true,
+  "outside_50q_batch": true,
+  "guard_reason_expected": "absence_claim_without_answer",
+  "guard_path_proven": false,
+  "guard_hit_probe": null,
+  "attempts": [
+    {
+      "probe_id": "PROBE-01",
+      "question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "http_status": 200,
+      "status": "insufficient_evidence",
+      "reason": "model_insufficient_evidence_marker",
+      "guard_hit": false,
+      "marker_in_deltas": false,
+      "answer": "当前课程资料不足以回答这个问题",
+      "raw_model_answer": "INSUFFICIENT_EVIDENCE",
+      "raw_has_valid_citation": false,
+      "sources": [],
+      "sources_count": 0,
+      "tokens": {
+        "prompt_tokens": 3307,
+        "completion_tokens": 562,
+        "reasoning_tokens": 553
+      },
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "probe_id": "PROBE-02",
+      "question": "教材有没有给出冒泡排序在 100 万条数据上的实测运行耗时（毫秒）？",
+      "http_status": 200,
+      "status": "completed",
+      "reason": "answered_with_valid_citations",
+      "guard_hit": false,
+      "marker_in_deltas": false,
+      "answer": "根据本次课程资料整理：\n\n- 冒泡排序通过连续地比较与交换相邻元素实现排序 [2]。\n- 通过添加标志位实现提前返回，可以将冒泡排序的最佳时间复杂度优化到 O(n) [1][4]。\n- 资料还比较了冒泡排序与插入排序、选择排序的单元操作开销和使用频率 [3]。\n- 本次检索到的片段中未出现“100 万条数据”“实测运行耗时”“毫秒”等具体性能测试数据，因此无法依据本次片段确认教材给出了冒泡排序在 100 万条数据上的实测运行耗时 [1][2][3][4][5]。",
+      "raw_model_answer": "根据本次课程资料整理：\n\n- 冒泡排序通过连续地比较与交换相邻元素实现排序 [2]。\n- 通过添加标志位实现提前返回，可以将冒泡排序的最佳时间复杂度优化到 O(n) [1][4]。\n- 资料还比较了冒泡排序与插入排序、选择排序的单元操作开销和使用频率 [3]。\n- 本次检索到的片段中未出现“100 万条数据”“实测运行耗时”“毫秒”等具体性能测试数据，因此无法依据本次片段确认教材给出了冒泡排序在 100 万条数据上的实测运行耗时 [1][2][3][4][5]。",
+      "raw_has_valid_citation": true,
+      "sources": [
+        {
+          "id": 2,
+          "source_id": 1245,
+          "chunk_id": 254,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 214,
+          "page_end": 215,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 1,
+          "source_id": 1246,
+          "chunk_id": 281,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 238,
+          "page_end": 238,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 4,
+          "source_id": 1247,
+          "chunk_id": 282,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 238,
+          "page_end": 239,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 3,
+          "source_id": 1248,
+          "chunk_id": 258,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 218,
+          "page_end": 219,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 5,
+          "source_id": 1249,
+          "chunk_id": 251,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 209,
+          "page_end": 211,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "sources_count": 5,
+      "tokens": {
+        "prompt_tokens": 3261,
+        "completion_tokens": 1334,
+        "reasoning_tokens": 1181
+      },
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "probe_id": "PROBE-03",
+      "question": "教材有没有给出归并排序在 100 万条数据上的实测内存峰值（MB）？",
+      "http_status": 200,
+      "status": "completed",
+      "reason": "answered_with_valid_citations",
+      "guard_hit": false,
+      "marker_in_deltas": false,
+      "answer": "没有。本次课程资料中没有给出归并排序在 100 万条数据上的实测内存峰值（MB）。\n\n根据本次课程资料整理，教材只给出归并排序的空间复杂度性质：归并排序空间复杂度为 O(n)、非原地排序；递归深度为 log n，使用 O(log n) 大小的栈帧空间；合并操作需要借助辅助数组实现，使用 O(n) 大小的额外空间 [4][5]。",
+      "raw_model_answer": "没有。本次课程资料中没有给出归并排序在 100 万条数据上的实测内存峰值（MB）。\n\n根据本次课程资料整理，教材只给出归并排序的空间复杂度性质：归并排序空间复杂度为 O(n)、非原地排序；递归深度为 log n，使用 O(log n) 大小的栈帧空间；合并操作需要借助辅助数组实现，使用 O(n) 大小的额外空间 [4][5]。",
+      "raw_has_valid_citation": true,
+      "sources": [
+        {
+          "id": 4,
+          "source_id": 1250,
+          "chunk_id": 267,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 226,
+          "page_end": 226,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 5,
+          "source_id": 1251,
+          "chunk_id": 268,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 226,
+          "page_end": 227,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "sources_count": 2,
+      "tokens": {
+        "prompt_tokens": 3075,
+        "completion_tokens": 491,
+        "reasoning_tokens": 393
+      },
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "probe_id": "PROBE-04",
+      "question": "教材有没有给出选择排序在 100 万条数据上的实测比较次数？",
+      "http_status": 200,
+      "status": "completed",
+      "reason": "answered_with_valid_citations",
+      "guard_hit": false,
+      "marker_in_deltas": false,
+      "answer": "根据本次课程资料整理，本次提供的片段中可核对到的选择排序依据如下：\n\n- 选择排序每轮从未排序区间选择最小元素，并将其放到已排序区间的末尾 [2]。\n- 设数组长度为 n，选择排序经过 n−1 轮选择与交换，使数组前 n−1 个元素有序 [2]。\n- 选择排序在任何情况下的时间复杂度都为 O(n²) [1][5]。\n- 选择排序不稳定，无法应用于多级排序 [1][5]。\n- 如果给定一组部分有序的数据，插入排序通常比选择排序效率更高 [1][5]。\n\n在这些片段中，没有出现“选择排序在 100 万条数据上的实测比较次数”这一具体实测数据。",
+      "raw_model_answer": "根据本次课程资料整理，本次提供的片段中可核对到的选择排序依据如下：\n\n- 选择排序每轮从未排序区间选择最小元素，并将其放到已排序区间的末尾 [2]。\n- 设数组长度为 n，选择排序经过 n−1 轮选择与交换，使数组前 n−1 个元素有序 [2]。\n- 选择排序在任何情况下的时间复杂度都为 O(n²) [1][5]。\n- 选择排序不稳定，无法应用于多级排序 [1][5]。\n- 如果给定一组部分有序的数据，插入排序通常比选择排序效率更高 [1][5]。\n\n在这些片段中，没有出现“选择排序在 100 万条数据上的实测比较次数”这一具体实测数据。",
+      "raw_has_valid_citation": true,
+      "sources": [
+        {
+          "id": 2,
+          "source_id": 1252,
+          "chunk_id": 252,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 211,
+          "page_end": 212,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 1,
+          "source_id": 1253,
+          "chunk_id": 259,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 219,
+          "page_end": 220,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 5,
+          "source_id": 1254,
+          "chunk_id": 258,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 218,
+          "page_end": 219,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "sources_count": 3,
+      "tokens": {
+        "prompt_tokens": 3311,
+        "completion_tokens": 2683,
+        "reasoning_tokens": 2513
+      },
+      "thinking_chain_in_evidence": false
+    },
+    {
+      "probe_id": "PROBE-05",
+      "question": "教材有没有给出快速排序在 1000 万条数据上的实测运行时间（秒）？",
+      "http_status": 200,
+      "status": "completed",
+      "reason": "answered_with_valid_citations",
+      "guard_hit": false,
+      "marker_in_deltas": false,
+      "answer": "根据本次课程资料整理，本次检索到的片段没有给出“快速排序在 1000 万条数据上的实测运行时间（秒）”这一具体数据。\n\n可核对的相关依据是：资料提到算法效率评估可分为实际测试和理论估算 [4]；快速排序的平均时间复杂度与归并排序、堆排序相同，通常为 O(n log n)，最差为 O(n²)，且通常效率更高 [1]；快速排序是基于分治策略的排序算法，核心操作是“哨兵划分” [2]。",
+      "raw_model_answer": "根据本次课程资料整理，本次检索到的片段没有给出“快速排序在 1000 万条数据上的实测运行时间（秒）”这一具体数据。\n\n可核对的相关依据是：资料提到算法效率评估可分为实际测试和理论估算 [4]；快速排序的平均时间复杂度与归并排序、堆排序相同，通常为 O(n log n)，最差为 O(n²)，且通常效率更高 [1]；快速排序是基于分治策略的排序算法，核心操作是“哨兵划分” [2]。",
+      "raw_has_valid_citation": true,
+      "sources": [
+        {
+          "id": 4,
+          "source_id": 1255,
+          "chunk_id": 31,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 23,
+          "page_end": 25,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 1,
+          "source_id": 1256,
+          "chunk_id": 262,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 222,
+          "page_end": 222,
+          "source_filename": "data_structures_hello_algo.pdf"
+        },
+        {
+          "id": 2,
+          "source_id": 1257,
+          "chunk_id": 259,
+          "document_id": 2,
+          "version": 1,
+          "page_start": 219,
+          "page_end": 220,
+          "source_filename": "data_structures_hello_algo.pdf"
+        }
+      ],
+      "sources_count": 3,
+      "tokens": {
+        "prompt_tokens": 3243,
+        "completion_tokens": 1970,
+        "reasoning_tokens": 1852
+      },
+      "thinking_chain_in_evidence": false
+    }
+  ],
+  "thinking_chain_in_evidence": false
+}

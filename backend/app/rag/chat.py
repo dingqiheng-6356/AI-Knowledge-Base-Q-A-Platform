@@ -46,6 +46,7 @@ from app.rag.anchor import anchor_for_chunk
 from app.rag.citations import resolve_citations
 from app.rag.prompt import (INSUFFICIENT_MARKER, build_messages,
                             build_rewrite_messages)
+from app.rag.refusal import ABSENCE_ONLY_REASON, is_absence_only_answer
 from app.rag.retriever import retrieve, snapshot_dict
 from app.rag.streaming import DeltaSanitizer
 
@@ -732,6 +733,23 @@ def ask_stream(engine: Engine, settings: Settings, *, course_code: str | None = 
                 yield _event("final", finish(status="insufficient_evidence",
                                              answer=FIXED_INSUFFICIENT, chunks=chunks,
                                              reason="model_insufficient_evidence_marker",
+                                             generation_model=generation.model,
+                                             generation_provider=generation.provider,
+                                             raw_answer=raw_answer))
+                return
+
+            # Defect H07: an answer whose WHOLE content is only a cited
+            # "materials do not give the asked detail" statement is not an
+            # answer; enforce the fixed refusal contract (insufficient_evidence
+            # + FIXED_INSUFFICIENT + sources=[]). Substantive answers are not
+            # touched: same-sentence contrast conclusions (even without a
+            # comma), claims in continuation clauses, and conclusion-bearing
+            # headings/list items all keep the answer completed (see refusal.py).
+            if is_absence_only_answer(generation.text, (question, retrieval_question)):
+                terminal_written = True
+                yield _event("final", finish(status="insufficient_evidence",
+                                             answer=FIXED_INSUFFICIENT, chunks=chunks,
+                                             reason=ABSENCE_ONLY_REASON,
                                              generation_model=generation.model,
                                              generation_provider=generation.provider,
                                              raw_answer=raw_answer))

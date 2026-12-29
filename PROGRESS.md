@@ -627,3 +627,19 @@ tokens（50 题×2 臂）：A reasoning_tokens 字段 50/50（中位 600.5、均
 **回放与测试**：181 条 completed 历史回放仍**命中 1 条（仅 A/H07，预期），可回答题误伤 0**，`clean=true`（`logs/gate6_h07_refusal_replay.json`）。全量 `pytest -q`：**179 passed + 373 subtests**；H07 专项 21 passed + 20 subtests。密钥扫描 339 个文本文件 0 命中、`env_in_diff=false`。
 
 **真实守门探针**：普通后端（无 `GATE6_TTFT_EXPERIMENT`）真实 `/chat/stream`、批次外无答案题、每题新会话。`logs/gate6_h07_guard_live_probe_round2_attempt1.json` 显示在加入中性列举支持前，PROBE-01（H07 同题）模型输出“没有给出…具体数据 + 编号列出相关片段与‘空间效率’定义”被保守判 completed；补充中性“片段对…的说明主要集中…”让步支持后复探 `logs/gate6_h07_guard_live_probe.json`：PROBE-01 模型再次输出带引用缺料答案（`marker_in_deltas=false`、5 条引用），守门转为 `status=insufficient_evidence`、`reason=absence_claim_without_answer`、固定拒答文案、`sources=[]`、`http 200`；证明新守门在真实请求中生效。未改 prompt/检索/TopK/chunk/embedding/模型/资料/.env，未重跑 50 题批次。
+
+## 11.15 H07 守门第二轮复审后续返工（2026-12-29，待复审；不改 Gate6 TTFT 负结果）
+
+**复审意见（不通过）**：`d140ef9` 仍存在可复现误伤——①同句缺料后接“但……为/是/采用”等实质内容被判 absence；②`_is_heading` 放行短列表项/加粗结论行（“- 快速排序不稳定”、“**快速排序不稳定**”）。要求先撤下 `chat.py` 守门调用，修好并补永久负例、`ask_stream` 行为测试、181 条回放、全量测试与真实守门探针后再交复审。**11.14 的返工不得视为已验收**；Gate6 TTFT 仍保持 thinking-on、不启用 thinking-off、不改 `.env`、不进批次 B。
+
+**先撤下**：提交 `d299aab` 从 `chat.py` 移除守门调用并重启普通后端（无 `GATE6_TTFT_EXPERIMENT`，`/healthz` 200），待判定修好后再接回。
+
+**判定加固**（`backend/app/rag/refusal.py`）：
+- 缺料句切分除 `，,；;` 外，追加按对比连词 `但是/但/不过/然而/可是/却/而是` 切分；对比连词后的片段必须自身是缺料声明且不含断言词，因此无逗号的“没有给出X但……为 O(n log n)”“……但快速排序采用分治策略”不再被当作 absence。
+- 缺料句内非缺料子句（让步/列举/续写）使用更严格的 `_CLAIM_RE`（含 `是/为/采用/使用/基于/依赖/包含/包括/不稳定/稳定(?!性)/O(…)` 等）判定，捕获“且/同时……采用……”“……是稳定的”等续写中的实质主张。
+- `_is_heading` 补充 `O(` 结论标记；加粗/短列表/Markdown 标题中的“不稳定”“采用分治策略”等均判 substantive。
+- 识别“因此，依据本次提供的教材片段，不能确认教材给出了该实测内存峰值”类总结句（依据/提供的教材片段框定 + `不能确认` 缺料动词），修复真实探针暴露的漏判；_CONCESSION_RE 与标题结论判定未放宽，避免误伤真实答案。
+
+**永久负例与行为测试**：`tests/fixtures/refusal_negative_real_answers.json` 扩至 **23 条**：原 17 条（真实历史答案 + CE1–CE3 + 真实探针答案）+ 本轮 CE4–CE9（无逗号对比+为、对比+采用、同时+采用、且+是、加粗标题+采用、Markdown 标题+不稳定）。`tests/test_gate6_h07_refusal_contract.py` 新增对应单测、真实探针 ROUND3_PROBE01 正例与“因此…不能确认”正例，以及 CE4–CE9 带引用变体经 `ask_stream` 保持 `completed`/`answered_with_valid_citations`/写入 `message_sources` 的行为测试；H07 专项 **25 passed + 41 subtests**，全量 `pytest -q` **183 passed + 394 subtests**。
+
+**回放与真实探针**：`logs/gate6_h07_refusal_replay.json` 重跑 181 条 completed 历史记录：**命中 1 条（仅 Gate6 确认 A/H07，预期），可回答题误伤 0，`clean=true`**。普通后端（无 `GATE6_TTFT_EXPERIMENT`）真实 `/chat/stream` 批次外探针：前 6 次尝试模型多输出含实质内容的 partial answer 或 `INSUFFICIENT_EVIDENCE`，均未被误拦（`logs/gate6_h07_guard_live_probe_round3_attempt1..6.json`）；第 7 次 `logs/gate6_h07_guard_live_probe.json` 中 PROBE-05 模型输出带引用的缺料答案，守门转为 `status=insufficient_evidence`、`reason=absence_claim_without_answer`、固定拒答文案、`sources=[]`、`marker_in_deltas=false`，`guard_path_proven=true`，PROBE-01–04 保持 `completed`。未改 prompt/检索/TopK/chunk/embedding/模型/资料/.env，未重跑 50 题批次，证据不含思维链。
