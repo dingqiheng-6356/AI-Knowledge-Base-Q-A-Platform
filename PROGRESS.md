@@ -643,3 +643,22 @@ tokens（50 题×2 臂）：A reasoning_tokens 字段 50/50（中位 600.5、均
 **永久负例与行为测试**：`tests/fixtures/refusal_negative_real_answers.json` 扩至 **23 条**：原 17 条（真实历史答案 + CE1–CE3 + 真实探针答案）+ 本轮 CE4–CE9（无逗号对比+为、对比+采用、同时+采用、且+是、加粗标题+采用、Markdown 标题+不稳定）。`tests/test_gate6_h07_refusal_contract.py` 新增对应单测、真实探针 ROUND3_PROBE01 正例与“因此…不能确认”正例，以及 CE4–CE9 带引用变体经 `ask_stream` 保持 `completed`/`answered_with_valid_citations`/写入 `message_sources` 的行为测试；H07 专项 **25 passed + 41 subtests**，全量 `pytest -q` **183 passed + 394 subtests**。
 
 **回放与真实探针**：`logs/gate6_h07_refusal_replay.json` 重跑 181 条 completed 历史记录：**命中 1 条（仅 Gate6 确认 A/H07，预期），可回答题误伤 0，`clean=true`**。普通后端（无 `GATE6_TTFT_EXPERIMENT`）真实 `/chat/stream` 批次外探针：前 6 次尝试模型多输出含实质内容的 partial answer 或 `INSUFFICIENT_EVIDENCE`，均未被误拦（`logs/gate6_h07_guard_live_probe_round3_attempt1..6.json`）；第 7 次 `logs/gate6_h07_guard_live_probe.json` 中 PROBE-05 模型输出带引用的缺料答案，守门转为 `status=insufficient_evidence`、`reason=absence_claim_without_answer`、固定拒答文案、`sources=[]`、`marker_in_deltas=false`，`guard_path_proven=true`，PROBE-01–04 保持 `completed`。未改 prompt/检索/TopK/chunk/embedding/模型/资料/.env，未重跑 50 题批次，证据不含思维链。
+
+## 11.16 H07 守门第三轮复审返工（2026-12-29，待复审；不改 Gate6 TTFT 负结果）
+
+**复审意见（不通过）**：`a8dd79c` 仍把五类实质回答判成 absence-only：`### 快速排序比冒泡排序快`、`### 快速排序需要额外空间`、`### 快速排序通过分治实现排序` 三个带结论 Markdown 标题；`根据本次课程资料整理，快速排序的平均时间复杂度为 O(n log n)：` 这一带结论的引导行；以及无标点续写 `本次资料没有给出快速排序的实测内存峰值同时其平均时间复杂度为 O(n log n)。`。复审要求停止扩充结论词黑名单，改为**保守白名单**（不确定为纯缺料/让步时一律保持 completed），并在复审通过前**不要**把守门调用接回 `chat.py`。**11.15 的返工不得视为已验收**；Gate6 TTFT 仍保持 thinking-on、不启用 thinking-off、不改 `.env`、不进入批次 B。
+
+**先撤下**：提交 `adbc425` 从 `chat.py` 移除守门调用与 import，重启不带 `GATE6_TTFT_EXPERIMENT` 的普通后端（`/healthz` 返回 `{"status":"ok","gate":2}`）；最终 HEAD **保持撤下状态**。
+
+**保守白名单重写**（`backend/app/rag/refusal.py`，提交 `5596f45`）：
+- 默认保持 `completed`：任一语句不能被正向识别为纯结构标题、纯引导行、严格缺料句或纯中性让步句，即为 `substantive` 使整条回答保留。
+- 标题只接受闭集 `_STRUCTURAL_HEADINGS` 中的纯结构标签（共同点/复杂度/稳定性/总结等），Markdown 标题、加粗行、列表项或普通行带任何其他文字（包括“比…快”“需要额外空间”“通过…实现”）均不算标题。
+- 引导行必须为资料引导 + 枚举中性尾词（整理/内容/信息/说明/总结/分析/对比/区别等 + 如下）+ 冒号；带复杂度结论的引导行直接 substantive。
+- 缺料句使用整子句模板（材料主语 + 缺料动词 + 对象），对象只能由问题目标引文或封闭目标词表组成（数字须出现在问题中），任何尾随续写/结论 token 都拒绝；对比连词后的片段必须自身是严格缺料声明。
+- 让步句要求首个子句含材料主语 + 提及/列举动词，整句每个子句都必须能被**封闭中性词表**（主题名词、提及动词、结构助词、枚举的评估方法短语）完整切分；词表不含 是/为/采用/使用/基于/稳定/快/慢/需要/实现/比较级/公式等谓语或结论 token；`但/不过/然而` 后必须是严格缺料声明。`辅助理解示例` 仍一票否决。
+
+**永久负例与测试**：`tests/fixtures/refusal_negative_real_answers.json` 扩至 **28 条**，新增 CE10–CE14 对应上述 5 例（带引用版本）。`tests/test_gate6_h07_refusal_contract.py` 新增：5 条原句纯函数负例；5 条带引用变体经 `ask_stream` 保持 `completed`/`answered_with_valid_citations`/写入 `message_sources`；5 条无引用变体走 `no_valid_citation_after_cleanup` 而非守门。由于守门调用按复审要求处于撤下状态，两条正向拒答流程测试以 `skipUnless(chat 含守门调用)` 标注待接回后自动生效。H07 专项 **26 passed, 2 skipped, 61 subtests passed**；全量 `pytest -q` **184 passed, 2 skipped, 414 subtests passed**。
+
+**回放**：`tests/gate6_h07_refusal_replay.py` 重跑 181 条 completed 历史记录：**命中 1 条（仅 Gate6 确认 A/H07，预期），可回答题误伤 0，`clean=true`**。
+
+**真实守门探针**（仅探针期间在工作区临时接入守门，不提交；探针后立即还原并重启撤下状态后端）：普通后端（无 `GATE6_TTFT_EXPERIMENT`）真实 `/chat/stream`、批次外无答案题、每题新会话。第 1 次 `logs/gate6_h07_guard_live_probe_round4_attempt1.json` 模型在 4 题中输出了含算法原理/复杂度结论的 partial answer（非纯缺料），保守守门正确保持 `completed`，无命中；第 2 次 `logs/gate6_h07_guard_live_probe.json` 中 PROBE-01 模型输出纯缺料答案（“本次提供的片段没有给出……数值。片段只涉及……时间复杂度/缓存/优化/哨兵划分/评估方法/比较”），守门转为 `status=insufficient_evidence`、`reason=absence_claim_without_answer`、固定拒答文案、`sources=[]`、`marker_in_deltas=false`、`guard_path_proven=true`，`thinking_chain_in_evidence=false`。探针后 `git checkout -- backend/app/rag/chat.py` 还原撤下状态并重启普通后端（`/healthz` 200、Vite 200）；未改 prompt/检索/TopK/chunk/embedding/模型/资料/.env，未重跑 50 题批次。
