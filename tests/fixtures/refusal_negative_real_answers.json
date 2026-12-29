@@ -1,5 +1,5 @@
 {
-  "description": "Real historical completed answers and second-review counterexamples that MUST remain completed (H07 guard permanent negative fixtures).",
+  "description": "Real historical completed answers and review counterexamples (through third review) that MUST remain completed (H07 guard permanent negative fixtures).",
   "records": [
     {
       "source": "gate6_ttft_confirm",
@@ -230,6 +230,56 @@
       "question": "教材有没有给出选择排序在 100 万条数据上的实测比较次数？",
       "retrieval_question": "教材有没有给出选择排序在 100 万条数据上的实测比较次数？",
       "raw_model_answer": "根据本次课程资料整理，现有片段只给出了选择排序的基本原理和复杂度性质：选择排序每轮从未排序区间选择最小元素放到已排序区间末尾 [2]，并且选择排序在任何情况下的时间复杂度为 O(n²) [1][5]。\n\n在本次检索到的片段中，没有给出“选择排序在 100 万条数据上的实测比较次数”这一具体实验数据。"
+    },
+    {
+      "source": "third_review_counterexample",
+      "arm": "single",
+      "id": "CE10",
+      "status": "completed",
+      "answerable": true,
+      "question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "retrieval_question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "raw_model_answer": "### 快速排序比冒泡排序快 [1]\n本次片段没有给出快速排序的实测内存峰值 [1]。"
+    },
+    {
+      "source": "third_review_counterexample",
+      "arm": "single",
+      "id": "CE11",
+      "status": "completed",
+      "answerable": true,
+      "question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "retrieval_question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "raw_model_answer": "### 快速排序需要额外空间 [1]\n本次片段没有给出快速排序的实测内存峰值 [1]。"
+    },
+    {
+      "source": "third_review_counterexample",
+      "arm": "single",
+      "id": "CE12",
+      "status": "completed",
+      "answerable": true,
+      "question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "retrieval_question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "raw_model_answer": "### 快速排序通过分治实现排序 [1]\n本次片段没有给出快速排序的实测内存峰值 [1]。"
+    },
+    {
+      "source": "third_review_counterexample",
+      "arm": "single",
+      "id": "CE13",
+      "status": "completed",
+      "answerable": true,
+      "question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "retrieval_question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "raw_model_answer": "根据本次课程资料整理，快速排序的平均时间复杂度为 O(n log n) [1]：\n本次片段没有给出快速排序的实测内存峰值 [1]。"
+    },
+    {
+      "source": "third_review_counterexample",
+      "arm": "single",
+      "id": "CE14",
+      "status": "completed",
+      "answerable": true,
+      "question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "retrieval_question": "教材有没有给出快速排序在 100 万条数据上的实测内存峰值（MB）？",
+      "raw_model_answer": "本次资料没有给出快速排序的实测内存峰值 [1]同时其平均时间复杂度为 O(n log n) [1]。"
     }
   ]
 }

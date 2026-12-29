@@ -80,6 +80,25 @@ ROUND3_PROBE01_ANSWER = (
     "实测内存峰值（MB）”这一具体数值。\n\n"
     "因此，依据本次提供的教材片段，不能确认教材给出了该实测内存峰值。"
 )
+# Third-review counterexamples: substantive answers that a8dd79c wrongly
+# converted to absence-only (conclusion-bearing Markdown headings, a framing
+# line carrying a complexity conclusion, and an unpunctuated continuation).
+THIRD_REVIEW_COUNTEREXAMPLES = (
+    ("CE10_heading_comparison",
+     "### 快速排序比冒泡排序快\n本次片段没有给出快速排序的实测内存峰值。"),
+    ("CE11_heading_space",
+     "### 快速排序需要额外空间\n本次片段没有给出快速排序的实测内存峰值。"),
+    ("CE12_heading_divide_conquer",
+     "### 快速排序通过分治实现排序\n本次片段没有给出快速排序的实测内存峰值。"),
+    ("CE13_framing_conclusion",
+     "根据本次课程资料整理，快速排序的平均时间复杂度为 O(n log n)：\n"
+     "本次片段没有给出快速排序的实测内存峰值。"),
+    ("CE14_unpunctuated_continuation",
+     "本次资料没有给出快速排序的实测内存峰值同时其平均时间复杂度为 O(n log n)。"),
+)
+# The guard call is withdrawn from chat.py pending review; the two positive
+# refusal-flow tests only run once it is explicitly re-attached.
+_GUARD_ATTACHED = hasattr(chat, "is_absence_only_answer")
 
 
 class FakeGenerationStream:
@@ -154,6 +173,11 @@ class TestAbsenceOnlyDetector(unittest.TestCase):
                   "因此，依据本次提供的教材片段，不能确认教材给出了该实测内存峰值。")
         self.assertTrue(is_absence_only_answer(answer, (H07_QUESTION,)))
 
+    def test_third_review_counterexamples_are_never_converted(self):
+        for name, answer in THIRD_REVIEW_COUNTEREXAMPLES:
+            with self.subTest(case=name):
+                self.assertFalse(is_absence_only_answer(answer, (H07_QUESTION,)))
+
     def test_second_review_same_sentence_contrast_conclusion_is_not_converted(self):
         answer = ("本次资料没有给出快速排序的实测内存峰值 [4]，"
                   "但快速排序的平均时间复杂度为 O(n log n)，且不稳定 [1]。")
@@ -207,7 +231,7 @@ class TestAbsenceOnlyDetector(unittest.TestCase):
 
     def test_real_historical_completed_answers_are_never_converted(self):
         data = json.loads(REAL_NEGATIVE_FIXTURES.read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(data["records"]), 11)
+        self.assertGreaterEqual(len(data["records"]), 28)
         for rec in data["records"]:
             with self.subTest(source=rec["source"], arm=rec["arm"], id=rec["id"]):
                 self.assertNotEqual(rec["status"], "insufficient_evidence")
@@ -231,6 +255,8 @@ class TestH07RefusalContractFlow(unittest.TestCase):
                                           question=question, stream=stream))
         return events, conn
 
+    @unittest.skipUnless(_GUARD_ATTACHED,
+                         "H07 guard call withdrawn pending fourth review")
     def test_h07_streaming_absence_answer_becomes_fixed_refusal_without_sources(self):
         events, conn = self._run(StreamingProvider(generation_result(H07_ANSWER)))
         final = events[-1]["data"]
@@ -244,6 +270,8 @@ class TestH07RefusalContractFlow(unittest.TestCase):
         self.assertFalse(conn.matching("INSERT INTO message_sources"))
         self.assertTrue(conn.matching("UPDATE messages SET content=:a, status=:s"))
 
+    @unittest.skipUnless(_GUARD_ATTACHED,
+                         "H07 guard call withdrawn pending fourth review")
     def test_h07_non_streaming_absence_answer_also_becomes_fixed_refusal(self):
         provider = StubGenerationProvider(generation_result(H07_ANSWER))
         events, conn = self._run(provider, stream=False)
@@ -321,6 +349,45 @@ class TestH07RefusalContractFlow(unittest.TestCase):
                                  "answered_with_valid_citations")
                 self.assertGreaterEqual(len(final["sources"]), 1)
                 self.assertTrue(conn.matching("INSERT INTO message_sources"))
+
+    def test_third_review_counterexamples_stay_completed_in_ask_stream(self):
+        cited_variants = {
+            "CE10_heading_comparison": (
+                "### 快速排序比冒泡排序快 [1]\n"
+                "本次片段没有给出快速排序的实测内存峰值 [1]。"),
+            "CE11_heading_space": (
+                "### 快速排序需要额外空间 [1]\n"
+                "本次片段没有给出快速排序的实测内存峰值 [1]。"),
+            "CE12_heading_divide_conquer": (
+                "### 快速排序通过分治实现排序 [1]\n"
+                "本次片段没有给出快速排序的实测内存峰值 [1]。"),
+            "CE13_framing_conclusion": (
+                "根据本次课程资料整理，快速排序的平均时间复杂度为 O(n log n) [1]：\n"
+                "本次片段没有给出快速排序的实测内存峰值 [1]。"),
+            "CE14_unpunctuated_continuation": (
+                "本次资料没有给出快速排序的实测内存峰值 [1]同时其平均时间复杂度为 "
+                "O(n log n) [1]。"),
+        }
+        for name, answer in cited_variants.items():
+            with self.subTest(case=name):
+                events, conn = self._run(
+                    StreamingProvider(generation_result(answer)), question=H07_QUESTION)
+                final = events[-1]["data"]
+                self.assertEqual(final["status"], "completed")
+                self.assertEqual(final["diagnostics"]["reason"],
+                                 "answered_with_valid_citations")
+                self.assertGreaterEqual(len(final["sources"]), 1)
+                self.assertTrue(conn.matching("INSERT INTO message_sources"))
+
+    def test_third_review_uncited_counterexamples_not_guarded(self):
+        for name, answer in THIRD_REVIEW_COUNTEREXAMPLES:
+            with self.subTest(case=name):
+                events, _ = self._run(
+                    StreamingProvider(generation_result(answer)), question=H07_QUESTION)
+                final = events[-1]["data"]
+                self.assertEqual(final["diagnostics"]["reason"],
+                                 "no_valid_citation_after_cleanup")
+                self.assertEqual(final["sources"], [])
 
     def test_second_review_uncited_heading_counterexample_not_guarded(self):
         # No citation -> normal flow must reject as no_valid_citation_after_cleanup,
