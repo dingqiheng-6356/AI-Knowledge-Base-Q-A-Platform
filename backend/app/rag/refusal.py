@@ -163,9 +163,6 @@ _TOKEN_PUNCT_RE = re.compile(
 )
 _NUMBER_RE = re.compile(r"\d+(?:\.\d+)?")
 
-_CONTINUATION_RE = re.compile(r"^(?:以及|并且?|且|同时|也|还|另|另外|此外)")
-_DEFINITION_LEAD_RE = re.compile(r"^(?:即|指)")
-_TOPIC_LEAD_RE = re.compile(r"^(?:关于|对于|对)")
 _MATERIAL_SUBJECT_RE = re.compile(r"(?:资料|片段|教材|原文|上下文|文档|材料)")
 _MENTION_MARKER_RE = re.compile(
     r"(?:提到|提及|指出|说明|介绍|涉及|讨论|描述|包括|包含|涵盖|列举|列出|"
@@ -278,10 +275,7 @@ def _is_heading(raw: str, norm: str) -> bool:
     label = _heading_label(raw)
     if label not in _STRUCTURAL_HEADINGS:
         return False
-    if not _HEADING_LABEL_RE.match(label):
-        return False
-    # No other text may share the line.
-    return label == _heading_label(raw)
+    return bool(_HEADING_LABEL_RE.match(label))
 
 
 def _has_material(text: str) -> bool:
