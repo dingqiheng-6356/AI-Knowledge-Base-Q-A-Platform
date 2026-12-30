@@ -1,5 +1,7 @@
 # 课程知识库问答平台（学生端 V1）
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 面向大学课程的 **RAG 学习与教学平台**：学生选择自己可见的课程，就该课程的课件/教材 PDF 与 TXT 提问，系统只用检索到的真实片段生成回答，并以 `[n]` 角标给出可点击的来源 —— 文件名、资料版本、PDF 物理页码与片段原文。资料中没有依据时明确拒答，而不是编造。
 
 V1 的定位是「能把一节课的资料变成可核对的问答」，不是通用聊天机器人：没有注册、没有学生上传、没有教师工作台。（逐段流式输出是 `v1.0.0` 之后的第 6 关批次 A 新增能力，见 `PROGRESS.md` §11.9。）资料由维护者在离线目录导入，向量化后按课程隔离检索；所有问答、引用、反馈都真实落在 PostgreSQL 里，可回放、可审计。
@@ -74,7 +76,7 @@ V1 的定位是「能把一节课的资料变成可核对的问答」，不是�
 ```mermaid
 flowchart LR
   subgraph FE["前端 web/ (Vue 3 + Vite)"]
-    UI["LoginView / CoursesView / ChatView"]
+    UI["CoursesView / ChatView"]
     MD["markdown-it → DOMPurify → [n] 按钮"]
   end
   subgraph API["后端 backend/ (FastAPI)"]
@@ -310,3 +312,14 @@ PYTHONPATH=backend python tests/gate5_topk_token_usage.py           # 真实 tok
 | `RUNBOOK_GATE1.md` | 离线导入与 Compose 启动手册（Compose 路径未实测） |
 | `eval/GATE5_基线报告.md` | 50 题第一轮冻结基线完整报告与口径修订说明 |
 | `eval/GATE5_TOPK对照报告.md` | TOP_K 5→8 单变量实验、held-out 与回退决策 |
+
+---
+
+## 9. 开源说明
+
+- **许可证**：[MIT](LICENSE)（Copyright © 2026 dingqiheng-6356）。你可以自由使用、修改、分发与商用，只需保留版权声明与许可声明。
+- **不含凭据**：仓库不包含 `.env`、API Key、JWT 密钥、数据库口令或可登录学生密码；`.env.example` 只有占位符。使用本项目需自行申请 Embedding / 生成模型服务并填写本机 `.env`，相关费用与供应商条款由使用者自行承担。
+- **学生端无登录界面**：前端打开时通过 `POST /auth/demo-login` 自动建立演示学生会话；该接口由后端用本机 `.env` 的 `DEMO_STUDENT_PASSWORD` 校验并签发 HttpOnly 会话 Cookie，未配置时返回 503。公开部署前请自行设置强密码、`COOKIE_SECURE=true`，并评估是否保留该自动登录入口。
+- **演示数据**：`data/ingest/数据结构期末复习范围_演示用.pdf` 为项目自编演示资料，非真实考试范围；`logs/` 中的日志、指标与截图用于工程审计，包含演示账号名和演示课程数据，但不含凭据。
+- **模型服务与第三方依赖**：仓库中的代码与文档按 MIT 许可提供；所依赖的第三方库、模型服务与数据各自遵循其原有许可/服务条款。
+- **问题与贡献**：欢迎通过 GitHub Issues 反馈问题或提交 Pull Request；提交前请先运行 `pytest -q` 与前端 `npm run typecheck`，并确认未包含任何本机密钥或个人敏感信息。
