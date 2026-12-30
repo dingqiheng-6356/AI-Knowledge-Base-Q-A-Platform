@@ -700,3 +700,11 @@ tokens（50 题×2 臂）：A reasoning_tokens 字段 50/50（中位 600.5、均
 - 接口：未登录 `GET /courses` 仍 401；`POST /auth/demo-login` 200 并种 HttpOnly `session` Cookie；随后 `/auth/me` 200、`/courses` 200。普通后端（无 `GATE6_TTFT_EXPERIMENT`）运行于 8000，PID 见 `logs/demo_autologin_uvicorn.log`，`/healthz` 200。
 - 新增单测 `test_demo_login_unavailable_without_configured_password`（未配置密码时 503 且无 Set-Cookie）；全量 `pytest -q` **187 passed, 414 subtests passed**。
 - 文档同步更新 `README.md`、`ARCHITECTURE.md` §6.1/路由说明、`web/.env.example`。Gate6 TTFT 仍保持 thinking-on、不启用 thinking-off、不改 `.env`、不进入批次 B；H07 守门保持已接回闭环状态。
+
+## 13. 项目开源（2026-12-30）
+
+- 新增 `LICENSE`（MIT，Copyright © 2026 dingqiheng-6356），提交 `f7e6bf7` 并推送至 GitHub `main`。
+- `README.md` 增加 MIT 徽章与「§9 开源说明」（凭据边界、自动演示登录的公开部署提示、演示资料与日志说明、第三方依赖/模型服务声明、Issue/PR 约定）；架构图 `LoginView` 更新为 `CoursesView / ChatView`。
+- 开源前扫描：`.env` 未被跟踪；以本机 `.env` 的 8 个密钥/口令值扫描当前工作区与 `git rev-list --objects --all` 全历史 637 个对象，命中 0；推送前 diff 密钥模式扫描 0 命中。
+- GitHub 仓库 `dingqiheng-6356/AI-Knowledge-Base-Q-A-Platform` 已设为 **Public**（API 复核 `private=false`、`visibility=public`、自动识别 License=MIT），补充仓库简介与 topics（`rag`、`pgvector`、`fastapi`、`vue3`、`llm`、`knowledge-base`、`postgresql`）；匿名访问仓库页与 `raw.githubusercontent.com/.../main/LICENSE` 均 200。
+- 说明：成熟度/已知限制（含历史提交中已失效的旧演示密码、Compose 全栈未实测）继续保留在 README §7；未改动 Gate6 负结果、H07 守门与演示自动登录代码。
